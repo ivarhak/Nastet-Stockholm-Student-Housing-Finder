@@ -237,12 +237,24 @@
    "id": "sgs-YxPKdPjfG9qdRd6TgKTVKdfb"
   }
  ],
+ "SGS:apt:Blendas Gata 59#1602": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-WM77CwbwvX7WTpvMRFfMXTh9"
+  }
+ ],
  "SGS:apt:Blendas Gata 61#1002": [
   {
    "closed_at": "2026-11-07T23:18:59.711147+00:00",
    "final_days": null,
    "first_seen": "2026-11-04T23:19:50.780555+00:00",
    "id": "sgs-KtjtY9xrXbjChJMVvWFQ784M"
+  }
+ ],
+ "SGS:apt:Blendas Gata 61#1402": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-RV4vMPwktwhvwtrv9j49v8yD"
   }
  ],
  "SGS:apt:Blendas Gata 61#6112": [
@@ -335,6 +347,30 @@
    "final_days": null,
    "first_seen": "2026-11-25T23:22:08.006923+00:00",
    "id": "sgs-kTCT8djMwDcmxqtJcw7y7yyb"
+  }
+ ],
+ "SGS:apt:Burggrevegatan 15#1413": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-PYRCvJVkhGQHc69cHH8wGmXk"
+  }
+ ],
+ "SGS:apt:Burggrevegatan 15#1415": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-vqbt8HThGHVhJrWyvbYC6g8t"
+  }
+ ],
+ "SGS:apt:Burggrevegatan 15#1614": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-KtV7CwKYWVh7xFCYMkXP4wDY"
+  }
+ ],
+ "SGS:apt:Burggrevegatan 15#1803": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-8rQcJXXX6DymJCVygYYVY4yy"
   }
  ],
  "SGS:apt:Burggrevegatan 15#1905": [
@@ -587,6 +623,12 @@
    "id": "sgs-hYbXHHCvpHJMBhM8GCfwGKCM"
   }
  ],
+ "SGS:apt:Fredrik Bloms väg 27#1103": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-rmRJgBFjDYmfMWMddYryWqcy"
+  }
+ ],
  "SGS:apt:Fridhemsgatan 58#1319": [
   {
    "closed_at": "2026-11-07T23:18:59.711147+00:00",
@@ -609,6 +651,12 @@
    "final_days": null,
    "first_seen": "2026-10-18T22:19:33.677315+00:00",
    "id": "sgs-xxfW46q8YkQfhHhVTwF9tcq8"
+  }
+ ],
+ "SGS:apt:Gamla Ceresgatan 7#1206": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-BRyPrHpVYJdw6HByhKQpWhyC"
   }
  ],
  "SGS:apt:Gamla Ceresgatan 9#1204": [
@@ -687,12 +735,24 @@
    "id": "sgs-wjW6fDCtpXWmYxf4DxfjyRcg"
   }
  ],
+ "SGS:apt:Grevegårdsvägen 178#1202": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-9PVH498JfkyJrx9vChVrw9rR"
+  }
+ ],
  "SGS:apt:Grevegårdsvägen 178#1302": [
   {
    "closed_at": "2026-11-18T23:22:26.610144+00:00",
    "final_days": null,
    "first_seen": "2026-11-15T23:15:40.063811+00:00",
    "id": "sgs-q9yBwcxxWJC8wkYGyCXKG8KJ"
+  }
+ ],
+ "SGS:apt:Grevegårdsvägen 184#1001": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-jqdcRCXXXCmHbDd9TQpF6JD4"
   }
  ],
  "SGS:apt:Grevegårdsvägen 24#1001": [
@@ -775,6 +835,12 @@
    "id": "sgs-twtFmyk7CxGCmxWcPvCFrYHj"
   }
  ],
+ "SGS:apt:Härlandavägen 27#1008": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-MkQDbbjYvWMX8jQqgyGqdKKT"
+  }
+ ],
  "SGS:apt:Härlandavägen 27#1112": [
   {
    "closed_at": "2026-11-07T23:18:59.711147+00:00",
@@ -807,12 +873,36 @@
    "id": "sgs-MPJ7bQBvKjgQxhqpBFKtMGH6"
   }
  ],
+ "SGS:apt:Kjellmansgatan 13 Rum 115#1011": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-ybctbTGQB7fmd7BVDpR8pQw8"
+  }
+ ],
  "SGS:apt:Kjellmansgatan 13 Rum 320#1216": [
   {
    "closed_at": "2026-10-17T22:18:38.983239+00:00",
    "final_days": null,
    "first_seen": "2026-10-14T22:19:39.402742+00:00",
    "id": "sgs-7GXmhfyWTFv6XqXdVbHKqkf4"
+  }
+ ],
+ "SGS:apt:Kjellmansgatan 7 Rum 205#1107": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-MYPpHDDckyV46BXttbCP7rwd"
+  }
+ ],
+ "SGS:apt:Kjellmansgatan 7 Rum 208#1104": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-Gpm9vHTkqJYg87hYdQyX6cRM"
+  }
+ ],
+ "SGS:apt:Kjellmansgatan 7 Rum 301#1211": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-JcJVqFmvwykXtRBtXYBQgBVx"
   }
  ],
  "SGS:apt:Kjellmansgatan 9 Rum 115#1009": [
@@ -1145,6 +1235,12 @@
    "id": "sgs-GBcchG6wwYcMVw94MPWQcvck"
   }
  ],
+ "SGS:apt:Lindholmsallén 29#1605": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-6txYqM4dXkyDGJFcMWbHvcqp"
+  }
+ ],
  "SGS:apt:Lindholmsallén 29#1702": [
   {
    "closed_at": "2026-11-04T23:19:50.780555+00:00",
@@ -1239,6 +1335,12 @@
    "id": "sgs-YyMgRjrbfYQwfQKGPv6WH4tg"
   }
  ],
+ "SGS:apt:Lisa Sass gata 12A#1003": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-QPHBvWDQr68DdymFGfDrwf9B"
+  }
+ ],
  "SGS:apt:Lisa Sass gata 12A#1209": [
   {
    "closed_at": "2026-10-21T22:01:53.519973+00:00",
@@ -1297,6 +1399,12 @@
    "final_days": null,
    "first_seen": "2026-11-08T23:19:13.842138+00:00",
    "id": "sgs-f6wrqTHTYMQpbVTtXpmMwCHM"
+  }
+ ],
+ "SGS:apt:Medicinaregatan 2 Rum 507#1308": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-hQ8dGJKmJ9tTXr8wKmwvr8dt"
   }
  ],
  "SGS:apt:Medicinaregatan 2#1016": [
@@ -1443,6 +1551,12 @@
    "id": "sgs-V9fMYwTQjGpjTW4HqQ6ttDhm"
   }
  ],
+ "SGS:apt:Mejerigatan 2 B Rum 423#1404": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-4MJqgfjVhJYgkRDKDcvYJcfg"
+  }
+ ],
  "SGS:apt:Mejerigatan 2 B Rum 523#1504": [
   {
    "closed_at": "2026-11-04T23:19:50.780555+00:00",
@@ -1547,6 +1661,10 @@
    "final_days": null,
    "first_seen": "2026-11-11T23:20:03.150676+00:00",
    "id": "sgs-mw7rCcd6DBRPRPhTvmFj8fKt"
+  },
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-6pPKkBc7C8qDwxtmdQX9tvtw"
   }
  ],
  "SGS:apt:Motgången 324 Rum 23#1103": [
@@ -1755,6 +1873,12 @@
    "id": "sgs-Qcx6vCkf8FhmHQmFRg8Y7xjT"
   }
  ],
+ "SGS:apt:Omgången 414#0901": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-G7jhrtYfMQr8yVvbyP7pwMqf"
+  }
+ ],
  "SGS:apt:Omgången 416 Rum 31#1201": [
   {
    "closed_at": "2026-10-31T23:19:32.576137+00:00",
@@ -1817,6 +1941,12 @@
    "id": "sgs-y84wH67wwDv7fqG8QrMbbywG"
   }
  ],
+ "SGS:apt:Omgången 448 Rum 22#1102": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-4My8dVMxRJhdVcyJpcqHHtBf"
+  }
+ ],
  "SGS:apt:Omgången 448#0901": [
   {
    "closed_at": "2026-10-24T22:18:29.087636+00:00",
@@ -1865,12 +1995,30 @@
    "id": "sgs-7HTdGT4TTwWFqwPPvpyqVMCT"
   }
  ],
+ "SGS:apt:Pennygången 30#1302": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-bPGKxvttB9HvwbJggbrMRfj7"
+  }
+ ],
+ "SGS:apt:Pennygången 42#1002": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-9RVmb8qjb9w9xTmD79bMKwwP"
+  }
+ ],
  "SGS:apt:Pennygången 8#1202": [
   {
    "closed_at": "2026-10-17T22:18:38.983239+00:00",
    "final_days": null,
    "first_seen": "2026-10-14T22:19:39.402742+00:00",
    "id": "sgs-MwPdjjRqXrfhhhfWcqMHmQYD"
+  }
+ ],
+ "SGS:apt:Plejadgatan 20#1001": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-qWvjYVXjyhvRhbthCGmCjkTv"
   }
  ],
  "SGS:apt:Plejadgatan 20#1105": [
@@ -1903,6 +2051,12 @@
    "final_days": null,
    "first_seen": "2026-10-21T22:01:53.519973+00:00",
    "id": "sgs-rTr67htYppGkt9DkFPgYymdb"
+  }
+ ],
+ "SGS:apt:Plejadgatan 22#1210": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-BHWDcGbHDh76RMbXyCpFqgWy"
   }
  ],
  "SGS:apt:Plejadgatan 22#1313": [
@@ -2027,6 +2181,12 @@
    "final_days": null,
    "first_seen": "2026-10-28T23:20:16.759431+00:00",
    "id": "sgs-x6DjmbrxkJbwBBvycXYDjrPR"
+  }
+ ],
+ "SGS:apt:Richertsgatan 2b Rum 2204#1106": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-QRh9DXK8x8qpJqCdKWVgBJxB"
   }
  ],
  "SGS:apt:Richertsgatan 2b Rum 2226#1115": [
@@ -2267,6 +2427,12 @@
    "id": "sgs-FvtbDbF4XYmRXyy6qdQCBWdd"
   }
  ],
+ "SGS:apt:Studiegången 3 Rum 325#1302": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-XY8RF7w9YFDMh6m8Hp8dhpF9"
+  }
+ ],
  "SGS:apt:Studiegången 4 Rum 007#1003": [
   {
    "closed_at": "2026-10-21T22:01:53.519973+00:00",
@@ -2393,6 +2559,12 @@
    "id": "sgs-YMdtVd6prKFYC7Dj8Bc6DQtf"
   }
  ],
+ "SGS:apt:Studiegången 6#1204": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-MgJTV6vbhtgbqmJYGbBbR8mh"
+  }
+ ],
  "SGS:apt:Studiegången 7#1002": [
   {
    "closed_at": "2026-11-01T23:20:29.572728+00:00",
@@ -2489,6 +2661,12 @@
    "id": "sgs-XhPxDhHmgdRg9YFmYRMMWWCr"
   }
  ],
+ "SGS:apt:Sven Brolids väg 3#1107": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-J89c9yxgkGrVfVtGrGKhVXvR"
+  }
+ ],
  "SGS:apt:Sven Brolids väg 3#1316": [
   {
    "closed_at": "2026-11-18T23:22:26.610144+00:00",
@@ -2535,6 +2713,18 @@
    "final_days": null,
    "first_seen": "2026-10-28T23:20:16.759431+00:00",
    "id": "sgs-HyPVMxMvBx8yXM7QwvKc7GPb"
+  }
+ ],
+ "SGS:apt:Tillgången 601#1205": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-4phRrKDTDwJQD6hWJhVqmTDj"
+  }
+ ],
+ "SGS:apt:Tillgången 602#1109": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-kdBgD8mDVPyPrYQh49GDvqcJ"
   }
  ],
  "SGS:apt:Tillgången 602#1411": [
@@ -2623,6 +2813,12 @@
    "id": "sgs-r8YVm8hy9pBvCGQkhTVCyqbR"
   }
  ],
+ "SGS:apt:Tyghusvägen 6#1004": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-fPm7g7q44MDGjB4BTV4CMKYg"
+  }
+ ],
  "SGS:apt:Tyghusvägen 6#1105": [
   {
    "closed_at": "2026-10-17T22:18:38.983239+00:00",
@@ -2701,6 +2897,12 @@
    "final_days": null,
    "first_seen": "2026-10-18T22:19:33.677315+00:00",
    "id": "sgs-KpgxdDHccjfGGT6vxPJXPx8x"
+  }
+ ],
+ "SGS:apt:Uppstigen 126 Rum 91#0901": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-g9YKh6Xp88m9jKBr7jGFDM6P"
   }
  ],
  "SGS:apt:Uppstigen 127 Rum 24#1104": [
@@ -2883,6 +3085,10 @@
    "final_days": null,
    "first_seen": "2026-11-18T23:22:26.610144+00:00",
    "id": "sgs-pGCh4JVTJvXpDCmc9CWDR784"
+  },
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-4Yw9qcd8bCmQcycBBXRrQY6Y"
   }
  ],
  "SGS:apt:Viktor Rydbergsgatan 48 Rum 458#1408": [
@@ -2891,6 +3097,12 @@
    "final_days": null,
    "first_seen": "2026-11-22T23:20:12.910478+00:00",
    "id": "sgs-HBgW8dVPMdxymjF8fbkcgG4v"
+  }
+ ],
+ "SGS:apt:Volrat Thamsgatan 12#0901": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-jb8H8YrFvptBTwXy64pjVCxc"
   }
  ],
  "SGS:apt:Volrat Thamsgatan 20#1002": [
@@ -2975,6 +3187,12 @@
    "id": "sgs-M4bP8qhqbMytvtC4QrDVvtMM"
   }
  ],
+ "SGS:apt:Åvägen 6 B#1207": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-7Rgy9VcJRXTmFD8JJPPJFJyq"
+  }
+ ],
  "SGS:apt:Åvägen 6 B#1208": [
   {
    "closed_at": "2026-10-17T22:18:38.983239+00:00",
@@ -2989,12 +3207,24 @@
    "id": "sgs-w69qMr8687dfMgDFGxXMtVFW"
   }
  ],
+ "SGS:apt:Åvägen 6 B#1322": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-HPCC6K9mFDQTKRfR8Xc6JYRX"
+  }
+ ],
  "SGS:apt:Övre Husargatan 13#1302": [
   {
    "closed_at": "2026-10-14T22:19:39.402742+00:00",
    "final_days": null,
    "first_seen": "2026-10-11T22:18:49.588637+00:00",
    "id": "sgs-DRFvFKpK8mtJThV6KTPGDGmq"
+  }
+ ],
+ "SGS:apt:Övre Sanatoriegatan 40#1201": [
+  {
+   "first_seen": "2026-11-29T23:22:03.771457+00:00",
+   "id": "sgs-yRtm6P4hbDvqG4whyt66RvMb"
   }
  ],
  "SGS:apt:Övre Sanatoriegatan 40#1202": [
