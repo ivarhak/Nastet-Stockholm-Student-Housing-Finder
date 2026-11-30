@@ -1237,6 +1237,8 @@
  ],
  "SGS:apt:Lindholmsallén 29#1605": [
   {
+   "closed_at": "2026-11-30T23:19:17.815403+00:00",
+   "final_days": null,
    "first_seen": "2026-11-29T23:22:03.771457+00:00",
    "id": "sgs-6txYqM4dXkyDGJFcMWbHvcqp"
   }
@@ -1663,6 +1665,8 @@
    "id": "sgs-mw7rCcd6DBRPRPhTvmFj8fKt"
   },
   {
+   "closed_at": "2026-11-30T23:19:17.815403+00:00",
+   "final_days": null,
    "first_seen": "2026-11-29T23:22:03.771457+00:00",
    "id": "sgs-6pPKkBc7C8qDwxtmdQX9tvtw"
   }

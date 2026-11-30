@@ -259,6 +259,58 @@
   "type": "Enkelrum med gruppkök",
   "unit": "SGS:apt:Motgången 328 Rum 82#0801"
  },
+ "sgs-6pPKkBc7C8qDwxtmdQX9tvtw": {
+  "address": "Motgången 316 Rum 23",
+  "area": "Olofshöjd",
+  "class": "corridor",
+  "closed_at": "2026-11-30T23:19:17.815403+00:00",
+  "deadline": "2026-11-30",
+  "final_days": null,
+  "first_seen": "2026-11-29T23:22:03.771457+00:00",
+  "floor": 1,
+  "last_seen": "2026-11-30T22:18:47.871286+00:00",
+  "move_in": "2026-12-07",
+  "obs": [
+   [
+    "2026-11-29T23:22:03.771457+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 2,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5049,
+  "size": 18.5,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Motgången 316 Rum 23#1103"
+ },
+ "sgs-6txYqM4dXkyDGJFcMWbHvcqp": {
+  "address": "Lindholmsallén 29",
+  "area": "Lindholmsallén",
+  "class": "1room",
+  "closed_at": "2026-11-30T23:19:17.815403+00:00",
+  "deadline": "2026-11-30",
+  "final_days": null,
+  "first_seen": "2026-11-29T23:22:03.771457+00:00",
+  "floor": 6,
+  "last_seen": "2026-11-30T22:18:47.871286+00:00",
+  "move_in": "2026-12-08",
+  "obs": [
+   [
+    "2026-11-29T23:22:03.771457+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 6079,
+  "size": 27.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Lindholmsallén 29#1605"
+ },
  "sgs-6xRRmkJmfdc9VxF4KW8hrR4x": {
   "address": "Studiegången 4 Rum 125",
   "area": "Rosendal",

@@ -6343,6 +6343,32 @@
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202620171"
  },
+ "bf-308551": {
+  "address": "Hanstavägen 49",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-11-30T23:18:48.577575+00:00",
+  "deadline": "2026-11-30",
+  "final_days": null,
+  "first_seen": "2026-11-16T23:19:19.021529+00:00",
+  "floor": 8,
+  "last_seen": "2026-11-30T22:18:23.999334+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-11-16T23:19:19.021529+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-17",
+  "rent": 6120,
+  "size": 23,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202616691"
+ },
  "bf-308552": {
   "address": "Skolgången 4A",
   "area": "Hallonbergen",
@@ -8345,6 +8371,58 @@
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202620842"
  },
+ "bf-309261": {
+  "address": "Hanstavägen 49",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-11-30T23:18:48.577575+00:00",
+  "deadline": "2026-11-30",
+  "final_days": null,
+  "first_seen": "2026-11-23T23:19:50.842511+00:00",
+  "floor": 10,
+  "last_seen": "2026-11-30T22:18:23.999334+00:00",
+  "move_in": "2026-12-01",
+  "obs": [
+   [
+    "2026-11-23T23:19:50.842511+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-24",
+  "rent": 5872,
+  "size": 24,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202616737"
+ },
+ "bf-309267": {
+  "address": "Valborgsmässovägen 13",
+  "area": "Midsommarkransen",
+  "class": "1room",
+  "closed_at": "2026-11-30T23:18:48.577575+00:00",
+  "deadline": "2026-11-30",
+  "final_days": null,
+  "first_seen": "2026-11-23T23:19:50.842511+00:00",
+  "floor": 0,
+  "last_seen": "2026-11-30T22:18:23.999334+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-11-23T23:19:50.842511+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-24",
+  "rent": 6093,
+  "size": 23,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202620766"
+ },
  "bf-309294": {
   "address": "Hanstavägen 49",
   "area": "Kista",
@@ -8474,6 +8552,32 @@
   "size": 24,
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202620930"
+ },
+ "bf-309303": {
+  "address": "Nekvägen 41",
+  "area": "Spånga",
+  "class": "1room",
+  "closed_at": "2026-11-30T23:18:48.577575+00:00",
+  "deadline": "2026-11-30",
+  "final_days": null,
+  "first_seen": "2026-11-24T23:18:44.274723+00:00",
+  "floor": 0,
+  "last_seen": "2026-11-30T22:18:23.999334+00:00",
+  "move_in": "2026-12-01",
+  "obs": [
+   [
+    "2026-11-24T23:18:44.274723+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 4,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-25",
+  "rent": 7131,
+  "size": 16,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202615128"
  },
  "bf-309395": {
   "address": "Sankt Göransgatan 151",
@@ -8734,6 +8838,58 @@
   "size": 20,
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202620982"
+ },
+ "bf-309560": {
+  "address": "Sjukhusbacken  20",
+  "area": "Södermalm",
+  "class": "1room",
+  "closed_at": "2026-11-30T23:18:48.577575+00:00",
+  "deadline": "2026-11-30",
+  "final_days": null,
+  "first_seen": "2026-11-26T23:19:08.513511+00:00",
+  "floor": 3,
+  "last_seen": "2026-11-30T22:18:23.999334+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-11-26T23:19:08.513511+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-27",
+  "rent": 11985,
+  "size": 56,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621072"
+ },
+ "bf-309610": {
+  "address": "Midskeppsgatan 1",
+  "area": "Södra Hammarbyhamnen",
+  "class": "1room",
+  "closed_at": "2026-11-30T23:18:48.577575+00:00",
+  "deadline": "2026-11-30",
+  "final_days": null,
+  "first_seen": "2026-11-26T23:19:08.513511+00:00",
+  "floor": 2,
+  "last_seen": "2026-11-30T22:18:23.999334+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-11-26T23:19:08.513511+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-27",
+  "rent": 6367,
+  "size": 21,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621092"
  },
  "sssb-Birka-Simrishamnsvägen 15-1609": {
   "address": "Simrishamnsvägen 15",
