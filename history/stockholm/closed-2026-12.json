@@ -1,4 +1,186 @@
 {
+ "bf-308612": {
+  "address": "Hanstavägen 49",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-12-01T23:19:14.029499+00:00",
+  "deadline": "2026-12-01",
+  "final_days": null,
+  "first_seen": "2026-11-16T23:19:19.021529+00:00",
+  "floor": 13,
+  "last_seen": "2026-12-01T22:19:00.095180+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-11-16T23:19:19.021529+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-17",
+  "rent": 11594,
+  "size": 50,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202618924"
+ },
+ "bf-308634": {
+  "address": "Hanstavägen 51",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-12-01T23:19:14.029499+00:00",
+  "deadline": "2026-12-01",
+  "final_days": null,
+  "first_seen": "2026-11-16T23:19:19.021529+00:00",
+  "floor": 7,
+  "last_seen": "2026-12-01T22:19:00.095180+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-11-16T23:19:19.021529+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-17",
+  "rent": 6296,
+  "size": 24,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202616732"
+ },
+ "bf-309266": {
+  "address": "Hanstavägen 49",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-12-01T23:19:14.029499+00:00",
+  "deadline": "2026-12-01",
+  "final_days": null,
+  "first_seen": "2026-11-23T23:19:50.842511+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-01T22:19:00.095180+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-11-23T23:19:50.842511+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 2,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-24",
+  "rent": 6085,
+  "size": 23,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202618997"
+ },
+ "bf-309328": {
+  "address": "Söderarmsvägen 28A",
+  "area": "Kärrtorp",
+  "class": "1room",
+  "closed_at": "2026-12-01T23:19:14.029499+00:00",
+  "deadline": "2026-12-01",
+  "final_days": null,
+  "first_seen": "2026-11-24T23:18:44.274723+00:00",
+  "floor": 0,
+  "last_seen": "2026-12-01T22:19:00.095180+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-11-24T23:18:44.274723+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-25",
+  "rent": 8310,
+  "size": 25,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202620349"
+ },
+ "bf-309369": {
+  "address": "Alfred Nobels allé 39C",
+  "area": "Flemingsberg",
+  "class": "1room",
+  "closed_at": "2026-12-01T23:19:14.029499+00:00",
+  "deadline": "2026-12-01",
+  "final_days": null,
+  "first_seen": "2026-11-24T23:18:44.274723+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-01T22:19:00.095180+00:00",
+  "move_in": "2027-04-01",
+  "obs": [
+   [
+    "2026-11-24T23:18:44.274723+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-25",
+  "rent": 13642,
+  "size": 75,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202620867"
+ },
+ "bf-309376": {
+  "address": "Björnkullaringen 26",
+  "area": "Flemingsberg",
+  "class": "corridor",
+  "closed_at": "2026-12-01T23:19:14.029499+00:00",
+  "deadline": "2026-12-01",
+  "final_days": null,
+  "first_seen": "2026-11-24T23:18:44.274723+00:00",
+  "floor": 0,
+  "last_seen": "2026-12-01T22:19:00.095180+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-11-24T23:18:44.274723+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-25",
+  "rent": 5012,
+  "size": 30,
+  "type": "Studentkorridor",
+  "unit": "Bostadsförmedlingen:apt:202620839"
+ },
+ "bf-309377": {
+  "address": "Visättravägen 30",
+  "area": "Flemingsberg",
+  "class": "1room",
+  "closed_at": "2026-12-01T23:19:14.029499+00:00",
+  "deadline": "2026-12-01",
+  "final_days": null,
+  "first_seen": "2026-11-24T23:18:44.274723+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-01T22:19:00.095180+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-11-24T23:18:44.274723+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-11-25",
+  "rent": 5036,
+  "size": 24,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202620831"
+ },
  "sssb-Idun-Norra Stationsgatan 99-1247": {
   "address": "Norra Stationsgatan 99",
   "area": "Idun",
