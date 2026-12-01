@@ -740,5 +740,19 @@
    "median_rent_sqm": 259.1,
    "new": 38
   }
+ },
+ "2026-12-01": {
+  "Bostadsförmedlingen": {
+   "available": 61,
+   "median_leader_days": null,
+   "median_rent_sqm": 269.0,
+   "new": 0
+  },
+  "SSSB": {
+   "available": 38,
+   "median_leader_days": 181.0,
+   "median_rent_sqm": 259.1,
+   "new": 0
+  }
  }
 }
