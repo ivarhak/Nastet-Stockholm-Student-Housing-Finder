@@ -438,5 +438,13 @@
    "median_rent_sqm": 224.9,
    "new": 38
   }
+ },
+ "2026-12-03": {
+  "AF Bostäder": {
+   "available": 50,
+   "median_leader_days": null,
+   "median_rent_sqm": 224.9,
+   "new": 0
+  }
  }
 }
