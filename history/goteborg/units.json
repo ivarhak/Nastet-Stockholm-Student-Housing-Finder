@@ -237,6 +237,8 @@
  ],
  "SGS:apt:Andra Långgatan 23 Rum 33#1303": [
   {
+   "closed_at": "2026-12-03T08:20:27.660989+00:00",
+   "final_days": null,
    "first_seen": "2026-12-02T23:24:05.606757+00:00",
    "id": "sgs-6HWGw4CBFPrQ9v9PHbM4qVQj"
   }
@@ -2843,6 +2845,8 @@
  ],
  "SGS:apt:Studiegången 4 Rum 319#1310": [
   {
+   "closed_at": "2026-12-03T08:20:27.660989+00:00",
+   "final_days": null,
    "first_seen": "2026-12-02T23:24:05.606757+00:00",
    "id": "sgs-xdvG4xtwhQB7kQ8qVJMv9RGM"
   }
