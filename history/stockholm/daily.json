@@ -771,14 +771,14 @@
  },
  "2026-12-03": {
   "Bostadsförmedlingen": {
-   "available": 68,
+   "available": 61,
    "median_leader_days": null,
-   "median_rent_sqm": 268.8,
-   "new": 0
+   "median_rent_sqm": 269.6,
+   "new": 16
   },
   "SSSB": {
    "available": 35,
-   "median_leader_days": 251,
+   "median_leader_days": 303,
    "median_rent_sqm": 264.7,
    "new": 35
   }
