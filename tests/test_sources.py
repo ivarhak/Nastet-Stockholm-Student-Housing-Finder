@@ -291,3 +291,171 @@ def test_new_street_routes_are_capped_per_run(monkeypatch, tmp_path):
     assert m.bike_route(a, c) is None                  # third new route: next run's
     assert m.bike_route(a, b)["minutes"] == 10         # cached ones still answer
     assert calls == ["bicycle", "pedestrian"]
+
+
+# ── Bostadsförmedlingen youth housing ────────────────────────────────────
+
+def _bf_ad(**kw):
+    base = {"AnnonsId": 1, "LagenhetId": 9, "Gatuadress": "Värtavägen 55", "Stadsdel": "Ladugårdsgärdet",
+            "Kommun": "Stockholm", "Hyra": 5481, "Yta": 24, "AntalRum": 1, "Vaning": 3,
+            "KoordinatLatitud": 59.34, "KoordinatLongitud": 18.1, "AnnonseradTill": "2026-12-13",
+            "AnnonseradFran": "2026-12-04", "Url": "/bostad/1/", "Student": False, "Ungdom": False,
+            "KompisUngdom": False, "BehallerKotid": True, "Lagenhetstyp": "Studentlägenhet"}
+    base.update(kw)
+    return base
+
+
+def test_bf_keeps_student_and_youth_ads_and_says_which(monkeypatch):
+    ads = [_bf_ad(AnnonsId=1, Student=True),
+           _bf_ad(AnnonsId=2, Ungdom=True, Lagenhetstyp="UngdomKorttid", BehallerKotid=True),
+           _bf_ad(AnnonsId=3, Ungdom=True, Lagenhetstyp="Ungdomslägenhet", BehallerKotid=False),
+           _bf_ad(AnnonsId=4, KompisUngdom=True, Lagenhetstyp="KompisUngdom"),
+           _bf_ad(AnnonsId=5, Lagenhetstyp="Vanlig")]          # the general queue: not ours
+
+    class R:
+        def raise_for_status(self): pass
+        def json(self): return ads
+    monkeypatch.setattr(m.requests, "get", lambda *a, **k: R())
+    rows = {l["id"]: l for l in m.fetch_bostadsformedlingen()}
+    assert sorted(rows) == ["bf-1", "bf-2", "bf-3", "bf-4"]
+    assert rows["bf-1"]["audience"] == "student" and rows["bf-1"]["youth_kind"] is None
+    assert (rows["bf-2"]["audience"], rows["bf-2"]["youth_kind"], rows["bf-2"]["keeps_queue"]) == ("youth", "short", True)
+    assert (rows["bf-3"]["youth_kind"], rows["bf-3"]["keeps_queue"], rows["bf-3"]["type"]) == ("permanent", False, "Ungdomslägenhet")
+    assert rows["bf-4"]["youth_kind"] == "shared"
+
+
+BF_YOUTH_PAGE = """
+<p>Det här är en <strong>ungdomsbostad</strong>.  Den kan sökas av dig som är mellan <strong>18</strong> och <strong>25 år</strong>.</p>
+<p><strong>Boendetid:</strong><br /> <strong>Från:</strong> 2027-01-01<br /> <strong>Till:</strong> Max 4 år<br /></p>
+<ul class="villkor-list"> <li>L&#xE4;gsta till&#xE5;tna &#xE5;lder: 18 &#xE5;r</li> <li>H&#xF6;gsta till&#xE5;tna &#xE5;lder: 25 &#xE5;r</li>
+<li>Folkbokf&#xF6;rd kommun: Solna</li> <li>Max antal hushållsmedlemmar: 3</li> </ul>
+"""
+BF_PERMANENT_PAGE = """
+<p>Denna lägenhet hyrs ut tillsvidare vilket innebär att <strong>din kötid nollställs</strong> om du tecknar kontrakt.</p>
+<ul class="villkor-list"> <li>Lägsta tillåtna ålder: 20 år</li> <li>Högsta tillåtna ålder: 20 år</li> </ul>
+"""
+
+
+def test_bf_youth_page_conditions():
+    out = m._bf_parse_detail(BF_YOUTH_PAGE)
+    assert (out["age_min"], out["age_max"], out["residency"], out["max_years"]) == (18, 25, "Solna", 4)
+    assert "queue_resets" not in out
+    perm = m._bf_parse_detail(BF_PERMANENT_PAGE)
+    assert (perm["age_min"], perm["age_max"], perm["queue_resets"]) == (20, 20, True)
+    # A student ad states none of it.
+    assert not {"age_min", "age_max", "residency", "queue_resets"} & set(m._bf_parse_detail(BF_PAGE))
+
+
+def test_youth_conditions_survive_a_reused_page():
+    now = datetime(2026, 12, 6, 8, tzinfo=timezone.utc)
+
+    class R:
+        status_code = 200
+        text = BF_YOUTH_PAGE
+        def raise_for_status(self): pass
+    calls = []
+    rows = [{"id": "bf-2", "provider": "Bostadsförmedlingen", "url": "u2", "audience": "youth"}]
+    m.bf_enrich_details(rows, [], now=now, fetch=lambda u: (calls.append(u), R())[1])
+    again = [{"id": "bf-2", "provider": "Bostadsförmedlingen", "url": "u2", "audience": "youth"}]
+    m.bf_enrich_details(again, rows, now=now + timedelta(hours=1), fetch=lambda u: (calls.append(u), R())[1])
+    assert calls == ["u2"] and (again[0]["age_min"], again[0]["age_max"], again[0]["residency"]) == (18, 25, "Solna")
+
+
+# ── SBS Student ──────────────────────────────────────────────────────────
+
+SBS_PAGE = """<html><body><main>
+<div class="listing__labels" role="list"> <span class="listing__city is-style-tag">Stockholm</span>
+ <span class="listing__tag is-style-tag">Student &amp; Ungdom</span>
+ <span class="listing__additional-tag is-style-tag reservera">Reservera</span>
+ <span class="listing__additional-tag is-style-tag kampanj">Kampanj</span> </div>
+<h1 class="wp-block-post-title">Nekvägen 35-41</h1>
+<div role="list" class="listing__dates"> <span class="listing__date listing__date-vacancy">Inflyttning: 1 jan. 2027</span> </div>
+<div class="entry-content"><p>På Campus Star erbjuder vi nyproducerade lägenheter.</p>
+<ul><li>Avgift om 182 kr/mån tillkommer utöver månadshyran för sängmadrass.</li></ul></div>
+<p class="listing__monthy-rent">6 949 kr/mån</p>
+<div class="listing__features features__included"> <span>Värme</span> <span>Bredband</span> </div>
+<div class="listing__features features__excluded"> <span>Router</span> <span>El</span> </div>
+<a href="https://lettingdocuments.blob.core.windows.net/public/x/plan.jpg">Planritning</a>
+<ul class="details">
+ <li><div class="detail__content"><span class="detail__label">Antal rum:</span> <span class="detail__value">1 rum och kök</span></div></li>
+ <li><div class="detail__content"><span class="detail__label">Boyta:</span> <span class="detail__value">16 m²</span></div></li>
+ <li><div class="detail__content"><span class="detail__label">Våning:</span> <span class="detail__value">4</span></div></li>
+</ul></main></body></html>"""
+
+
+def test_sbs_listing_page():
+    out = m._sbs_parse_detail(SBS_PAGE, "Nekvägen 35-41")
+    assert (out["rent_sek"], out["size_sqm"], out["rooms"], out["type"], out["floor"]) == (6949, 16.0, 1, "1 rum och kök", 4)
+    assert out["move_in"] == "2027-01-01" and out["move_in_note"] is None
+    assert out["el_included"] is False and not out["furnished"]
+    assert out["reservable"] and out["campaign"] and out["also_youth"]
+    assert out["floorplan_src"].endswith("plan.jpg")
+    by_agreement = m._sbs_parse_detail(SBS_PAGE.replace("1 jan. 2027", "Enligt överenskommelse"))
+    assert (by_agreement["move_in"], by_agreement["move_in_note"]) == (None, "by agreement")
+
+
+def test_sbs_dates():
+    assert m._sbs_date("8 dec. 2026") == "2026-12-08"
+    assert m._sbs_date("Inflyttning: 1 maj 2027") == "2027-05-01"
+    assert m._sbs_date("7 Dec. 2026") == "2026-12-07"
+    assert m._sbs_date("Enligt överenskommelse") is None
+
+
+def test_sbs_fetch_keeps_one_city_and_rereads_only_edited_pages(monkeypatch, tmp_path):
+    monkeypatch.setattr(m, "ADDRESS_CACHE_FILE", tmp_path / "addr.json")
+    monkeypatch.setattr(m.time, "sleep", lambda s: None)
+    monkeypatch.setattr(m, "geocode_listing_address", lambda street, area, cache, **kw: [59.377, 17.91])
+    api = [{"id": 27039, "link": "https://sbsstudent.se/lediga-bostader/nekvagen-35-41-3/",
+            "title": {"rendered": "Nekvägen 35-41"}, "date": "2026-11-18T10:00:00", "modified": "2026-12-06T04:05:51",
+            "class_list": ["listing", "cities-stockholm", "areas-campus-star"]},
+           {"id": 27088, "link": "https://sbsstudent.se/lediga-bostader/nekvagen-1-lgh-1003/",
+            "title": {"rendered": "Nekvägen 1 lgh 1003"}, "date": "2026-11-01T10:00:00", "modified": "2026-12-06T04:05:52",
+            "class_list": ["listing", "cities-stockholm", "areas-campus-stella"]},
+           {"id": 1, "link": "https://sbsstudent.se/lediga-bostader/panelgatan/", "title": {"rendered": "Panelgatan 3"},
+            "class_list": ["listing", "cities-malmo"], "modified": "x"}]
+    pages = []
+
+    class R:
+        def __init__(self, body, status=200): self.body, self.status_code = body, status
+        def raise_for_status(self): pass
+        def json(self): return self.body
+        @property
+        def text(self): return self.body
+
+    def get(url, **kw):
+        if url == m.SBS_API:
+            return R(api)
+        pages.append(url)
+        return R(SBS_PAGE)
+    now = datetime(2026, 12, 6, 9, tzinfo=timezone.utc)
+    rows, notes = m.fetch_sbs("stockholm", [], now=now, get=get)
+    assert notes == [] and [l["id"] for l in rows] == ["sbs-27039", "sbs-27088"] and len(pages) == 2
+    a, b = rows
+    assert (a["area"], a["address"], a["apartment_id"], a["provider"]) == ("Campus Star", "Nekvägen 35-41", "wp27039", "SBS Student")
+    assert (b["address"], b["apartment_id"]) == ("Nekvägen 1", "Nekvägen 1 lgh 1003")
+    assert a["rent_sek"] == 6949 and a["coords"] == [59.377, 17.91] and a["queue_days"] is None
+    # Next hour: nothing edited, nothing re-read.
+    again, _ = m.fetch_sbs("stockholm", rows, now=now + timedelta(hours=1), get=get)
+    assert len(pages) == 2 and again[0]["rent_sek"] == 6949
+    # SBS edits one listing: only that one is read again.
+    api[1]["modified"] = "2026-12-06T12:00:00"
+    m.fetch_sbs("stockholm", again, now=now + timedelta(hours=2), get=get)
+    assert pages[2:] == ["https://sbsstudent.se/lediga-bostader/nekvagen-1-lgh-1003/"]
+
+
+def test_youth_and_new_sources_stay_out_of_the_market_verdict(tmp_path):
+    import json
+    import history
+    city = tmp_path / "stockholm"
+    city.mkdir()
+    daily = {}
+    for i in range(40):
+        d = (datetime(2026, 10, 1) + timedelta(days=i)).date().isoformat()
+        daily[d] = {"SSSB": {"available": 30, "median_rent_sqm": 280}}
+        if i >= 35:      # youth and a new landlord arrive in the last week
+            daily[d]["Bostadsförmedlingen (ungdom)"] = {"available": 37, "median_rent_sqm": 300}
+            daily[d]["SBS Student"] = {"available": 12, "median_rent_sqm": 330}
+    ms = history.market_summary(daily, {}, "2026-11-09")
+    assert ms["now"]["available"] == 30 and ms["components"]["availability"] == 0
+    assert history.stat_provider({"provider": "Bostadsförmedlingen", "audience": "youth"}) == "Bostadsförmedlingen (ungdom)"
+    assert history.stat_provider({"provider": "Bostadsförmedlingen", "audience": "student"}) == "Bostadsförmedlingen"

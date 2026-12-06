@@ -193,7 +193,10 @@ def enrich_floorplans(site: Path, payloads: dict) -> None:
     shown_debug = False
     for city, data in payloads.items():
         for l in data["listings"]:
-            if l.get("provider") != "SSSB" or not l.get("url"):
+            # SBS Student states its plan's own address on the listing page
+            # (read by monitor.fetch_sbs), so there is nothing to look for.
+            direct = l.get("floorplan_src") if l.get("provider") == "SBS Student" else None
+            if not (l.get("provider") == "SSSB" or direct) or not l.get("url"):
                 continue
             key = plan_key(l["id"])
             rec = index.get(key)
@@ -206,11 +209,14 @@ def enrich_floorplans(site: Path, payloads: dict) -> None:
                 rec = {"checked": now().isoformat(timespec="seconds"), "file": None, "src": None,
                        "parser": PLAN_PARSER, "render": PLAN_RENDER}
                 try:
-                    page = session.get(l["url"], timeout=20)
-                    page.raise_for_status()
-                    cands = find_plan_links(page.text, page.url) or \
-                        widget_plan_links(session, page.url, debug=not shown_debug)
-                    if not shown_debug:
+                    if direct:
+                        cands = [direct]
+                    else:
+                        page = session.get(l["url"], timeout=20)
+                        page.raise_for_status()
+                        cands = find_plan_links(page.text, page.url) or \
+                            widget_plan_links(session, page.url, debug=not shown_debug)
+                    if not shown_debug and not direct:
                         # The first page's candidates, so a changed page layout
                         # shows up here rather than as silently missing plans.
                         shown_debug = True

@@ -607,17 +607,18 @@ CITIES = {
         "areas": AREAS,
         "area_addresses": AREA_ADDRESSES,
         "area_aliases": AREA_ALIASES,
-        "providers": ["SSSB", "Bostadsförmedlingen"],
-        "fetchers": ["sssb", "bostadsformedlingen"],
+        "providers": ["SSSB", "Bostadsförmedlingen", "SBS Student"],
+        "fetchers": ["sssb", "bostadsformedlingen", "sbs_stockholm"],
         # What this city's data does and doesn't cover, shown on the page. Every
         # city needs one: none of them is the whole market, and a dashboard that
         # doesn't say so reads as "there is nothing else", which is worse than
         # saying "there is more, but not here". Lund's will have to name LKF,
         # whose student stock has no findable public vacancy list (checked
         # 2026-08-09), and Göteborg's that SGS publishes no queue figure.
-        "coverage_note": "Covers SSSB and Bostadsförmedlingen (which is also where "
-                         "Svenska Bostäder's student flats are advertised). Other "
-                         "Stockholm landlords aren't included.",
+        "coverage_note": "Covers SSSB, SBS Student and Bostadsförmedlingen's student "
+                         "and youth housing (which is also where Svenska Bostäder's, "
+                         "Stockholmshem's and Micasa's student flats are advertised). "
+                         "Other Stockholm landlords, and HomeQ, aren't included.",
         # Links rendered alongside the note. Kept as structured data rather than
         # HTML in the string, so nothing from a data file is ever injected as
         # markup — the dashboard builds real anchor elements from these.
@@ -633,7 +634,8 @@ CITIES = {
         # Where a visitor should actually apply. Per city, because a Lund
         # listing pointing at sssb.se would be worse than pointing nowhere.
         "sources": [{"label": "sssb.se", "url": "https://sssb.se"},
-                    {"label": "bostad.stockholm.se", "url": "https://bostad.stockholm.se"}],
+                    {"label": "bostad.stockholm.se", "url": "https://bostad.stockholm.se"},
+                    {"label": "sbsstudent.se", "url": "https://sbsstudent.se/lediga-bostader/"}],
         "grocery_bbox": GROCERY_BBOX,
         # What the dashboard's max-commute slider opens at.
         "max_commute_default": 45,
@@ -2366,6 +2368,19 @@ BF_DETAIL_MAX_AGE_H = 6
 _BF_MOVEIN_RE = re.compile(r'apartment-facts__text">\s*Inflytt\s*</span>\s*<span[^>]*>\s*(\d{4}-\d\d-\d\d)')
 _BF_QUEUE_BLOCK_RE = re.compile(r"Längsta anmälda kötider.*?</ul>", re.S)
 _BF_HISTORY_RE = re.compile(r"förmedlat\s+(\d+)\s.*?(\d+)\s*procent av dem hade en kötid kortare än\s*(\d+)\s*år", re.S)
+# Youth ads state who may apply as a short list of conditions, and their
+# contract terms under "Boendetid". Read off real pages, 2026-12-06:
+#   <li>Lägsta tillåtna ålder: 18 år</li> <li>Högsta tillåtna ålder: 25 år</li>
+#   <li>Folkbokförd kommun: Solna</li>
+#   <strong>Till:</strong> Max 4 år
+#   ... hyrs ut tillsvidare vilket innebär att <strong>din kötid nollställs</strong>
+_BF_AGE_MIN_RE = re.compile(r"Lägsta tillåtna ålder:\s*(\d+)\s*år")
+_BF_AGE_MAX_RE = re.compile(r"Högsta tillåtna ålder:\s*(\d+)\s*år")
+_BF_RESIDENCY_RE = re.compile(r"Folkbokförd kommun:\s*([^<\n]+?)\s*<")
+_BF_MAX_YEARS_RE = re.compile(r"Till:\s*(?:</strong>)?\s*Max\s*(\d+)\s*år")
+# Every field the ad page adds, so a reuse or a failed fetch carries all of them.
+_BF_DETAIL_KEYS = ("move_in", "bf_queue_dates", "bf_history", "bf_detail_at",
+                   "age_min", "age_max", "residency", "max_years", "queue_resets")
 
 
 def _bf_parse_detail(page: str) -> dict:
@@ -2380,6 +2395,19 @@ def _bf_parse_detail(page: str) -> dict:
     h = _BF_HISTORY_RE.search(re.sub(r"<[^>]+>", " ", text))
     if h:
         out["bf_history"] = {"placed": int(h.group(1)), "pct_under": int(h.group(2)), "years": int(h.group(3))}
+    lo, hi = _BF_AGE_MIN_RE.search(text), _BF_AGE_MAX_RE.search(text)
+    if lo:
+        out["age_min"] = int(lo.group(1))
+    if hi:
+        out["age_max"] = int(hi.group(1))
+    res = _BF_RESIDENCY_RE.search(text)
+    if res:
+        out["residency"] = res.group(1).strip()
+    yrs = _BF_MAX_YEARS_RE.search(text)
+    if yrs:
+        out["max_years"] = int(yrs.group(1))
+    if "kötid nollställs" in text:
+        out["queue_resets"] = True
     return out
 
 
@@ -2402,7 +2430,7 @@ def bf_enrich_details(listings: list[dict], previous: list[dict], now=None, max_
             except ValueError:
                 fresh = False
         if fresh:
-            for k in ("move_in", "bf_queue_dates", "bf_history", "bf_detail_at"):
+            for k in _BF_DETAIL_KEYS:
                 if p.get(k) is not None:
                     l[k] = p[k]
             stats["reused"] += 1
@@ -2416,7 +2444,7 @@ def bf_enrich_details(listings: list[dict], previous: list[dict], now=None, max_
             time.sleep(0.25)          # gentle: one page at a time
         except Exception as e:  # noqa: BLE001 — a missing detail never drops a listing
             # Keep what we knew, even if stale, rather than blanking it.
-            for k in ("move_in", "bf_queue_dates", "bf_history", "bf_detail_at"):
+            for k in _BF_DETAIL_KEYS:
                 if p.get(k) is not None:
                     l[k] = p[k]
             stats["failed"] += 1
@@ -2426,8 +2454,31 @@ def bf_enrich_details(listings: list[dict], previous: list[dict], now=None, max_
     return stats
 
 
+# Youth housing (ungdomsbostäder): open to an age band rather than to students,
+# and the one other part of BF's feed a student can realistically get. Three
+# kinds, and the difference matters to whoever signs: a short-term youth
+# contract keeps your BF queue time, a permanent youth flat RESETS it to zero.
+_BF_YOUTH_KIND = {"UngdomKorttid": "short", "Ungdomslägenhet": "permanent",
+                  "KompisUngdom": "shared"}
+_BF_YOUTH_TYPE = {"short": "Ungdomsbostad, korttid", "permanent": "Ungdomslägenhet",
+                  "shared": "Kompiskontrakt, ungdom"}
+
+
+def _bf_youth_kind(ad: dict) -> str | None:
+    """'short' | 'permanent' | 'shared' for a youth ad, None for anything else."""
+    if not (_bf_truthy(ad.get("Ungdom")) or _bf_truthy(ad.get("KompisUngdom"))):
+        return None
+    kind = _BF_YOUTH_KIND.get(str(ad.get("Lagenhetstyp") or ""))
+    if kind:
+        return kind
+    if _bf_truthy(ad.get("KompisUngdom")):
+        return "shared"
+    # An unrecognised youth type: judge it by what matters, the queue time.
+    return "short" if _bf_truthy(ad.get("BehallerKotid")) else "permanent"
+
+
 def fetch_bostadsformedlingen() -> list[dict]:
-    """Fetch current STUDENT ads from Bostadsförmedlingen's public JSON feed.
+    """Fetch current STUDENT and YOUTH ads from Bostadsförmedlingen's public JSON feed.
 
     Every ad carries its own coordinates and landlord (hyresvärd) — e.g.
     Svenska Bostäder — so these get precise per-listing pins on the map
@@ -2487,17 +2538,18 @@ def fetch_bostadsformedlingen() -> list[dict]:
         # from the first 20 keys alphabetically.
         print(f"  first ad's fields: {sorted(ads[0].keys())}")
 
-    # Student housing only — the rest of this feed is the general Stockholm
-    # rental queue, which isn't what this tool is for.
+    # Student and youth housing only — the rest of this feed is the general
+    # Stockholm rental queue, which isn't what this tool is for.
     unknown_flag = 0
     links_from_feed = 0
     listings = []
     for ad in ads:
         is_student = _bf_is_student(ad)
-        if is_student is None:
+        youth = None if is_student else _bf_youth_kind(ad)
+        if is_student is None and youth is None:
             unknown_flag += 1
             continue
-        if not is_student:
+        if not is_student and not youth:
             continue
 
         ad_id = _bf_field(ad, "AnnonsId", "annonsid", "Id")
@@ -2540,7 +2592,14 @@ def fetch_bostadsformedlingen() -> list[dict]:
             # `Lagenhetstyp` is this feed's equivalent of the SSSB card's type
             # line ("Korridorrum", "1 rum och kök"), so it renders in the same
             # slot on the row.
-            "type": _bf_field(ad, "Lagenhetstyp", "Lägenhetstyp", "BostadTyp") or None,
+            "type": (_BF_YOUTH_TYPE[youth] if youth
+                     else _bf_field(ad, "Lagenhetstyp", "Lägenhetstyp", "BostadTyp") or None),
+            # Who may apply. Youth ads also carry their age band, any residency
+            # rule and whether signing resets your queue time — those come from
+            # the ad's own page (bf_enrich_details).
+            "audience": "youth" if youth else "student",
+            "youth_kind": youth,
+            "keeps_queue": _bf_tristate(ad, "BehallerKotid"),
             # `Vaning` is confirmed present, so the dashboard's floor sliders do
             # reach BF ads. None still means "not stated", which never hides one.
             "floor": _bf_field(ad, "Vaning", "Våning", "Floor", "Etage"),
@@ -2572,7 +2631,8 @@ def fetch_bostadsformedlingen() -> list[dict]:
         })
 
     with_coords = sum(1 for l in listings if l["coords"])
-    print(f"  kept {len(listings)} student ad(s) of {len(ads)} total "
+    n_youth = sum(1 for l in listings if l["audience"] == "youth")
+    print(f"  kept {len(listings) - n_youth} student and {n_youth} youth ad(s) of {len(ads)} total "
           f"({with_coords} with coordinates)")
 
     # If the feed never told us whether an ad is student housing, the field name
@@ -2955,6 +3015,167 @@ def fetch_sssb(debug: bool = False, use_login: bool = False,
     return rows, []
 
 
+# ── SBS Student (Studentbostäder i Norden), Stockholm ────────────────────
+#
+# A student landlord with its own free queue (points from age 13) rather than
+# Bostadsförmedlingen's. Their site is WordPress: the public REST API lists
+# every vacancy with its city as a class ("cities-stockholm") and its campus
+# ("areas-campus-stella"), and each listing's own page carries rent, size,
+# rooms, floor and move-in. Robots.txt allows both; their letting policy says
+# nothing against reading them. Checked from a CI runner 2026-12-06.
+#
+# One page per vacancy, re-read only when SBS has edited it (the REST
+# `modified` stamp) or after SBS_DETAIL_MAX_AGE_H, and carried between runs in
+# the published listings like BF's ad pages — about a dozen pages a day.
+SBS_API = "https://sbsstudent.se/wp-json/wp/v2/listing"
+SBS_SITE = "https://sbsstudent.se/lediga-bostader/"
+SBS_DETAIL_MAX_AGE_H = 24
+_SBS_DETAIL_KEYS = ("rent_sek", "size_sqm", "rooms", "type", "floor", "move_in", "move_in_note",
+                    "el_included", "furnished", "campaign", "reservable", "also_youth",
+                    "floorplan_src", "raw_text", "sbs_detail_at")
+_SV_MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "maj": 5, "may": 5, "jun": 6, "jul": 7,
+              "aug": 8, "sep": 9, "okt": 10, "oct": 10, "nov": 11, "dec": 12}
+
+
+def _sbs_date(text: str | None) -> str | None:
+    """'8 dec. 2026' / '1 jan. 2027' / '7 Dec. 2026' -> ISO date; else None."""
+    m = re.search(r"(\d{1,2})\s+([A-Za-zåäö]{3})[a-zåäö]*\.?\s+(\d{4})", text or "")
+    if not m or m.group(2).lower() not in _SV_MONTHS:
+        return None
+    try:
+        return datetime(int(m.group(3)), _SV_MONTHS[m.group(2).lower()], int(m.group(1))).date().isoformat()
+    except ValueError:
+        return None
+
+
+def _sbs_parse_detail(page: str, title: str = "") -> dict:
+    """The fields an SBS listing page states. Read from the page's own classes
+    (listing__labels, listing__monthy-rent, detail__label/value, features__*),
+    checked against real pages 2026-12-06."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(page, "html.parser")
+    labels = [x.get_text(" ", strip=True) for x in soup.select(".listing__labels > *")]
+    details = {}
+    for item in soup.select(".detail__content"):
+        k, v = item.select_one(".detail__label"), item.select_one(".detail__value")
+        if k and v:
+            details[k.get_text(strip=True).rstrip(":")] = v.get_text(" ", strip=True)
+    included = {x.get_text(strip=True) for x in soup.select(".features__included > *")}
+    excluded = {x.get_text(strip=True) for x in soup.select(".features__excluded > *")}
+    rent = soup.select_one(".listing__monthy-rent, .listing__monthly-rent")
+    # "Inflyttning: 8 dec. 2026" sits in the facts list under the address.
+    vac = soup.select_one(".listing__date-vacancy") or soup.select_one(".listing__dates")
+    move = re.search(r"Inflyttning:\s*(.+)", vac.get_text(" ", strip=True)) if vac else None
+    move_text = move.group(1).strip() if move else None
+    plan = next((a.get("href") for a in soup.select("a") if a.get_text(strip=True) == "Planritning"), None)
+    rooms_text = details.get("Antal rum")
+    rooms = re.match(r"(\d+)", rooms_text or "")
+    el = True if "El" in included else False if "El" in excluded else None
+    desc = soup.select_one(".entry-content p")
+    return {
+        "rent_sek": _num(re.sub(r"[^\d]", "", rent.get_text()) if rent else None, int),
+        "size_sqm": _num((re.match(r"([\d,.]+)", details.get("Boyta", "")) or [None, None])[1]),
+        "rooms": int(rooms.group(1)) if rooms else None,
+        "type": rooms_text,
+        "floor": _num(details.get("Våning"), int),
+        "move_in": _sbs_date(move_text),
+        # "Enligt överenskommelse" — move in when you agree a date with them.
+        "move_in_note": "by agreement" if move_text and "överenskommelse" in move_text.lower() else None,
+        "el_included": el,
+        "furnished": "Möblerad" in labels or "Möbler" in included,
+        "campaign": "Kampanj" in labels,
+        # Can be reserved before the admission decision and signed on it.
+        "reservable": "Reservera" in labels,
+        # Open to under-28s as well as students.
+        "also_youth": "Student & Ungdom" in labels,
+        "floorplan_src": plan,
+        "raw_text": " ".join(labels) + " " + (desc.get_text(" ", strip=True)[:300] if desc else ""),
+    }
+
+
+def fetch_sbs(city_tag: str = "stockholm", previous: list | None = None, now=None,
+              get=None) -> tuple[list[dict], list[str]]:
+    """SBS Student's vacancies in one city. Returns (listings, notes)."""
+    now = now or datetime.now(timezone.utc)
+    get = get or (lambda url, **kw: requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=25, **kw))
+    print(f"fetching SBS Student vacancies ({city_tag})...")
+    rows, notes = [], []
+    for page in range(1, 6):
+        try:
+            resp = get(SBS_API, params={"per_page": 100, "page": page,
+                                        "_fields": "id,link,title,class_list,date,modified"})
+            if resp.status_code == 400 and page > 1:
+                break          # WordPress answers 400 past the last page
+            resp.raise_for_status()
+            batch = resp.json()
+        except (requests.RequestException, ValueError) as e:
+            notes.append(f"vacancy list → {_why(e)[1]}")
+            print(f"  ! SBS vacancy list page {page} → {_why(e)[1]}")
+            return [], notes
+        rows += batch
+        if len(batch) < 100:
+            break
+    here = [x for x in rows if f"cities-{city_tag}" in (x.get("class_list") or [])]
+    print(f"  {len(rows)} vacancies across SBS's cities, {len(here)} in {city_tag}")
+
+    prev = {l["id"]: l for l in (previous or []) if l.get("provider") == "SBS Student"}
+    addr_cache = _load_address_cache()
+    stats = {"fetched": 0, "reused": 0, "failed": 0}
+    listings = []
+    for x in here:
+        lid = f"sbs-{x['id']}"
+        import html as _html
+        title = _html.unescape((x.get("title") or {}).get("rendered") or "").strip()
+        campus = next((c[len("areas-"):] for c in x.get("class_list") or [] if c.startswith("areas-")), "")
+        area = campus.replace("-", " ").title() if campus else "SBS"
+        # "Nekvägen 1 lgh 1003" names one flat; "Nekvägen 35-41" a building
+        # whose flats are listed several times over, so those keep SBS's own
+        # id to stay apart in the history.
+        address = re.sub(r"\s+lgh\s+\S+$", "", title).strip()
+        l = {
+            "id": lid, "provider": "SBS Student", "landlord": None,
+            "area": area, "address": address,
+            "apartment_id": title if " lgh " in title else f"wp{x['id']}",
+            "queue_days": None, "deadline": None, "audience": "student",
+            "published_at": (x.get("date") or "")[:10] or None,
+            "url": x.get("link"), "sbs_modified": x.get("modified"),
+        }
+        p = prev.get(lid) or {}
+        fresh = False
+        if p.get("sbs_detail_at") and p.get("sbs_modified") == x.get("modified"):
+            try:
+                fresh = (now - datetime.fromisoformat(p["sbs_detail_at"])).total_seconds() < SBS_DETAIL_MAX_AGE_H * 3600
+            except ValueError:
+                fresh = False
+        if fresh:
+            l.update({k: p[k] for k in _SBS_DETAIL_KEYS if k in p})
+            stats["reused"] += 1
+        else:
+            try:
+                resp = get(x["link"])
+                resp.raise_for_status()
+                l.update(_sbs_parse_detail(resp.text, title))
+                l["sbs_detail_at"] = now.isoformat()
+                stats["fetched"] += 1
+                time.sleep(0.5)
+            except Exception as e:  # noqa: BLE001 — a missing page never drops a listing
+                l.update({k: p[k] for k in _SBS_DETAIL_KEYS if k in p})
+                stats["failed"] += 1
+                print(f"  · SBS page {x.get('link')} → {_why(e)[1]}")
+        # A street-number range ("Nekvägen 35-41") is a block; its first number
+        # is enough to put the pin on it.
+        street = re.sub(r"(\d+)\s*-\s*\d+", r"\1", address)
+        l["coords"] = geocode_listing_address(street, area, addr_cache,
+                                              hint=f"{street}, Stockholm, Sweden")
+        listings.append(l)
+    print(f"  SBS pages: {stats['fetched']} fetched, {stats['reused']} reused, {stats['failed']} failed · "
+          f"{sum(1 for l in listings if l.get('coords'))}/{len(listings)} placed on the map")
+    for l in listings[:4]:
+        print(f"    [{l['area']}] {l['address']} rent={l.get('rent_sek')} size={l.get('size_sqm')} "
+              f"type={l.get('type')!r} move_in={l.get('move_in') or l.get('move_in_note')}")
+    return listings, notes
+
+
 # Which fetchers exist, and — the part that matters — whether each one's listings
 # are placed by *area* or by their own coordinates. That single flag decides
 # which listings get an address geocoded, which areas exist at all, and which get
@@ -2967,6 +3188,9 @@ PROVIDER_FETCHERS = {
     "sgs":                 {"fn": lambda **kw: fetch_sgs(), "provider": "SGS", "areas": True},
     "afbostader":          {"fn": lambda **kw: fetch_afbostader(),
                             "provider": "AF Bostäder", "areas": True},
+    # Given the previous run's listings, so unchanged vacancy pages aren't re-read.
+    "sbs_stockholm":       {"fn": lambda **kw: fetch_sbs("stockholm", kw.get("previous")),
+                            "provider": "SBS Student", "areas": False, "wants_previous": True},
 }
 
 
@@ -3069,7 +3293,10 @@ def _run_scrape_impl(debug: bool = False, use_login: bool = False,
         if not spec:
             raise SystemExit(f"{city}: unknown provider fetcher {key!r} — known: "
                              f"{', '.join(sorted(PROVIDER_FETCHERS))}")
-        rows, notes = spec["fn"](debug=debug, use_login=use_login, http_only=http_only)
+        kw = {"debug": debug, "use_login": use_login, "http_only": http_only}
+        if spec.get("wants_previous"):
+            kw["previous"] = previous.get("listings", [])
+        rows, notes = spec["fn"](**kw)
         rows, notes = _guard_empty_provider(spec["provider"], rows, list(notes), previous)
         # Stamped here rather than trusted from the fetcher. A fetcher that
         # forgot would otherwise have its listings quietly treated as

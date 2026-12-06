@@ -161,6 +161,18 @@ def _reopen_if_blip(cdir: Path, units: dict, lid: str, now: str):
     return None
 
 
+def stat_provider(listing: dict) -> str:
+    """The provider a listing is counted under in the statistics. Youth flats
+    are Bostadsförmedlingen's, but a different market from its student flats —
+    other rules, other rents — so they get their own row rather than bending
+    the student figures (and the market verdict, which leaves them out)."""
+    p = listing.get("provider") or "?"
+    return f"{p} (ungdom)" if listing.get("audience") == "youth" else p
+
+
+YOUTH_SUFFIX = " (ungdom)"
+
+
 def segment_key(area: str | None, cls: str) -> str:
     return f"{area or 'Unknown'}|{cls}"
 
@@ -200,7 +212,7 @@ def update_city(hist_dir: Path, city: str, payload: dict, now: str | None = None
             ukey = unit_key(l)
             prior = units.get(ukey, [])
             rec = {
-                "provider": l.get("provider"), "area": l.get("area"),
+                "provider": stat_provider(l), "area": l.get("area"),
                 "type": l.get("type"), "class": type_class(l),
                 "rent": l.get("rent_sek"), "size": l.get("size_sqm"),
                 "floor": l.get("floor"), "address": l.get("address"),
@@ -264,7 +276,7 @@ def update_city(hist_dir: Path, city: str, payload: dict, now: str | None = None
     day = now[:10]
     rows = {}
     for l in payload.get("listings") or []:
-        p = l.get("provider") or "?"
+        p = stat_provider(l)
         r = rows.setdefault(p, {"available": 0, "rent_sqm": [], "leader_days": []})
         r["available"] += 1
         v = rent_per_sqm(l)
@@ -342,11 +354,21 @@ def market_summary(daily: dict, closed: dict, today: str) -> dict | None:
     cut = (datetime.fromisoformat(today) - timedelta(days=7)).date().isoformat()
     base_from = (datetime.fromisoformat(today) - timedelta(days=63)).date().isoformat()
 
+    # Student housing only, and only from providers recorded since the start
+    # of the baseline: youth flats are not what the verdict is about, and a
+    # source added later (SBS Student, 2026-12-06) would otherwise read as a
+    # sudden glut until it had a baseline of its own.
+    first_day = next((d for d in days if d >= base_from), days[0])
+    steady = {p for p in daily[first_day] if not p.endswith(YOUTH_SUFFIX)}
+
+    def student_rows(d):
+        return [r for p, r in daily[d].items() if p in steady]
+
     def avg_over(lo, hi, field, agg):
         vals = []
         for d in days:
             if lo <= d < hi:
-                rows = daily[d].values()
+                rows = student_rows(d)
                 v = agg([r.get(field) for r in rows if r.get(field) is not None])
                 if v is not None:
                     vals.append(v)
@@ -384,7 +406,7 @@ def market_summary(daily: dict, closed: dict, today: str) -> dict | None:
         "baseline": {"available": base_avail and round(base_avail, 1),
                      "rent_sqm": base_rent and round(base_rent, 1), "final_days": base_fin},
         # Sparkline material: total available per day.
-        "series": [[d, sum(r.get("available") or 0 for r in daily[d].values())] for d in days[-90:]],
+        "series": [[d, sum(r.get("available") or 0 for r in student_rows(d))] for d in days[-90:]],
     }
 
 
