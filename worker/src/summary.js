@@ -67,7 +67,7 @@ export function summarize(env, sub, data, now = new Date()) {
   const L = data.listings || [];
   const seen = new Set(sub.seen || []);
   const fresh = L.filter(l => !seen.has(l.id));
-  const fit = l => fits(sub, l, data);
+  const fit = l => fits(sub, l, data, today);
   const freshFit = fresh.filter(fit);
   const freshLead = freshFit.filter(l => wouldGet(sub, l, today) === true);
   const freshOpen = freshFit.filter(l => wouldGet(sub, l, today) === null);
@@ -130,7 +130,7 @@ export function summarize(env, sub, data, now = new Date()) {
 export function preview(sub, data, now = new Date()) {
   const today = stockholmToday(now);
   const L = (data && data.listings) || [];
-  const allFit = L.filter(l => fits(sub, l, data));
+  const allFit = L.filter(l => fits(sub, l, data, today));
   const queued = allFit.filter(l => typeof l.queue_days === 'number');
   const lead = queued.filter(l => wouldGet(sub, l, today) === true).length;
   const mine = runningDays(sub, today);

@@ -36,7 +36,10 @@ function field(env, sub, data, l, today, isNew) {
   const get = wouldGet(sub, l, today);
   const facts = [l.rent_sek != null ? `**${nf(l.rent_sek)} kr**${l.rent_months && l.rent_months < 12 ? ` (${l.rent_months} months a year)` : ''}` : null,
                  l.size_sqm ? `${l.size_sqm} m²` : null,
-                 bike != null ? `${bike} min by bike` : null, l.type ? String(l.type) : null].filter(Boolean).join(' · ');
+                 bike != null ? `${bike} min by bike` : null, l.type ? String(l.type) : null,
+                 l.audience === 'youth' && l.age_min != null ? `ages ${l.age_min}–${l.age_max}` : null].filter(Boolean).join(' · ');
+  // A permanent youth flat resets your Bostadsförmedlingen queue time.
+  const warn = l.audience === 'youth' && (l.queue_resets || l.keeps_queue === false) ? '\n⚠️ signing resets your Bostadsförmedlingen queue time' : '';
   // Bostadsförmedlingen: where you stand among those who've applied so far.
   const bf = bfStanding(sub, l);
   const bfText = bf ? (bf.nobody ? '✅ nobody has applied yet' : bf.lead ? '✅ you\'d lead so far' : `${nf(bf.short)} days short so far`)
@@ -51,7 +54,7 @@ function field(env, sub, data, l, today, isNew) {
     // SSSB rooms in one building often look identical; the apartment number
     // (the last part of the id, "sssb-Strix-Armégatan 32 A-1213") tells them apart.
     name: clip(`${isNew ? '🆕 ' : ''}${l.address || l.area}${unit(l) ? ` (lgh ${unit(l)})` : ''}${l.address && l.area ? ` · ${l.area}` : ''}`, 250),
-    value: clip(`${facts}\n${timing} · [Open ↗](${url})`, 1020),
+    value: clip(`${facts}${warn}\n${timing} · [Open ↗](${url})`, 1020),
   };
 }
 
@@ -110,7 +113,7 @@ function footer(sub) {
 export function cards(env, sub, data, now = new Date(), mode = 'all') {
   const today = stockholmToday(now);
   const L = data.listings || [];
-  const fitting = L.filter(l => fits(sub, l, data));
+  const fitting = L.filter(l => fits(sub, l, data, today));
   const seen = new Set(sub.seen || []);
   const isNew = l => sub.seen && !seen.has(l.id);
   const bike = l => commuteMin(l, data, sub.campus) ?? 999;

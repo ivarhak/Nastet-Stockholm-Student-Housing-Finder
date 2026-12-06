@@ -3136,8 +3136,10 @@ def fetch_sbs(city_tag: str = "stockholm", previous: list | None = None, now=Non
             "id": lid, "provider": "SBS Student", "landlord": None,
             "area": area, "address": address,
             "apartment_id": title if " lgh " in title else f"wp{x['id']}",
+            # No published_at: SBS reuses one post for a building's flats
+            # ("Nekvägen 35-41" has stood since October), so its date says
+            # nothing about this vacancy. first_seen is used instead.
             "queue_days": None, "deadline": None, "audience": "student",
-            "published_at": (x.get("date") or "")[:10] or None,
             "url": x.get("link"), "sbs_modified": x.get("modified"),
         }
         p = prev.get(lid) or {}

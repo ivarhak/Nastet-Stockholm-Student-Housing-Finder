@@ -79,6 +79,7 @@ export function describe(sub, today, data) {
     : sub.union === false ? `${d} queue days today (no student union, so capped at ${Math.max(sub.days, NO_UNION_CAP)})`
     : `${d} queue days today (counting a day per day)`);
   if (sub.bf_since) bits.push(`in Bostadsförmedlingen's queue since ${sub.bf_since}`);
+  bits.push(sub.born ? `born ${sub.born}, so youth flats for your age are included` : 'no youth flats (add `born:` to include them)');
   bits.push(describeFilters(sub, data));
   const freq = sub.freq || 'instant';
   const at = Number.isInteger(sub.hour) ? sub.hour : DEFAULT_HOUR;
@@ -140,6 +141,12 @@ export function applySet(existing, o, data, today) {
   if (o.always !== undefined) sub.always = !!o.always;
   if (o.all_new !== undefined) sub.all_new = !!o.all_new;
   if (o.student_union !== undefined) sub.union = !!o.student_union;
+  if (o.born !== undefined) {
+    const v = String(o.born).trim();
+    if (/^(none|-|0)?$/i.test(v)) delete sub.born;
+    else if (/^(19|20)\d\d-(0[1-9]|1[0-2])$/.test(v) && v <= today.slice(0, 7)) sub.born = v;
+    else problems.push('`born` is your birth year and month, as YYYY-MM (or "none") — it decides which youth flats you hear about.');
+  }
   if (o.bf_since !== undefined) {
     const v = String(o.bf_since).trim();
     if (/^(none|-|0)?$/i.test(v)) delete sub.bf_since;
@@ -276,6 +283,7 @@ export const COMMANDS = [{
       { type: 5, name: 'always', description: 'Send summaries even when nothing is new' },
       { type: 3, name: 'bf_since', description: 'In Bostadsförmedlingen’s queue since (YYYY-MM-DD) — shows where you stand there' },
       { type: 5, name: 'student_union', description: 'Member of a student union (kår)? Without one SSSB stops your days at 90' },
+      { type: 3, name: 'born', description: 'Birth year and month (YYYY-MM): includes youth flats (ungdomsbostäder) for your age' },
       { type: 5, name: 'all_new', description: 'Instant mode: also DM every new deadline listing within your limits' },
     ] },
     { type: 1, name: 'show', description: 'Show your watch and what fits it right now' },

@@ -3,10 +3,11 @@
 # Nästet
 
 **Nästet** ("the nest") is a student housing dashboard for Sweden. It gathers
-every vacancy currently advertised by the major student landlords — SSSB and
-Bostadsförmedlingen in Stockholm, SGS in Göteborg, AF Bostäder in Lund — works
-out the commute from each address to your chosen campus, and puts the result on
-one map instead of four separate queue portals.
+every vacancy currently advertised by the major student landlords — SSSB,
+SBS Student and Bostadsförmedlingen (student and youth housing) in Stockholm,
+SGS in Göteborg, AF Bostäder in Lund — works out the commute from each address
+to your chosen campus, and puts the result on one map instead of five separate
+queue portals.
 
 It is read-only and asks nothing of you: no account, no sign-up, nothing
 tracked. If you want to support the work, there's a Ko-fi link in the header.
@@ -303,6 +304,7 @@ give is changed):
 | `/watch set frequency:twice_daily hour:7` | Summaries at 07:00 and 19:00, Stockholm time. Also `daily`, `weekly` (Mondays) and `instant` |
 | `/watch set bf_since:2025-09-01` | Your place in Bostadsförmedlingen's queue: its listings then say whether you'd lead so far, and a listing you lead counts as a match |
 | `/watch set student_union:False` | Not in a student union (kår): your days stop at 90, as SSSB counts them |
+| `/watch set born:2003-05` | Your birth year and month: youth flats (ungdomsbostäder) for your age are included. Without it the bot leaves youth flats out |
 | `/watch set areas:Jerum, Lappkärrsberget` | Only these areas; `areas:any` clears it, as `max_rent:0` and `max_commute:0` clear those |
 | `/watch show` | Your settings, and how many listings fit them right now |
 | `/watch now` | A summary straight away |
@@ -612,7 +614,9 @@ bookmarkable and shareable. Each city brings its own providers, campuses, areas
 and sensible slider defaults — a 45-minute commute filter means something across
 Stockholm's 30 km and nothing in Lund, where everything is a short bike ride.
 
-- **Stockholm** — SSSB + Bostadsförmedlingen
+- **Stockholm** — SSSB + Bostadsförmedlingen (student and youth housing) + SBS Student.
+  HomeQ was looked at and left out: its terms of use forbid automated
+  collection without written consent.
 - **Göteborg** — SGS, via the Momentum platform their site runs on
 - **Lund** — AF Bostäder
 

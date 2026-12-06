@@ -57,6 +57,7 @@
     --slate:#6f9bb5;   /* North line (blue T-bana) */
     --teal:#5fb0a4;    /* SSSB */
     --plum:#ab8fb5;    /* Bostadsförmedlingen */
+    --rose:#d98aa0;    /* a third provider (SBS Student) */
     --ochre:#d3a244;   /* alerts, refresh, NEW, the campus marker */
     /* Ochre used as text rather than fill. The same colour in dark; in light
        the fill ochre measured 3.0:1 as text on the panels. */
@@ -91,6 +92,7 @@
     --slate:#3f6f8a;
     --teal:#3c7d7a;
     --plum:#8a6a86;
+    --rose:#a5506a;
     --ochre:#b07d2a;
     --accent-ink:#835710;
     --ochre-rgb:176,125,42;
@@ -617,7 +619,7 @@
   .provider-tag.bf{background:var(--plum-soft);color:var(--plum);border:1px solid var(--plum-line);}
   .provider-tag.slot-0{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-line);}
   .provider-tag.slot-1{background:var(--plum-soft);color:var(--plum);border:1px solid var(--plum-line);}
-  .provider-tag.slot-2{background:color-mix(in srgb, var(--slate) 16%, transparent);color:var(--slate);border:1px solid color-mix(in srgb, var(--slate) 45%, transparent);}
+  .provider-tag.slot-2{background:color-mix(in srgb, var(--rose) 16%, transparent);color:var(--rose);border:1px solid color-mix(in srgb, var(--rose) 45%, transparent);}
   .provider-tag.slot-3{background:color-mix(in srgb, var(--clay) 16%, transparent);color:var(--clay);border:1px solid color-mix(in srgb, var(--clay) 45%, transparent);}
   .new-tag{
     position:absolute;top:-7px;right:10px;
@@ -1157,6 +1159,9 @@
   .legend button.off .sw{ background:var(--empty) !important; }
   .legend button.off:hover{ color:var(--bg); }
   #groceryChip .sw{ border-radius:50%; }
+  #youthChip .sw{ background:var(--plum); border-radius:50%; outline:1.5px solid var(--ochre); outline-offset:1px; }
+  .fact.you.warn{ color:var(--clay); border-color:var(--clay); font-weight:600; }
+  :root[data-theme="light"] .fact.you.warn{ color:#a14a2c; border-color:#a14a2c; }
 
   /* Sidebar: tabs left-aligned on the rule, not two stretched halves. */
   .tabs{ gap:22px; padding:0 18px; }
@@ -1226,7 +1231,7 @@
   }
   .listing-row.rail-0 .area-name::before{ background:var(--teal); }
   .listing-row.rail-1 .area-name::before{ background:var(--plum); }
-  .listing-row.rail-2 .area-name::before{ background:var(--slate); }
+  .listing-row.rail-2 .area-name::before{ background:var(--rose); }
   .listing-row.rail-3 .area-name::before{ background:var(--clay); }
   .listing-row .details{ font-size:9.5px; margin-top:5px; line-height:1.5; }
   .rent{ flex:0 0 auto; text-align:right; white-space:nowrap; }
@@ -1269,7 +1274,7 @@
   }
   .listing-row.featured.rail-0{ border-left-color:var(--teal); }
   .listing-row.featured.rail-1{ border-left-color:var(--plum); }
-  .listing-row.featured.rail-2{ border-left-color:var(--slate); }
+  .listing-row.featured.rail-2{ border-left-color:var(--rose); }
   .listing-row.featured.rail-3{ border-left-color:var(--clay); }
   .listing-row.featured:hover{
     background:var(--card); box-shadow:7px 7px 0 color-mix(in srgb, var(--bg) 72%, transparent);
@@ -1305,6 +1310,8 @@
   .provider-tag::before{ content:''; width:6px; height:6px; background:var(--dim); }
   .provider-tag.sssb::before, .provider-tag.slot-0::before{ background:var(--teal); }
   .provider-tag.bf::before, .provider-tag.slot-1::before{ background:var(--plum); }
+  .provider-tag.slot-2::before{ background:var(--rose); }
+  .provider-tag.slot-3::before{ background:var(--clay); }
   .provider-tag.slot-2::before{ background:var(--slate); }
   .provider-tag.slot-3::before{ background:var(--clay); }
   .listing-row:not(.featured) .provider-tag{ display:none; }
@@ -1318,6 +1325,7 @@
     font-size:28px; line-height:0.85; color:var(--teal);
   }
   .q-num.plum{ color:var(--plum); }
+  .q-num.rose{ color:var(--rose); }
   .queue-card h3{ align-items:baseline; gap:10px; }
   .queue-card:last-child{
     background:transparent; border-style:dashed; border-color:var(--border);
@@ -1964,7 +1972,7 @@
     <p data-i18n="lg_rights">If you have not used the Discord bot, I hold no personal data about you and there is nothing to show, correct or erase. If you have, <code>/watch show</code> displays everything kept and <code>/watch stop</code> erases it — or ask, and I will do it for you. You can also complain to <a href="https://www.imy.se" target="_blank" rel="noopener noreferrer">Integritetsskyddsmyndigheten (IMY)</a>, the Swedish data protection authority.</p>
 
     <h3 data-i18n="lg_official_h">Not official</h3>
-    <p data-i18n="lg_official">Nästet is not affiliated with, endorsed by or run by SSSB, Bostadsförmedlingen, SGS Studentbostäder, AF Bostäder, KTH or any other landlord or university. It reads listings those organisations publish openly and draws them on a map.</p>
+    <p data-i18n="lg_official">Nästet is not affiliated with, endorsed by or run by SSSB, Bostadsförmedlingen, SBS Student (Studentbostäder i Norden), SGS Studentbostäder, AF Bostäder, KTH or any other landlord or university. It reads listings those organisations publish openly and draws them on a map.</p>
 
     <h3 data-i18n="lg_apply_h">Apply at the source</h3>
     <p data-i18n="lg_apply">Everything here is a copy, taken at the time shown at the top of the page, and it can be stale, incomplete or simply wrong — a listing may be gone, a queue figure may have moved, a deadline may have passed. Always open the landlord's own page and apply there. Nothing on this site is a promise of a home, a queue position or a deadline, and it is not advice.</p>
@@ -2178,6 +2186,8 @@
              provider, and belongs to the page rather than to any city. -->
         <button id="groceryChip" type="button" hidden
                 title="Hide chain supermarkets" data-i18n-title="hide_shops"><span class="sw"></span><span data-i18n="shops">Shops</span></button>
+        <button id="youthChip" type="button" hidden aria-pressed="true"
+                title="Youth housing (ungdomsbostäder): for an age band rather than for students" data-i18n-title="youth_t"><span class="sw"></span><span data-i18n="youth_chip">Youth</span></button>
         <button id="diffChip" class="off" hidden type="button" aria-pressed="false"><span class="sw"></span><span data-i18n="difficulty">Difficulty</span></button>
       </div>
     </div>
@@ -2300,7 +2310,14 @@
         <div class="covers" data-i18n="q_bf_c">Covers: Svenska Bostäder student apartments + other landlords' student housing across Stockholm</div>
         <p data-i18n="q_p4">This is Stockholm's city housing agency — Svenska Bostäder doesn't run its own student queue, their listings are advertised here. Register at <a href="https://bostad.stockholm.se" target="_blank">bostad.stockholm.se</a>; there's a yearly queue fee, and offers go by queue time.</p>
         <p data-i18n="q_p5">Student listings here often have much shorter effective queues than regular apartments — and unlike SSSB there's no student-union requirement to register, though student listings require you to be studying when you sign.</p>
+        <p data-i18n="q_p6b">The same queue also covers <b>youth housing</b> (ungdomsbostäder): flats for an age band such as 18–25 rather than for students. Short-term youth contracts keep your queue time; a permanent youth flat resets it to zero when you sign. Add your birth month above and the ones outside your age are hidden.</p>
         <p data-i18n="q_p6" class="kv"><b>Note:</b> ads here show an application deadline ("sista ansökningsdag") rather than a required queue-days figure — you apply and the longest-queued applicant wins, so it costs nothing to try even with few days.</p>
+      </div>
+      <div class="queue-card">
+        <h3 data-i18n="q_sbs_h"><span class="q-num rose">3</span> SBS Student</h3>
+        <div class="covers" data-i18n="q_sbs_c">Covers: Studentbostäder i Norden's student flats (Spånga in Stockholm, and 17 other cities)</div>
+        <p data-i18n="q_p8">A private student landlord with its own queue — free, open from age 13, and you never need to log in to keep your place. Register at <a href="https://sbsstudent.se/kostudentbostad/" target="_blank" rel="noopener">sbsstudent.se</a>; flats go by queue points, sometimes first come.</p>
+        <p data-i18n="q_p9" class="kv"><b>Note:</b> SBS asks for full-time studies (30 credits a term, passing at least 15). Some flats can be reserved before your admission decision and signed on it.</p>
       </div>
       <div class="queue-card">
         <h3 data-i18n="q_strat_h">Strategy</h3>
@@ -2433,6 +2450,18 @@ const I18N = { sv: {
   q_p5: 'Studentbostäderna här har ofta betydligt kortare faktisk kö än vanliga lägenheter — och till skillnad från SSSB krävs inget kårmedlemskap för att registrera sig, även om du måste studera när du skriver på.',
   q_p6: '<b>Obs:</b> annonserna här visar sista ansökningsdag i stället för ett krav på antal ködagar — du söker, och den med längst kötid vinner, så det kostar inget att prova även med få dagar.',
   q_strat_h: 'Strategi',
+  q_p6b: 'Samma kö gäller också <b>ungdomsbostäder</b>: bostäder för ett åldersspann som 18–25 i stället för för studenter. Korttidskontrakt för unga behåller din kötid; en ungdomslägenhet som hyrs ut tillsvidare nollställer den när du skriver kontrakt. Fyll i födelsemånad ovan så döljs de du är för ung eller för gammal för.',
+  q_sbs_h: '<span class="q-num rose">3</span> SBS Student',
+  q_sbs_c: 'Omfattar: Studentbostäder i Nordens studentlägenheter (Spånga i Stockholm, och 17 andra orter)',
+  q_p8: 'En privat studentbostadsvärd med egen kö — gratis, öppen från 13 års ålder, och du behöver aldrig logga in för att behålla platsen. Registrera dig på <a href="https://sbsstudent.se/kostudentbostad/" target="_blank" rel="noopener">sbsstudent.se</a>; bostäderna går efter köpoäng, ibland efter först till kvarn.',
+  q_p9: '<b>Obs:</b> SBS kräver heltidsstudier (30 hp per termin, varav minst 15 klarade). Vissa bostäder kan reserveras före antagningsbeskedet och skrivas på när det kommer.',
+  youth_chip: 'Ungdom', youth_t: 'Ungdomsbostäder: för ett åldersspann i stället för för studenter',
+  youth_ages: 'ungdom', youth_only_age: 'bara för', yrs_old: '-åringar', youth_residents: 'bara för folkbokförda i', youth_only: '',
+  youth_keeps: 'behåller din kötid', youth_resets: 'nollställer din kötid',
+  youth_resets_t: 'En ungdomslägenhet som hyrs ut tillsvidare: skriver du kontrakt nollställs din kötid hos Bostadsförmedlingen.',
+  furnished: 'möblerad', sbs_reserve: 'reservera nu, skriv på vid antagning', sbs_youth: 'även för under 28', sbs_points: 'efter SBS köpoäng',
+  w_movein_agree: 'inflytt enligt överenskommelse',
+  pf_born: 'Född (år och månad)', pf_born_h: 'Ungdomsbostäder är för ett åldersspann, t.ex. 18–25. Med det här döljs de du står utanför.',
   q_p7: 'Gå med i båda köerna så fort som möjligt, långt innan du ska flytta — de är oberoende av varandra och båda belönar tidig registrering. Använd SSSB-ködagarna till områdena närmast de flesta campus (Lappkärrsberget, Jerum och Kungshamra är de klassiska förstaårsvalen), och se Bostadsförmedlingen som en bra reservplan, eftersom de erbjudandena i snitt är dyrare.',
 
   // written by JS rather than sitting in the HTML
@@ -2472,7 +2501,7 @@ const I18N = { sv: {
   lg_rights_h: 'Dina rättigheter',
   lg_rights: 'Har du inte använt Discord-boten har jag inga personuppgifter om dig, och det finns inget att visa, rätta eller radera. Har du det visar <code>/watch show</code> allt som sparats och <code>/watch stop</code> raderar det — eller hör av dig så gör jag det åt dig. Du kan också klaga hos <a href="https://www.imy.se" target="_blank" rel="noopener noreferrer">Integritetsskyddsmyndigheten (IMY)</a>.',
   lg_official_h: 'Inte officiellt',
-  lg_official: 'Nästet är inte kopplat till, godkänt av eller drivet av SSSB, Bostadsförmedlingen, SGS Studentbostäder, AF Bostäder, KTH eller någon annan hyresvärd eller något lärosäte. Sidan läser annonser som de organisationerna publicerar öppet och ritar ut dem på en karta.',
+  lg_official: 'Nästet är inte kopplat till, godkänt av eller drivet av SSSB, Bostadsförmedlingen, SBS Student (Studentbostäder i Norden), SGS Studentbostäder, AF Bostäder, KTH eller någon annan hyresvärd eller något lärosäte. Sidan läser annonser som de organisationerna publicerar öppet och ritar ut dem på en karta.',
   lg_apply_h: 'Sök hos källan',
   lg_apply: 'Allt här är en kopia, hämtad vid den tidpunkt som visas högst upp på sidan, och den kan vara gammal, ofullständig eller helt enkelt fel — en bostad kan vara borta, ett ködagstal kan ha ändrats, en sista ansökningsdag kan ha passerat. Öppna alltid hyresvärdens egen sida och sök där. Ingenting på den här sidan är ett löfte om en bostad, en köplats eller en deadline, och det är inte rådgivning.',
   lg_landlord_h: 'Om du publicerar annonser',
@@ -2976,10 +3005,13 @@ const METRO_LINES = [
 // figure at all, says "open now" instead of a misleading "— days".
 const PROVIDER_LABELS = {
   'Bostadsförmedlingen': { chip: 'Bostadsförm.', abbr: 'BF' },
+  'SBS Student': { chip: 'SBS', abbr: 'SBS' },
 };
 // Slot 0 and 1 reproduce the original SSSB teal and BF plum exactly; the rest
 // exist so a third or fourth provider gets a distinct colour rather than none.
-const SLOT_COLORS = ['var(--teal)', 'var(--plum)', 'var(--slate)', 'var(--clay)'];
+// Slot 2 was slate, which is also the North line's colour: a third provider's
+// pins read as SSSB buildings. Rose is no line's.
+const SLOT_COLORS = ['var(--teal)', 'var(--plum)', 'var(--rose)', 'var(--clay)'];
 const GROUP_COLORS = ['var(--slate)', 'var(--clay)', 'var(--leaf)', 'var(--teal)', 'var(--plum)'];
 
 let providerInfo = {};   // name -> { slot, kind, statesQueue, statesDeadline, chip, abbr }
@@ -3664,6 +3696,9 @@ function passesFilters(l){
   // lot — a query leaving three matches should not leave forty roundels
   // standing over areas that no longer contain anything you asked for.
   if (!matchesSearch(l, searchQuery.trim().toLowerCase())) return false;
+  // Youth flats: all of them off with the chip, and the ones whose age band
+  // rules you out once your birth month is known.
+  if (l.audience === 'youth' && (!showYouth || outsideAge(l) === true)) return false;
   if (maxQueueDays !== null && l.queue_days != null && l.queue_days > maxQueueDays) return false;
   if (maxRentSek !== null && l.rent_sek != null && rentShown(l) > maxRentSek) return false;
   // Same rule as every other filter: a listing that doesn't state a move-in
@@ -3697,6 +3732,7 @@ function floorLabel(n){
 
 function render(){
   syncRowToggles();
+  syncYouthChip();
   // Cheap: only rebuilds when the store list actually differs from what's drawn,
   // so this doesn't undo the point of keeping groceries out of renderMap().
   const stores = (currentData && currentData.groceries) || [];
@@ -4067,6 +4103,17 @@ function syncGroceryLayer(){
   }
 }
 
+// ---- youth housing ----
+// Read from storage further down, once `store` exists.
+var showYouth = true;
+function syncYouthChip(){
+  const chip = document.getElementById('youthChip');
+  if (!chip) return;
+  chip.hidden = !(currentData && currentData.listings.some(l => l.audience === 'youth'));
+  chip.classList.toggle('off', !showYouth);
+  chip.setAttribute('aria-pressed', String(showYouth));
+}
+
 function syncGroceryToggle(count){
   const chip = document.getElementById('groceryChip');
   if (!chip) return;
@@ -4234,7 +4281,7 @@ function renderMap(){
   // Pin-based providers: one marker per listing, each at its own coordinates.
   visiblePinListings().forEach(l => {
     if (!l.coords) return;
-    const icon = L.divIcon({ className:'', html:'<div class="bf-pin"></div>', iconSize:[13,13] });
+    const icon = L.divIcon({ className:'', html:`<div class="bf-pin" style="background:${providerColor(l.provider)}"></div>`, iconSize:[13,13] });
     const marker = L.marker(l.coords, { icon }).addTo(leafletMap);
     nameMarker(marker, `${l.address || l.area}${l.rent_sek ? ' — ' + num(l.rent_sek) + ' kr' : ''}`);
     bindTip(marker, `${l.address || l.area} · ${l.rent_sek ? l.rent_sek + ' kr' : ''} (${l.landlord || (providerInfo[l.provider] || {}).abbr || l.provider})`, { direction:'top' }, true);
@@ -4592,7 +4639,13 @@ function rowHtml(l, newIds, index = 0, featured = false){
   // BF ads lead with their area (their title is the street address); SSSB rows
   // lead with the area as the title, so they don't repeat it. Both then show the
   // apartment type where the source states one.
-  const sub = [areaRow ? null : l.area, l.type]
+  // A youth flat's age band is who may apply at all, so it rides on every
+  // row, not only the featured card's facts.
+  const ageBand = l.audience === 'youth' && l.age_min != null && l.age_max != null
+    ? (l.age_min === l.age_max ? `${t('youth_only_age', 'only for')} ${l.age_min}${t('yrs_old', '-year-olds')}`
+                               : `${t('youth_ages', 'youth')} ${l.age_min}–${l.age_max}`)
+    : null;
+  const sub = [areaRow ? null : l.area, l.type, ageBand]
     .filter(Boolean).map(v => v + ' · ').join('');
   // Only what the listing actually states — a silent card shows neither.
   const extras = [];
@@ -4615,6 +4668,16 @@ function rowHtml(l, newIds, index = 0, featured = false){
   if (l.elevator === true) extras.push(t('elevator', 'elevator'));
   if (l.balcony === true) extras.push(t('balcony', 'balcony'));
   if (l.max_years != null) extras.push('max ' + l.max_years + ' år');
+  // Youth flats: who may apply. The queue-time warning is in rowPersonal().
+  if (l.audience === 'youth') {
+    if (l.residency) extras.push(`${t('youth_residents', 'residents of')} ${esc(l.residency)} ${t('youth_only', 'only')}`);
+    if (l.keeps_queue === true && !l.queue_resets) extras.push(t('youth_keeps', 'keeps your queue time'));
+  }
+  // SBS Student.
+  if (l.furnished) extras.push(t('furnished', 'furnished'));
+  if (l.reservable) extras.push(t('sbs_reserve', 'reserve now, sign at admission'));
+  if (l.also_youth) extras.push(t('sbs_youth', 'also for under-28s'));
+  if (l.provider === 'SBS Student') extras.push(t('sbs_points', 'by SBS queue points'));
   if (noiseText(l.noise)) extras.push(noiseText(l.noise));
   // Area-level, so it only applies to SSSB rows; BF ads carry their own coords
   // and aren't grouped into an area with a precomputed figure.
@@ -4751,6 +4814,8 @@ function discordCommand(){
     if (profile.union === false) bits.push('student_union:False');
   }
   if (providerInfo['Bostadsförmedlingen'] && profile.bf_since) bits.push(`bf_since:${profile.bf_since}`);
+  // Youth flats only reach you on Discord once the bot knows your age.
+  if (profile.born && currentData && currentData.listings.some(l => l.audience === 'youth')) bits.push(`born:${profile.born}`);
   bits.push(`campus:${selectedSchool}`);
   // The bot measures by bike, so a cap set in another mode would mean
   // something else there.
@@ -4784,7 +4849,7 @@ const store = {
   },
 };
 const STORE_KEYS = ['nastet-profile', 'nastet-marks', 'nastet-compare', 'nastet-seen', 'nastet-allin', 'nastet-iso', 'nastet-theme',
-                    'nastet-sort', 'nastet-mode', 'nastet-sidebar-off', 'nastet-rows-folded'];
+                    'nastet-sort', 'nastet-mode', 'nastet-sidebar-off', 'nastet-rows-folded', 'nastet-youth'];
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 // Everything that reaches the profile — typed in, read back from storage, or
@@ -4798,6 +4863,7 @@ function cleanProfile(p){
   for (const k of ['sssb_days_on', 'sssb_reg', 'bf_since', 'move_from', 'move_to']) {
     if (typeof p[k] === 'string' && ISO_DAY.test(p[k])) out[k] = p[k];
   }
+  if (typeof p.born === 'string' && /^(19|20)\d\d-(0[1-9]|1[0-2])$/.test(p.born)) out.born = p.born;
   if (typeof p.union === 'boolean') out.union = p.union;
   out.budget = int(p.budget, 50000);
   Object.keys(out).forEach(k => out[k] === undefined && delete out[k]);
@@ -4813,6 +4879,23 @@ function saveProfile(patch){
 // SSSB days keep counting from the day they were entered. Without a student
 // union membership SSSB stops the count at 90, so the profile does too.
 const SSSB_NO_UNION_CAP = 90;
+// Age from the birth month entered under Queues to join, counting the
+// birthday as the 1st of that month. Only used to hide youth flats outside
+// their age band; it never leaves this device.
+function profileAge(){
+  const b = profile.born;
+  if (!b || !/^\d{4}-\d\d$/.test(b)) return null;
+  const [y, m] = b.split('-').map(Number);
+  const [ty, tm] = todayISO().split('-').map(Number);
+  return ty - y - (tm < m ? 1 : 0);
+}
+// Whether a youth flat's age band rules you out. null when either side is unknown.
+function outsideAge(l){
+  const age = profileAge();
+  if (age == null || l.audience !== 'youth') return null;
+  return (l.age_min != null && age < l.age_min) || (l.age_max != null && age > l.age_max);
+}
+
 function profileDaysNow(){
   if (profile.sssb_days == null) return null;
   const n = profile.sssb_days + Math.max(0, daysBetween(profile.sssb_days_on || todayISO(), todayISO()));
@@ -4894,6 +4977,7 @@ const QUEUE_LINKS = {
   'Bostadsförmedlingen': 'https://bostad.stockholm.se',
   'SGS': 'https://www.sgs.se',
   'AF Bostäder': 'https://www.afbostader.se',
+  'SBS Student': 'https://sbsstudent.se/kostudentbostad/',
 };
 function addDays(iso, n){
   const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
@@ -5057,6 +5141,9 @@ function renderProfile(){
         <label class="watch-field"><span>${t('pf_bf', 'In Bostadsförmedlingen’s queue since')}</span>
           <input type="date" id="pfBf" value="${profile.bf_since || ''}">
           ${hint(t('pf_bf_h', 'The queue costs a yearly fee; miss it and you lose your place. This sets the reminder.'))}</label>
+        <label class="watch-field"><span>${t('pf_born', 'Born (year and month)')}</span>
+          <input type="month" id="pfBorn" min="1950-01" max="${todayISO().slice(0, 7)}" value="${profile.born || ''}">
+          ${hint(t('pf_born_h', 'Youth flats are for an age band, e.g. 18–25. With this, the ones you’re outside it for are hidden.'))}</label>
       </fieldset>` : ''}
       <fieldset class="pf-group"><legend>${t('pf_g_want', 'What you’re looking for')}</legend>
         <label class="watch-field"><span>${t('pf_budget', 'Monthly housing budget (kr)')}</span>
@@ -5083,6 +5170,8 @@ function renderProfile(){
   bind('pfReg', i => saveProfile({ sssb_reg: i.value || undefined }));
   bind('pfUnion', i => saveProfile({ union: i.checked }));
   bind('pfBf', i => saveProfile({ bf_since: i.value || undefined }));
+  // Changes what the map shows, not only the list.
+  bind('pfBorn', i => { saveProfile({ born: i.value || undefined }); renderMap(); });
   bind('pfBudget', i => saveProfile({ budget: intOrNull(i.value) }));
   bind('pfFrom', i => saveProfile({ move_from: i.value || undefined }));
   bind('pfTo', i => { saveProfile({ move_to: i.value || undefined }); setMoveBy(profile.move_to, false); });
@@ -5092,6 +5181,7 @@ function renderProfile(){
 let marks = store.get('nastet-marks', {}) || {};
 sortMode = SORTS.includes(store.get('nastet-sort', 'best')) ? store.get('nastet-sort', 'best') : 'best';
 commuteMode = MODES.includes(store.get('nastet-mode', 'bike')) ? store.get('nastet-mode', 'bike') : 'bike';
+showYouth = store.get('nastet-youth', true) !== false;
 const MARK_KINDS = ['saved', 'applied', 'hidden'];
 let showHidden = false;
 function markOf(id){ return marks[id] && marks[id].m; }
@@ -5364,6 +5454,9 @@ function rowPersonal(l){
   if (profile.budget && l.rent_sek != null && rentShown(l) > profile.budget) facts.push(`<span class="fact you">${t('over_budget', 'over budget')}</span>`);
   if (profile.move_from && l.move_in && String(l.move_in).slice(0, 10) < profile.move_from) facts.push(`<span class="fact you" title="${esc(t('early_title', 'Starts before the earliest date you can move in (set under Queues to join)'))}">${t('early_tag', 'starts before you can move in')}</span>`);
   if (sinceVisit && sinceVisit.city === currentCity && sinceVisit.fresh.has(l.id)) facts.push(`<span class="fact you">${t('since_last', 'new since last visit')}</span>`);
+  // Signing a permanent youth flat resets your Bostadsförmedlingen queue time.
+  if (l.audience === 'youth' && (l.queue_resets || l.keeps_queue === false))
+    facts.unshift(`<span class="fact you warn" title="${esc(t('youth_resets_t', 'A permanent youth flat: signing it resets your Bostadsförmedlingen queue time to zero.'))}">⚠ ${t('youth_resets', 'resets your queue time')}</span>`);
   const m = markOf(l.id);
   const id = esc(l.id.replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
   const btn = (kind, on, off) => `<button type="button" class="mark${m === kind ? ' on' : ''}" aria-pressed="${m === kind}" onclick="event.stopPropagation();setMark('${id}','${kind}')">${m === kind ? on : off}</button>`;
@@ -5483,7 +5576,8 @@ function trendHtml(l){
 function valueBadge(l){
   const g = gate('value');
   if (!g || !g.ready || !l.rent_sek || !l.size_sqm) return null;
-  const v = (historyData.value || {})[`${l.provider}|${typeClass(l)}`];
+  // Same key as history.stat_provider(): youth flats are their own market.
+  const v = (historyData.value || {})[`${l.provider}${l.audience === 'youth' ? ' (ungdom)' : ''}|${typeClass(l)}`];
   if (!v || v.n < g.need) return null;
   const sqm = l.rent_sek / l.size_sqm;
   if (sqm > v.p25) return null;
@@ -5542,6 +5636,7 @@ function listedDays(l){
 function whenLine(l){
   const bits = [];
   if (l.move_in) bits.push(`${t('w_movein', 'move-in')} ${String(l.move_in).slice(0, 10)}`);
+  else if (l.move_in_note === 'by agreement') bits.push(t('w_movein_agree', 'move in by agreement'));
   const d = listedDays(l);
   if (d != null) bits.push(d === 0 ? t('w_listed_today', 'listed today') : `${t('w_listed', 'listed')} ${d} ${t('w_d_ago', 'd ago')}`);
   if (l.deadline && ISO_DAY.test(String(l.deadline).slice(0, 10))) {
@@ -5788,6 +5883,7 @@ function hoverCardHtml(rows, heading){
     l.type, l.size_sqm ? l.size_sqm + ' m²' : null,
     l.floor != null ? (Number(l.floor) === 0 ? t('ground_floor', 'ground floor') : t('floor', 'floor ') + l.floor) : null,
     l.move_in ? `${t('w_movein', 'move-in')} ${String(l.move_in).slice(0, 10)}` : null,
+    l.audience === 'youth' && l.age_min != null ? `${t('youth_ages', 'youth')} ${l.age_min}–${l.age_max}` : null,
   ].filter(Boolean).map(esc).join(' · ');
   const lead = typeof l.queue_days === 'number' ? `${num(l.queue_days)} ${t('queue_days_f', 'queue days')}`
     : l.deadline ? `${t('apply_by', 'apply by ')}${String(l.deadline).slice(0, 10)}` : '';
@@ -5801,7 +5897,7 @@ function hoverCardHtml(rows, heading){
       ${l.rent_sek ? `<div class="hc-rent">${num(rentShown(l))}<span>${allInMode ? t('per_month_allin', 'kr / month all-in') : t('per_month_unit', 'kr / month')}</span></div>` : ''}</div>
     <div class="hc-facts">${facts}</div>
     ${lead ? `<div class="hc-lead">${lead}${l.applicants != null ? ` · ${l.applicants} ${t('applied', 'applied')}` : ''}</div>` : ''}
-    <div class="hc-chips">${you}${nz ? `<span class="fact nz nz-${l.noise.band}" title="${esc(NOISE_TITLE())}">${esc(nz)}</span>` : ''}</div>
+    <div class="hc-chips">${l.audience === 'youth' && (l.queue_resets || l.keeps_queue === false) ? `<span class="fact you warn">⚠ ${t('youth_resets', 'resets your queue time')}</span>` : ''}${you}${nz ? `<span class="fact nz nz-${l.noise.band}" title="${esc(NOISE_TITLE())}">${esc(nz)}</span>` : ''}</div>
     ${l.floorplan ? `<figure class="hc-plan"><img src="${esc(l.floorplan)}" alt="${t('fp_alt', 'Floor plan')}" loading="lazy" width="320">
       ${l.floorplan_src ? `<figcaption><a href="${esc(l.floorplan_src)}" target="_blank" rel="noopener">${t('fp_open', 'Original floor plan ↗')}</a></figcaption>` : ''}</figure>`
       : `<div class="hc-sub">${t('fp_none', 'No floor plan published for this one.')}</div>`}`;
@@ -6260,6 +6356,8 @@ function activeFilterChips(){
     add(`${providerInfo[n].abbr || n} ${t('fs_hidden', 'hidden')}`, () => press(`#providerChips button[data-p="${CSS.escape(n)}"]`)));
   areaGroups.filter(g => !activeGroups.has(g)).forEach(g =>
     add(`${groupLabel(g)} ${t('fs_hidden', 'hidden')}`, () => press(`#legend button[data-g="${CSS.escape(g)}"]`)));
+  if (!showYouth && currentData.listings.some(l => l.audience === 'youth'))
+    add(`${t('youth_chip', 'Youth')} ${t('fs_hidden', 'hidden')}`, () => press('#youthChip'));
   if (onlySince) add(t('chip_only_new', 'only new since last visit'), () => { onlySince = false; renderSidebar(); });
   return chips;
 }
@@ -6671,6 +6769,7 @@ function filterSummaryText(){
   Object.keys(providerInfo).filter(n => !activeProviders.has(n))
     .forEach(n => bits.push(`${providerInfo[n].abbr || n} ${t('fs_hidden', 'hidden')}`));
   areaGroups.filter(g => !activeGroups.has(g)).forEach(g => bits.push(`${groupLabel(g)} ${t('fs_hidden', 'hidden')}`));
+  if (!showYouth && currentData.listings.some(l => l.audience === 'youth')) bits.push(`${t('youth_chip', 'Youth')} ${t('fs_hidden', 'hidden')}`);
   return bits.join(' · ');
 }
 function setStripFolded(on){
@@ -6831,6 +6930,12 @@ document.getElementById('providerChips').addEventListener('click', (e) => {
     difficultyMode = !difficultyMode;
     syncDiffChip();
     renderMap();
+    return;
+  }
+  if (btn.id === 'youthChip') {
+    showYouth = !showYouth;
+    store.set('nastet-youth', showYouth ? null : false);
+    render();
     return;
   }
   if (btn.id === 'groceryChip') {

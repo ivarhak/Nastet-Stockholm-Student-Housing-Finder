@@ -53,7 +53,26 @@ export function commuteMin(l, data, campus) {
 }
 
 // Your filters, without the queue-days question: area, rent, commute.
-export function fits(sub, l, data) {
+// Age on `today` from a birth month ('YYYY-MM'), counting the birthday as the
+// 1st of that month — the page's profileAge() does the same.
+export function ageOn(born, today) {
+  if (!born || !/^\d{4}-\d\d$/.test(born)) return null;
+  const [y, m] = born.split('-').map(Number);
+  const [ty, tm] = String(today).split('-').map(Number);
+  return ty - y - (tm < m ? 1 : 0);
+}
+
+// Youth housing (ungdomsbostäder) is for an age band, so it only reaches a
+// watch that has said how old you are (`born`), and only inside the band.
+export function youthFits(sub, l, today) {
+  if (l.audience !== 'youth') return true;
+  const age = ageOn(sub.born, today);
+  if (age == null) return false;
+  return !((l.age_min != null && age < l.age_min) || (l.age_max != null && age > l.age_max));
+}
+
+export function fits(sub, l, data, today = stockholmToday()) {
+  if (!youthFits(sub, l, today)) return false;
   if (sub.areas && sub.areas.length && !sub.areas.includes(l.area)) return false;
   if (sub.rent != null && l.rent_sek != null && Number(l.rent_sek) > sub.rent) return false;
   if (sub.commute != null && data) {
@@ -89,7 +108,7 @@ export function bfStanding(sub, l) {
 // AF) have nothing to compare a count against, so they only match a watch
 // that asked for every new listing.
 export function matches(sub, l, today, data) {
-  if (!fits(sub, l, data)) return false;
+  if (!fits(sub, l, data, today)) return false;
   if (typeof l.queue_days === 'number') {
     const mine = runningDays(sub, today);
     return mine != null && mine >= l.queue_days;

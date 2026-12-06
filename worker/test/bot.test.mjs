@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { verifySignature, handleInteraction, applySet } from '../src/discord.js';
-import { plan, remember, matches, runningDays, commuteMin, fits, latestSlot, dueSlot, bfStanding } from '../src/match.js';
+import { plan, remember, matches, runningDays, commuteMin, fits, latestSlot, dueSlot, bfStanding, ageOn, youthFits } from '../src/match.js';
 import { summarize } from '../src/summary.js';
 import { syncCommands } from '../src/commands.js';
 import { cards } from '../src/cards.js';
@@ -360,4 +360,39 @@ test('a listing missing for one run is not announced again', () => {
   const kept = remember(sub, [], { fresh: [], outbid: [], closing: [] }, { a: { gone_at: '2026-10-11T09:00:00Z' } });
   assert.deepEqual(kept.notified, ['a']);
   assert.deepEqual(remember(sub, [], { fresh: [], outbid: [], closing: [] }).notified, []);
+});
+
+test('youth flats: only with a birth month, and only inside their age band', () => {
+  const youth = { id: 'bf-9', provider: 'Bostadsförmedlingen', area: 'Kista', rent_sek: 5000, audience: 'youth',
+                  age_min: 18, age_max: 25, queue_resets: true, keeps_queue: false, deadline: '2026-12-10' };
+  const student = { ...youth, id: 'bf-1', audience: 'student', age_min: undefined, age_max: undefined };
+  assert.equal(ageOn('2003-05', '2026-12-06'), 23);
+  assert.equal(ageOn('2001-12', '2026-12-06'), 25);        // birthday month counts as passed
+  assert.equal(ageOn('2002-01', '2026-12-06'), 24);
+  assert.equal(ageOn(undefined, '2026-12-06'), null);
+  const today = '2026-12-06';
+  assert.equal(youthFits({}, youth, today), false);                 // no age: no youth flats
+  assert.equal(youthFits({ born: '2003-05' }, youth, today), true);
+  assert.equal(youthFits({ born: '1995-01' }, youth, today), false); // 31, too old
+  assert.equal(youthFits({ born: '2010-01' }, youth, today), false); // 16, too young
+  assert.equal(youthFits({}, student, today), true);                // student flats unaffected
+  assert.equal(fits({ born: '2003-05' }, youth, DATA, today), true);
+  assert.equal(fits({}, youth, DATA, today), false);
+
+  // /watch set born: validated, and clearable.
+  let r = applySet({ city: 'stockholm', freq: 'daily' }, { born: '2003-05' }, DATA, today);
+  assert.equal(r.sub.born, '2003-05'); assert.equal(r.problems.length, 0);
+  r = applySet(r.sub, { born: '2003-13' }, DATA, today);
+  assert.match(r.problems[0], /born/);
+  r = applySet({ city: 'stockholm', freq: 'daily', born: '2003-05' }, { born: 'none' }, DATA, today);
+  assert.equal(r.sub.born, undefined);
+
+  // The card says who it's for, and warns about the queue time.
+  const data = { ...DATA, listings: [youth] };
+  const embeds = cards({ SITE_URL: 'https://x' }, { city: 'stockholm', born: '2003-05', freq: 'daily', seen: [] }, data, new Date('2026-12-06T09:00:00Z'));
+  const text = JSON.stringify(embeds);
+  assert.match(text, /ages 18–25/);
+  assert.match(text, /resets your Bostadsförmedlingen queue time/);
+  const none = cards({ SITE_URL: 'https://x' }, { city: 'stockholm', freq: 'daily', seen: [] }, data, new Date('2026-12-06T09:00:00Z'));
+  assert.doesNotMatch(JSON.stringify(none), /ages 18–25/);
 });
