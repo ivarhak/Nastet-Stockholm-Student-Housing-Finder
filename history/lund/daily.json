@@ -481,10 +481,10 @@
  },
  "2026-12-08": {
   "AF Bostäder": {
-   "available": 28,
+   "available": 19,
    "median_leader_days": null,
-   "median_rent_sqm": 220.4,
-   "new": 0
+   "median_rent_sqm": 219.3,
+   "new": 1
   }
  }
 }
