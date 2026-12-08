@@ -2209,6 +2209,32 @@
   "type": "1 rum och kokvrå",
   "unit": "SGS:apt:Burggrevegatan 15#1415"
  },
+ "sgs-xJfvxtvt4TfrktVVvdyVr4gT": {
+  "address": "Helmutsrogatan 15",
+  "area": "Helmutsrogatan",
+  "class": "1room",
+  "closed_at": "2026-12-08T14:19:20.145883+00:00",
+  "deadline": "2026-12-09",
+  "final_days": null,
+  "first_seen": "2026-12-06T23:22:32.773274+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-08T13:19:39.676198+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-06T23:22:32.773274+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5373,
+  "size": 25.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Helmutsrogatan 15#1216"
+ },
  "sgs-xdvG4xtwhQB7kQ8qVJMv9RGM": {
   "address": "Studiegången 4 Rum 319",
   "area": "Rosendal",
