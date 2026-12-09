@@ -6131,6 +6131,12 @@
    "id": "sbs-26167"
   }
  ],
+ "SBS Student:apt:Nekvägen 13 lgh 1305": [
+  {
+   "first_seen": "2026-12-06T04:20:54.703215+00:00",
+   "id": "sbs-27792"
+  }
+ ],
  "SBS Student:apt:Nekvägen 17 lgh 1104": [
   {
    "first_seen": "2026-12-06T04:20:54.703215+00:00",
@@ -6143,12 +6149,6 @@
    "final_days": null,
    "first_seen": "2026-12-06T04:20:54.703215+00:00",
    "id": "sbs-27790"
-  }
- ],
- "SBS Student:apt:Nekvägen 3 lgh 1103": [
-  {
-   "first_seen": "2026-12-06T04:20:54.703215+00:00",
-   "id": "sbs-27792"
   }
  ],
  "SBS Student:apt:wp26441": [
