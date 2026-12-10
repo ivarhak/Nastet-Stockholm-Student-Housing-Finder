@@ -2937,6 +2937,136 @@
   "type": "Ungdomslägenhet",
   "unit": "Bostadsförmedlingen:apt:202621401"
  },
+ "bf-310103": {
+  "address": "Dialoggatan 22",
+  "area": "Hägersten",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-03T23:19:49.206042+00:00",
+  "floor": 0,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-03T23:19:49.206042+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-04",
+  "rent": 6736,
+  "size": 26,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621378"
+ },
+ "bf-310107": {
+  "address": "Hanstavägen 49",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-03T23:19:49.206042+00:00",
+  "floor": 11,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-03T23:19:49.206042+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-04",
+  "rent": 6684,
+  "size": 24,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621382"
+ },
+ "bf-310109": {
+  "address": "Hanstavägen 49",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-03T23:19:49.206042+00:00",
+  "floor": 12,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-03T23:19:49.206042+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-04",
+  "rent": 6621,
+  "size": 24,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621381"
+ },
+ "bf-310110": {
+  "address": "Hanstavägen 51",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-03T23:19:49.206042+00:00",
+  "floor": 10,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-03T23:19:49.206042+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-04",
+  "rent": 6303,
+  "size": 24,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621380"
+ },
+ "bf-310112": {
+  "address": "Hanstavägen 51",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-03T23:19:49.206042+00:00",
+  "floor": 9,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-03T23:19:49.206042+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-04",
+  "rent": 6296,
+  "size": 24,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621376"
+ },
  "bf-310115": {
   "address": "Landsvägen 47",
   "area": "Lilla Alby",
@@ -2962,6 +3092,84 @@
   "size": 18,
   "type": "Ungdomsbostad, korttid",
   "unit": "Bostadsförmedlingen:apt:202621387"
+ },
+ "bf-310117": {
+  "address": "Hanstavägen 49",
+  "area": "Kista",
+  "class": "2plus",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-06T04:20:54.703215+00:00",
+  "floor": 13,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-06T04:20:54.703215+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-04",
+  "rent": 11595,
+  "size": 50,
+  "type": "Ungdomsbostad, korttid",
+  "unit": "Bostadsförmedlingen:apt:202621400"
+ },
+ "bf-310118": {
+  "address": "Rådjursstigen 7",
+  "area": "Bergshamra",
+  "class": "2plus",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-06T04:20:54.703215+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-06T04:20:54.703215+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-04",
+  "rent": 10643,
+  "size": 105,
+  "type": "Ungdomsbostad, korttid",
+  "unit": "Bostadsförmedlingen:apt:202621360"
+ },
+ "bf-310120": {
+  "address": "Björnstigen 10",
+  "area": "Bergshamra",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-06T04:20:54.703215+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-06T04:20:54.703215+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-04",
+  "rent": 4521,
+  "size": 39,
+  "type": "Ungdomsbostad, korttid",
+  "unit": "Bostadsförmedlingen:apt:202621402"
  },
  "bf-310158": {
   "address": "Ekebergabacken 61",
@@ -3014,6 +3222,32 @@
   "size": 26,
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202621405"
+ },
+ "bf-310182": {
+  "address": "Attundagränd 3",
+  "area": "Tureberg",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-03T23:19:49.206042+00:00",
+  "floor": 7,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-03T23:19:49.206042+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-04",
+  "rent": 7287,
+  "size": 25,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621346"
  },
  "bf-310183": {
   "address": "Störtloppsvägen 13",
@@ -3144,6 +3378,32 @@
   "size": 18,
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202621459"
+ },
+ "bf-310215": {
+  "address": "Optimusvägen 5",
+  "area": "Väsby Centrum",
+  "class": "2plus",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-06T04:20:54.703215+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-06T04:20:54.703215+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-04",
+  "rent": 14783,
+  "size": 72,
+  "type": "Ungdomslägenhet",
+  "unit": "Bostadsförmedlingen:apt:202619921"
  },
  "bf-310227": {
   "address": "Mässvägen 2A",
@@ -3560,6 +3820,422 @@
   "size": 25,
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202621634"
+ },
+ "bf-310478": {
+  "address": "Indalsbacken 27",
+  "area": "Vällingby",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 0,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-09",
+  "rent": 3833,
+  "size": 23,
+  "type": "Ungdomslägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621591"
+ },
+ "bf-310495": {
+  "address": "Sköndalsvägen 82",
+  "area": "Sköndal",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-03-16",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-09",
+  "rent": 8463,
+  "size": 35,
+  "type": "Ungdomslägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621512"
+ },
+ "bf-310499": {
+  "address": "Sankt Göransgatan 151",
+  "area": "Stadshagen",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 8,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-09",
+  "rent": 9781,
+  "size": 28,
+  "type": "Ungdomsbostad, korttid",
+  "unit": "Bostadsförmedlingen:apt:202621639"
+ },
+ "bf-310502": {
+  "address": "Vårbergsvägen 77",
+  "area": "Vårberg",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-09",
+  "rent": 9297,
+  "size": 35,
+  "type": "Ungdomslägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621661"
+ },
+ "bf-310525": {
+  "address": "Albanovägen 4",
+  "area": "Norra Djurgården",
+  "class": "corridor",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": -3,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 5,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-09",
+  "rent": 6213,
+  "size": 14,
+  "type": "Studentkorridor",
+  "unit": "Bostadsförmedlingen:apt:202618849"
+ },
+ "bf-310528": {
+  "address": "Albanovägen 21",
+  "area": "Norra Djurgården",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 0,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-09",
+  "rent": 7835,
+  "size": 20,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621692"
+ },
+ "bf-310529": {
+  "address": "Ruddammsvägen 65",
+  "area": "Norra Djurgården",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-09",
+  "rent": 7692,
+  "size": 19,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621676"
+ },
+ "bf-310530": {
+  "address": "Kristinehovsgatan 12",
+  "area": "Södermalm",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-09",
+  "rent": 10423,
+  "size": 30,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621701"
+ },
+ "bf-310531": {
+  "address": "Fakultetsgränd  8",
+  "area": "Norra Djurgården",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-09",
+  "rent": 7834,
+  "size": 20,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621693"
+ },
+ "bf-310535": {
+  "address": "Sankt Göransgatan 95",
+  "area": "Kungsholmen",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-09",
+  "rent": 11154,
+  "size": 43,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621650"
+ },
+ "bf-310536": {
+  "address": "Konradsbergsgatan 6B",
+  "area": "Marieberg",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 0,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-09",
+  "rent": 7364,
+  "size": 26,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621651"
+ },
+ "bf-310561": {
+  "address": "Sköndalsvägen 82",
+  "area": "Sköndal",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-01-16",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-09",
+  "rent": 8527,
+  "size": 36,
+  "type": "Ungdomslägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621612"
+ },
+ "bf-310566": {
+  "address": "Långholmsgatan 30",
+  "area": "Södermalm",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-09",
+  "rent": 7178,
+  "size": 37,
+  "type": "Ungdomsbostad, korttid",
+  "unit": "Bostadsförmedlingen:apt:202621681"
+ },
+ "bf-310582": {
+  "address": "Ärvingevägen 14",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 0,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-09",
+  "rent": 5578,
+  "size": 25,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621702"
+ },
+ "bf-310583": {
+  "address": "Ärvingevägen 14",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 0,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-09",
+  "rent": 5578,
+  "size": 25,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621749"
+ },
+ "bf-310584": {
+  "address": "Ärvingevägen 14",
+  "area": "Kista",
+  "class": "1room",
+  "closed_at": "2026-12-10T23:20:18.967083+00:00",
+  "deadline": "2026-12-10",
+  "final_days": null,
+  "first_seen": "2026-12-08T23:21:42.611688+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-08T23:21:42.611688+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-09",
+  "rent": 5578,
+  "size": 25,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621703"
  },
  "sbs-27727": {
   "address": "Bromstensvägen 150",

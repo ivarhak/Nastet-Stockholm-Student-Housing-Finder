@@ -6,7 +6,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": 13,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-18",
   "obs": [
    [
@@ -30,7 +30,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-01T23:19:14.029499+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -54,7 +54,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -78,7 +78,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-02T23:20:09.594669+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -102,7 +102,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-02T23:20:09.594669+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -126,7 +126,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-02T23:20:09.594669+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -150,7 +150,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-02T23:20:09.594669+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2026-01-01",
   "obs": [
    [
@@ -174,7 +174,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-02T23:20:09.594669+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -198,7 +198,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-02T23:20:09.594669+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -222,7 +222,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-02T23:20:09.594669+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -246,7 +246,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-02T23:20:09.594669+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -270,7 +270,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-02T23:20:09.594669+00:00",
   "floor": -1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -294,7 +294,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-02T23:20:09.594669+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -318,7 +318,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": null,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -342,7 +342,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-03T23:19:49.206042+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -359,102 +359,6 @@
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202615128"
  },
- "bf-310103": {
-  "address": "Dialoggatan 22",
-  "area": "Hägersten",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-03T23:19:49.206042+00:00",
-  "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-03T23:19:49.206042+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-04",
-  "rent": 6736,
-  "size": 26,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621378"
- },
- "bf-310107": {
-  "address": "Hanstavägen 49",
-  "area": "Kista",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-03T23:19:49.206042+00:00",
-  "floor": 11,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-03T23:19:49.206042+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-04",
-  "rent": 6684,
-  "size": 24,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621382"
- },
- "bf-310109": {
-  "address": "Hanstavägen 49",
-  "area": "Kista",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-03T23:19:49.206042+00:00",
-  "floor": 12,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-03T23:19:49.206042+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-04",
-  "rent": 6621,
-  "size": 24,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621381"
- },
- "bf-310110": {
-  "address": "Hanstavägen 51",
-  "area": "Kista",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-03T23:19:49.206042+00:00",
-  "floor": 10,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-03T23:19:49.206042+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-04",
-  "rent": 6303,
-  "size": 24,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621380"
- },
  "bf-310111": {
   "address": "Björkåsvägen 1",
   "area": "Djurö",
@@ -462,7 +366,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -479,102 +383,6 @@
   "type": "Ungdomsbostad, korttid",
   "unit": "Bostadsförmedlingen:apt:202612881"
  },
- "bf-310112": {
-  "address": "Hanstavägen 51",
-  "area": "Kista",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-03T23:19:49.206042+00:00",
-  "floor": 9,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-03T23:19:49.206042+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-04",
-  "rent": 6296,
-  "size": 24,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621376"
- },
- "bf-310117": {
-  "address": "Hanstavägen 49",
-  "area": "Kista",
-  "class": "2plus",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-06T04:20:54.703215+00:00",
-  "floor": 13,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-06T04:20:54.703215+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen (ungdom)",
-  "published_at": "2026-12-04",
-  "rent": 11595,
-  "size": 50,
-  "type": "Ungdomsbostad, korttid",
-  "unit": "Bostadsförmedlingen:apt:202621400"
- },
- "bf-310118": {
-  "address": "Rådjursstigen 7",
-  "area": "Bergshamra",
-  "class": "2plus",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-06T04:20:54.703215+00:00",
-  "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-01-01",
-  "obs": [
-   [
-    "2026-12-06T04:20:54.703215+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen (ungdom)",
-  "published_at": "2026-12-04",
-  "rent": 10643,
-  "size": 105,
-  "type": "Ungdomsbostad, korttid",
-  "unit": "Bostadsförmedlingen:apt:202621360"
- },
- "bf-310120": {
-  "address": "Björnstigen 10",
-  "area": "Bergshamra",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-06T04:20:54.703215+00:00",
-  "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-01-01",
-  "obs": [
-   [
-    "2026-12-06T04:20:54.703215+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen (ungdom)",
-  "published_at": "2026-12-04",
-  "rent": 4521,
-  "size": 39,
-  "type": "Ungdomsbostad, korttid",
-  "unit": "Bostadsförmedlingen:apt:202621402"
- },
  "bf-310127": {
   "address": "Tenstagången 55",
   "area": "Tensta",
@@ -582,7 +390,7 @@
   "deadline": "2026-12-11",
   "first_seen": "2026-12-03T23:19:49.206042+00:00",
   "floor": 11,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -606,7 +414,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-03T23:19:49.206042+00:00",
   "floor": 10,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -630,7 +438,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-03T23:19:49.206042+00:00",
   "floor": 10,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -647,30 +455,6 @@
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202621379"
  },
- "bf-310182": {
-  "address": "Attundagränd 3",
-  "area": "Tureberg",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-03T23:19:49.206042+00:00",
-  "floor": 7,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-03-01",
-  "obs": [
-   [
-    "2026-12-03T23:19:49.206042+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-04",
-  "rent": 7287,
-  "size": 25,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621346"
- },
  "bf-310203": {
   "address": "Hanstavägen 49",
   "area": "Kista",
@@ -678,7 +462,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-03T23:19:49.206042+00:00",
   "floor": 7,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-08",
   "obs": [
    [
@@ -695,30 +479,6 @@
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202620331"
  },
- "bf-310215": {
-  "address": "Optimusvägen 5",
-  "area": "Väsby Centrum",
-  "class": "2plus",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-06T04:20:54.703215+00:00",
-  "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-03-01",
-  "obs": [
-   [
-    "2026-12-06T04:20:54.703215+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen (ungdom)",
-  "published_at": "2026-12-04",
-  "rent": 14783,
-  "size": 72,
-  "type": "Ungdomslägenhet",
-  "unit": "Bostadsförmedlingen:apt:202619921"
- },
  "bf-310217": {
   "address": "Visättravägen 32",
   "area": "Flemingsberg",
@@ -726,7 +486,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-04T23:19:40.875754+00:00",
   "floor": 6,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -750,7 +510,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-04T23:19:40.875754+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -774,7 +534,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": 7,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -798,7 +558,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-04T23:19:40.875754+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -822,7 +582,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-04T23:19:40.875754+00:00",
   "floor": 16,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -846,7 +606,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-04T23:19:40.875754+00:00",
   "floor": 16,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -870,7 +630,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-04T23:19:40.875754+00:00",
   "floor": 11,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -894,7 +654,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-04T23:19:40.875754+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -918,7 +678,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-04T23:19:40.875754+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -942,7 +702,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-04T23:19:40.875754+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -966,7 +726,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-04T23:19:40.875754+00:00",
   "floor": 9,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-08",
   "obs": [
    [
@@ -990,7 +750,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-04T23:19:40.875754+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1014,7 +774,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1038,7 +798,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 11,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1062,7 +822,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 6,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1086,7 +846,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -1110,7 +870,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1134,7 +894,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -1158,7 +918,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1182,7 +942,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 6,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -1206,7 +966,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 7,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -1230,7 +990,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1254,7 +1014,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 8,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1278,7 +1038,7 @@
   "deadline": "2026-12-22",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 13,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-08",
   "obs": [
    [
@@ -1302,7 +1062,7 @@
   "deadline": "2026-12-22",
   "first_seen": "2026-12-07T23:19:06.513110+00:00",
   "floor": 13,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1319,30 +1079,6 @@
   "type": "Ungdomsbostad, korttid",
   "unit": "Bostadsförmedlingen:apt:202613391"
  },
- "bf-310478": {
-  "address": "Indalsbacken 27",
-  "area": "Vällingby",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-03-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen (ungdom)",
-  "published_at": "2026-12-09",
-  "rent": 3833,
-  "size": 23,
-  "type": "Ungdomslägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621591"
- },
  "bf-310479": {
   "address": "Hanstavägen 49",
   "area": "Kista",
@@ -1350,7 +1086,7 @@
   "deadline": "2026-12-22",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 10,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-11",
   "obs": [
    [
@@ -1374,7 +1110,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 7,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-28",
   "obs": [
    [
@@ -1391,78 +1127,6 @@
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202621615"
  },
- "bf-310495": {
-  "address": "Sköndalsvägen 82",
-  "area": "Sköndal",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-03-16",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen (ungdom)",
-  "published_at": "2026-12-09",
-  "rent": 8463,
-  "size": 35,
-  "type": "Ungdomslägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621512"
- },
- "bf-310499": {
-  "address": "Sankt Göransgatan 151",
-  "area": "Stadshagen",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 8,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-03-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen (ungdom)",
-  "published_at": "2026-12-09",
-  "rent": 9781,
-  "size": 28,
-  "type": "Ungdomsbostad, korttid",
-  "unit": "Bostadsförmedlingen:apt:202621639"
- },
- "bf-310502": {
-  "address": "Vårbergsvägen 77",
-  "area": "Vårberg",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-03-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen (ungdom)",
-  "published_at": "2026-12-09",
-  "rent": 9297,
-  "size": 35,
-  "type": "Ungdomslägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621661"
- },
  "bf-310504": {
   "address": "Ruddammsvägen 65",
   "area": "Norra Djurgården",
@@ -1470,7 +1134,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1494,7 +1158,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -1511,174 +1175,6 @@
   "type": "Ungdomslägenhet",
   "unit": "Bostadsförmedlingen:apt:202621669"
  },
- "bf-310525": {
-  "address": "Albanovägen 4",
-  "area": "Norra Djurgården",
-  "class": "corridor",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": -3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-01-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 5,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-09",
-  "rent": 6213,
-  "size": 14,
-  "type": "Studentkorridor",
-  "unit": "Bostadsförmedlingen:apt:202618849"
- },
- "bf-310528": {
-  "address": "Albanovägen 21",
-  "area": "Norra Djurgården",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-09",
-  "rent": 7835,
-  "size": 20,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621692"
- },
- "bf-310529": {
-  "address": "Ruddammsvägen 65",
-  "area": "Norra Djurgården",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-09",
-  "rent": 7692,
-  "size": 19,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621676"
- },
- "bf-310530": {
-  "address": "Kristinehovsgatan 12",
-  "area": "Södermalm",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-09",
-  "rent": 10423,
-  "size": 30,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621701"
- },
- "bf-310531": {
-  "address": "Fakultetsgränd  8",
-  "area": "Norra Djurgården",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-09",
-  "rent": 7834,
-  "size": 20,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621693"
- },
- "bf-310535": {
-  "address": "Sankt Göransgatan 95",
-  "area": "Kungsholmen",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-09",
-  "rent": 11154,
-  "size": 43,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621650"
- },
- "bf-310536": {
-  "address": "Konradsbergsgatan 6B",
-  "area": "Marieberg",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-09",
-  "rent": 7364,
-  "size": 26,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621651"
- },
  "bf-310540": {
   "address": "Röntgenvägen 5",
   "area": "Flemingsberg",
@@ -1686,7 +1182,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 12,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1710,7 +1206,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -1734,7 +1230,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1751,54 +1247,6 @@
   "type": "Ungdomsbostad, korttid",
   "unit": "Bostadsförmedlingen:apt:202621630"
  },
- "bf-310561": {
-  "address": "Sköndalsvägen 82",
-  "area": "Sköndal",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-01-16",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen (ungdom)",
-  "published_at": "2026-12-09",
-  "rent": 8527,
-  "size": 36,
-  "type": "Ungdomslägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621612"
- },
- "bf-310566": {
-  "address": "Långholmsgatan 30",
-  "area": "Södermalm",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen (ungdom)",
-  "published_at": "2026-12-09",
-  "rent": 7178,
-  "size": 37,
-  "type": "Ungdomsbostad, korttid",
-  "unit": "Bostadsförmedlingen:apt:202621681"
- },
  "bf-310573": {
   "address": "Kvistbrogatan 17",
   "area": "Rågsved",
@@ -1806,7 +1254,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-04",
   "obs": [
    [
@@ -1823,78 +1271,6 @@
   "type": "Kompiskontrakt, ungdom",
   "unit": "Bostadsförmedlingen:apt:202621643"
  },
- "bf-310582": {
-  "address": "Ärvingevägen 14",
-  "area": "Kista",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-09",
-  "rent": 5578,
-  "size": 25,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621702"
- },
- "bf-310583": {
-  "address": "Ärvingevägen 14",
-  "area": "Kista",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-09",
-  "rent": 5578,
-  "size": 25,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621749"
- },
- "bf-310584": {
-  "address": "Ärvingevägen 14",
-  "area": "Kista",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-08T23:21:42.611688+00:00",
-  "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
-  "move_in": "2027-02-01",
-  "obs": [
-   [
-    "2026-12-08T23:21:42.611688+00:00",
-    null,
-    null
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "Bostadsförmedlingen",
-  "published_at": "2026-12-09",
-  "rent": 5578,
-  "size": 25,
-  "type": "Studentlägenhet",
-  "unit": "Bostadsförmedlingen:apt:202621703"
- },
  "bf-310586": {
   "address": "Elin Falks Gata 1",
   "area": "Tallkrogen",
@@ -1902,7 +1278,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 7,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1926,7 +1302,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1950,7 +1326,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1974,7 +1350,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1998,7 +1374,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2022,7 +1398,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -2046,7 +1422,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2070,7 +1446,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2094,7 +1470,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2118,7 +1494,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2142,7 +1518,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2166,7 +1542,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2190,7 +1566,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2214,7 +1590,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2238,7 +1614,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-08T23:21:42.611688+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2262,7 +1638,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -2286,7 +1662,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-08",
   "obs": [
    [
@@ -2310,7 +1686,7 @@
   "deadline": "2026-12-15",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -2334,7 +1710,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -2358,7 +1734,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": -3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2382,7 +1758,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2406,7 +1782,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 13,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-11",
   "obs": [
    [
@@ -2430,7 +1806,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2026-12-01",
   "obs": [
    [
@@ -2454,7 +1830,7 @@
   "deadline": "2026-12-14",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -2478,7 +1854,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 7,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2502,7 +1878,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2526,7 +1902,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2550,7 +1926,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -2574,7 +1950,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -2598,7 +1974,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2622,7 +1998,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2646,7 +2022,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2670,7 +2046,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2694,7 +2070,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -2718,7 +2094,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2742,7 +2118,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2766,7 +2142,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2790,7 +2166,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 13,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-11",
   "obs": [
    [
@@ -2814,7 +2190,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2838,7 +2214,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2862,7 +2238,7 @@
   "deadline": "2026-12-16",
   "first_seen": "2026-12-09T23:20:19.588937+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -2879,6 +2255,630 @@
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202621784"
  },
+ "bf-310698": {
+  "address": "Vega allé 72",
+  "area": "Vega",
+  "class": "1room",
+  "deadline": "2026-12-17",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-11",
+  "rent": 7988,
+  "size": 33,
+  "type": "Ungdomslägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621686"
+ },
+ "bf-310699": {
+  "address": "Sankt Göransgatan 151",
+  "area": "Stadshagen",
+  "class": "1room",
+  "deadline": "2026-12-14",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 10491,
+  "size": 33,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621642"
+ },
+ "bf-310700": {
+  "address": "Bigarråvägen 3",
+  "area": "Norra Djurgården",
+  "class": "1room",
+  "deadline": "2026-12-17",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 9,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 9370,
+  "size": 25,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621790"
+ },
+ "bf-310701": {
+  "address": "Bigarråvägen 3",
+  "area": "Norra Djurgården",
+  "class": "1room",
+  "deadline": "2026-12-17",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 8,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 9150,
+  "size": 25,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621789"
+ },
+ "bf-310702": {
+  "address": "Bigarråvägen 3",
+  "area": "Norra Djurgården",
+  "class": "1room",
+  "deadline": "2026-12-17",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 8880,
+  "size": 25,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621788"
+ },
+ "bf-310707": {
+  "address": "Tallkrogsvägen 93",
+  "area": "Tallkrogen",
+  "class": "1room",
+  "deadline": "2026-12-17",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 0,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-05",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 6508,
+  "size": 26,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621786"
+ },
+ "bf-310709": {
+  "address": "Tallkrogsvägen 85",
+  "area": "Tallkrogen",
+  "class": "1room",
+  "deadline": "2026-12-17",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 6580,
+  "size": 26,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621785"
+ },
+ "bf-310712": {
+  "address": "Valborgsmässovägen 13",
+  "area": "Midsommarkransen",
+  "class": "1room",
+  "deadline": "2026-12-17",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 6266,
+  "size": 23,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621787"
+ },
+ "bf-310716": {
+  "address": "Hanstavägen 49",
+  "area": "Kista",
+  "class": "1room",
+  "deadline": "2026-12-27",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 13,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 3,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 11594,
+  "size": 50,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202619006"
+ },
+ "bf-310717": {
+  "address": "Hanstavägen 49",
+  "area": "Kista",
+  "class": "1room",
+  "deadline": "2026-12-27",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 11,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 3,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 6684,
+  "size": 24,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202616730"
+ },
+ "bf-310720": {
+  "address": "Alfred Nobels allé 39B",
+  "area": "Flemingsberg",
+  "class": "1room",
+  "deadline": "2026-12-17",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 11645,
+  "size": 58,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621798"
+ },
+ "bf-310721": {
+  "address": "Studentvägen 10",
+  "area": "Flemingsberg",
+  "class": "1room",
+  "deadline": "2026-12-17",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 7,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 9863,
+  "size": 44,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621797"
+ },
+ "bf-310726": {
+  "address": "Årstavägen 19",
+  "area": "Årsta",
+  "class": "1room",
+  "deadline": "2026-12-14",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 7175,
+  "size": 27,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621821"
+ },
+ "bf-310729": {
+  "address": "Albanovägen 4",
+  "area": "Norra Djurgården",
+  "class": "corridor",
+  "deadline": "2026-12-14",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": -3,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 6379,
+  "size": 14,
+  "type": "Studentkorridor",
+  "unit": "Bostadsförmedlingen:apt:202621826"
+ },
+ "bf-310741": {
+  "address": "Årstavägen 11",
+  "area": "Årsta",
+  "class": "1room",
+  "deadline": "2026-12-14",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 7947,
+  "size": 28,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621881"
+ },
+ "bf-310742": {
+  "address": "Dialoggatan 22",
+  "area": "Hägersten",
+  "class": "1room",
+  "deadline": "2026-12-20",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 5734,
+  "size": 21,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621803"
+ },
+ "bf-310744": {
+  "address": "Hanstavägen 49",
+  "area": "Kista",
+  "class": "1room",
+  "deadline": "2026-12-20",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 10,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-01-11",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 5872,
+  "size": 24,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202620930"
+ },
+ "bf-310745": {
+  "address": "Hanstavägen 49",
+  "area": "Kista",
+  "class": "1room",
+  "deadline": "2026-12-27",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 3,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 6085,
+  "size": 23,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202618997"
+ },
+ "bf-310759": {
+  "address": "Söderarmsvägen 72",
+  "area": "Kärrtorp",
+  "class": "1room",
+  "deadline": "2026-12-14",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 0,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-11",
+  "rent": 6872,
+  "size": 37,
+  "type": "Ungdomslägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621646"
+ },
+ "bf-310761": {
+  "address": "Torvsätravägen  6",
+  "area": "Sätra",
+  "class": "1room",
+  "deadline": "2026-12-14",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-11",
+  "rent": 7009,
+  "size": 28,
+  "type": "Ungdomslägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621744"
+ },
+ "bf-310763": {
+  "address": "Björnkullaringen 30",
+  "area": "Flemingsberg",
+  "class": "corridor",
+  "deadline": "2026-12-20",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 0,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 4724,
+  "size": 27,
+  "type": "Studentkorridor",
+  "unit": "Bostadsförmedlingen:apt:202621824"
+ },
+ "bf-310764": {
+  "address": "Röntgenvägen 5",
+  "area": "Flemingsberg",
+  "class": "1room",
+  "deadline": "2026-12-20",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 11,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 9347,
+  "size": 61,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621825"
+ },
+ "bf-310766": {
+  "address": "Röntgenvägen 5",
+  "area": "Flemingsberg",
+  "class": "1room",
+  "deadline": "2026-12-20",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 5130,
+  "size": 28,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621722"
+ },
+ "bf-310770": {
+  "address": "Ekebergabacken 61",
+  "area": "Farsta",
+  "class": "1room",
+  "deadline": "2026-12-14",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 12,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-04-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-11",
+  "rent": 7641,
+  "size": 28,
+  "type": "Ungdomslägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621820"
+ },
+ "bf-310785": {
+  "address": "Kinnaredsgränd 67",
+  "area": "Östberga",
+  "class": "1room",
+  "deadline": "2026-12-14",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 7042,
+  "size": 26,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621843"
+ },
+ "bf-310786": {
+  "address": "Kinnaredsgränd 67",
+  "area": "Östberga",
+  "class": "1room",
+  "deadline": "2026-12-14",
+  "first_seen": "2026-12-10T23:20:18.967083+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen",
+  "published_at": "2026-12-11",
+  "rent": 7042,
+  "size": 26,
+  "type": "Studentlägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621842"
+ },
  "sbs-26167": {
   "address": "Nekvägen 13",
   "area": "Campus Stella",
@@ -2886,7 +2886,7 @@
   "deadline": null,
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": null,
   "obs": [
    [
@@ -2910,7 +2910,7 @@
   "deadline": null,
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": null,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2026-12-08",
   "obs": [
    [
@@ -2934,7 +2934,7 @@
   "deadline": null,
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": null,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -2958,7 +2958,7 @@
   "deadline": null,
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": null,
   "obs": [
    [
@@ -2982,7 +2982,7 @@
   "deadline": null,
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": null,
   "obs": [
    [
@@ -3006,7 +3006,7 @@
   "deadline": null,
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": null,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -3030,7 +3030,7 @@
   "deadline": null,
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": null,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -3054,7 +3054,7 @@
   "deadline": null,
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -3078,7 +3078,7 @@
   "deadline": null,
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": null,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -3102,7 +3102,7 @@
   "deadline": null,
   "first_seen": "2026-12-06T04:20:54.703215+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -3126,7 +3126,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3148,6 +3148,11 @@
     "2026-12-10T17:19:00.190481+00:00",
     659,
     3
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    660,
+    3
    ]
   ],
   "prior_listings": 0,
@@ -3165,7 +3170,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3181,6 +3186,11 @@
    [
     "2026-12-10T12:19:35.820024+00:00",
     528,
+    3
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    529,
     3
    ]
   ],
@@ -3199,7 +3209,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -3231,6 +3241,11 @@
     "2026-12-10T22:18:53.564401+00:00",
     651,
     6
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    652,
+    6
    ]
   ],
   "prior_listings": 0,
@@ -3248,7 +3263,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3270,6 +3285,11 @@
     "2026-12-10T14:20:31.108913+00:00",
     651,
     3
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    652,
+    3
    ]
   ],
   "prior_listings": 0,
@@ -3287,7 +3307,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3341,7 +3361,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 6,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3368,6 +3388,11 @@
     "2026-12-10T16:19:11.384359+00:00",
     160,
     5
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    161,
+    5
    ]
   ],
   "prior_listings": 0,
@@ -3385,7 +3410,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3412,6 +3437,11 @@
     "2026-12-10T16:19:11.384359+00:00",
     146,
     6
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    147,
+    6
    ]
   ],
   "prior_listings": 0,
@@ -3429,7 +3459,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3461,6 +3491,11 @@
     "2026-12-10T22:18:53.564401+00:00",
     153,
     5
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    154,
+    5
    ]
   ],
   "prior_listings": 1,
@@ -3478,7 +3513,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3500,6 +3535,11 @@
     "2026-12-10T19:00:22.860199+00:00",
     553,
     4
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    554,
+    4
    ]
   ],
   "prior_listings": 0,
@@ -3517,7 +3557,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3554,6 +3594,11 @@
     "2026-12-10T18:18:56.078039+00:00",
     160,
     5
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    161,
+    6
    ]
   ],
   "prior_listings": 0,
@@ -3571,7 +3616,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3593,6 +3638,11 @@
     "2026-12-10T15:18:57.466863+00:00",
     160,
     4
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    161,
+    4
    ]
   ],
   "prior_listings": 0,
@@ -3610,7 +3660,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3652,6 +3702,11 @@
     "2026-12-10T21:20:05.792834+00:00",
     181,
     8
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    182,
+    8
    ]
   ],
   "prior_listings": 0,
@@ -3669,7 +3724,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3706,6 +3761,11 @@
     "2026-12-10T22:18:53.564401+00:00",
     129,
     5
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    130,
+    5
    ]
   ],
   "prior_listings": 0,
@@ -3723,7 +3783,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3750,6 +3810,11 @@
     "2026-12-10T21:20:05.792834+00:00",
     180,
     6
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    181,
+    6
    ]
   ],
   "prior_listings": 0,
@@ -3767,7 +3832,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3794,6 +3859,11 @@
     "2026-12-10T21:20:05.792834+00:00",
     181,
     6
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    182,
+    7
    ]
   ],
   "prior_listings": 0,
@@ -3811,7 +3881,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3822,6 +3892,11 @@
    [
     "2026-12-10T11:18:50.820485+00:00",
     170,
+    3
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    171,
     3
    ]
   ],
@@ -3840,7 +3915,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3862,6 +3937,11 @@
     "2026-12-10T14:20:31.108913+00:00",
     192,
     7
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    193,
+    7
    ]
   ],
   "prior_listings": 0,
@@ -3879,7 +3959,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3916,6 +3996,11 @@
     "2026-12-10T21:20:05.792834+00:00",
     528,
     7
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    529,
+    7
    ]
   ],
   "prior_listings": 0,
@@ -3933,7 +4018,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -3960,6 +4045,11 @@
     "2026-12-10T15:18:57.466863+00:00",
     160,
     4
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    161,
+    4
    ]
   ],
   "prior_listings": 0,
@@ -3977,7 +4067,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -3999,6 +4089,11 @@
     "2026-12-10T18:18:56.078039+00:00",
     466,
     4
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    467,
+    4
    ]
   ],
   "prior_listings": 1,
@@ -4016,7 +4111,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 6,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4058,6 +4153,11 @@
     "2026-12-10T19:19:01.317446+00:00",
     581,
     9
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    582,
+    9
    ]
   ],
   "prior_listings": 0,
@@ -4075,7 +4175,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4112,6 +4212,11 @@
     "2026-12-10T19:19:01.317446+00:00",
     813,
     10
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    814,
+    11
    ]
   ],
   "prior_listings": 1,
@@ -4129,7 +4234,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 9,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4158,7 +4263,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4185,6 +4290,11 @@
     "2026-12-10T19:00:22.860199+00:00",
     314,
     4
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    379,
+    5
    ]
   ],
   "prior_listings": 0,
@@ -4202,7 +4312,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4224,6 +4334,11 @@
     "2026-12-10T19:19:01.317446+00:00",
     43,
     2
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    44,
+    2
    ]
   ],
   "prior_listings": 0,
@@ -4241,7 +4356,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -4268,6 +4383,11 @@
     "2026-12-10T19:19:01.317446+00:00",
     43,
     3
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    44,
+    3
    ]
   ],
   "prior_listings": 1,
@@ -4285,7 +4405,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 7,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4319,7 +4439,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4353,7 +4473,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4375,6 +4495,11 @@
     "2026-12-10T19:19:01.317446+00:00",
     43,
     2
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    44,
+    2
    ]
   ],
   "prior_listings": 0,
@@ -4392,7 +4517,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4421,7 +4546,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 8,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4448,6 +4573,11 @@
     "2026-12-10T22:18:53.564401+00:00",
     137,
     3
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    183,
+    4
    ]
   ],
   "prior_listings": 0,
@@ -4465,7 +4595,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -4514,7 +4644,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 6,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4536,6 +4666,11 @@
     "2026-12-10T16:19:11.384359+00:00",
     160,
     5
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    161,
+    5
    ]
   ],
   "prior_listings": 0,
@@ -4553,7 +4688,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 0,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -4590,6 +4725,11 @@
     "2026-12-10T22:18:53.564401+00:00",
     146,
     7
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    147,
+    7
    ]
   ],
   "prior_listings": 1,
@@ -4607,7 +4747,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 8,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -4654,6 +4794,11 @@
     "2026-12-10T20:19:04.234073+00:00",
     146,
     11
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    147,
+    11
    ]
   ],
   "prior_listings": 1,
@@ -4671,7 +4816,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [
@@ -4698,6 +4843,11 @@
     "2026-12-10T19:00:22.860199+00:00",
     152,
     3
+   ],
+   [
+    "2026-12-10T23:20:18.967083+00:00",
+    153,
+    3
    ]
   ],
   "prior_listings": 0,
@@ -4715,7 +4865,7 @@
   "deadline": null,
   "first_seen": "2026-12-10T09:19:03.129362+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:53.564401+00:00",
+  "last_seen": "2026-12-10T23:20:18.967083+00:00",
   "move_in": "2027-01-16",
   "obs": [
    [

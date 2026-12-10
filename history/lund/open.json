@@ -6,7 +6,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:22.283857+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -80,7 +80,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:22.283857+00:00",
   "floor": 1,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -147,205 +147,6 @@
   "type": "2 Rum",
   "unit": "af-11898"
  },
- "af-12846": {
-  "address": "Kämnärsvägen 60",
-  "area": "Sagoeken",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-06T23:23:48.508418+00:00",
-  "floor": 5,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
-  "move_in": "2027-03-01",
-  "obs": [
-   [
-    "2026-12-06T23:23:48.508418+00:00",
-    null,
-    1
-   ],
-   [
-    "2026-12-07T00:21:13.530523+00:00",
-    null,
-    2
-   ],
-   [
-    "2026-12-07T01:19:04.790332+00:00",
-    null,
-    3
-   ],
-   [
-    "2026-12-07T02:20:29.620010+00:00",
-    null,
-    4
-   ],
-   [
-    "2026-12-07T07:19:54.054041+00:00",
-    null,
-    5
-   ],
-   [
-    "2026-12-07T08:20:44.040805+00:00",
-    null,
-    6
-   ],
-   [
-    "2026-12-07T09:03:11.699749+00:00",
-    null,
-    7
-   ],
-   [
-    "2026-12-07T09:19:12.338654+00:00",
-    null,
-    8
-   ],
-   [
-    "2026-12-07T11:19:09.944122+00:00",
-    null,
-    7
-   ],
-   [
-    "2026-12-07T13:19:21.042176+00:00",
-    null,
-    8
-   ],
-   [
-    "2026-12-07T15:20:28.593733+00:00",
-    null,
-    9
-   ],
-   [
-    "2026-12-07T18:19:10.144508+00:00",
-    null,
-    10
-   ],
-   [
-    "2026-12-07T20:20:20.342211+00:00",
-    null,
-    11
-   ],
-   [
-    "2026-12-07T23:19:56.291643+00:00",
-    null,
-    12
-   ],
-   [
-    "2026-12-08T09:20:31.187735+00:00",
-    null,
-    14
-   ],
-   [
-    "2026-12-08T15:20:37.725516+00:00",
-    null,
-    15
-   ],
-   [
-    "2026-12-08T16:19:25.419653+00:00",
-    null,
-    14
-   ],
-   [
-    "2026-12-08T17:20:23.258469+00:00",
-    null,
-    15
-   ],
-   [
-    "2026-12-08T18:20:05.478083+00:00",
-    null,
-    16
-   ],
-   [
-    "2026-12-08T19:19:52.918032+00:00",
-    null,
-    19
-   ],
-   [
-    "2026-12-08T20:19:08.608398+00:00",
-    null,
-    20
-   ],
-   [
-    "2026-12-09T09:19:34.016297+00:00",
-    null,
-    21
-   ],
-   [
-    "2026-12-09T15:19:21.676859+00:00",
-    null,
-    23
-   ],
-   [
-    "2026-12-09T18:20:17.768205+00:00",
-    null,
-    24
-   ],
-   [
-    "2026-12-09T19:20:52.514137+00:00",
-    null,
-    25
-   ],
-   [
-    "2026-12-09T23:20:22.283857+00:00",
-    null,
-    27
-   ],
-   [
-    "2026-12-10T07:20:37.357064+00:00",
-    null,
-    28
-   ],
-   [
-    "2026-12-10T08:19:29.877731+00:00",
-    null,
-    30
-   ],
-   [
-    "2026-12-10T10:19:32.541976+00:00",
-    null,
-    32
-   ],
-   [
-    "2026-12-10T12:19:37.898530+00:00",
-    null,
-    33
-   ],
-   [
-    "2026-12-10T14:20:33.026015+00:00",
-    null,
-    34
-   ],
-   [
-    "2026-12-10T15:18:59.763415+00:00",
-    null,
-    35
-   ],
-   [
-    "2026-12-10T18:18:57.980897+00:00",
-    null,
-    36
-   ],
-   [
-    "2026-12-10T20:19:06.068546+00:00",
-    null,
-    37
-   ],
-   [
-    "2026-12-10T21:20:07.737749+00:00",
-    null,
-    38
-   ],
-   [
-    "2026-12-10T22:18:55.317651+00:00",
-    null,
-    39
-   ]
-  ],
-  "prior_listings": 0,
-  "provider": "AF Bostäder",
-  "published_at": null,
-  "rent": 5521,
-  "size": 22.0,
-  "type": "1 Rum",
-  "unit": "af-12846"
- },
  "af-12983": {
   "address": "Tornavägen 11 D",
   "area": "Marathon",
@@ -353,7 +154,7 @@
   "deadline": "2026-12-07",
   "first_seen": "2026-12-03T23:21:24.854375+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -552,7 +353,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:22.283857+00:00",
   "floor": 3,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -619,6 +420,11 @@
     "2026-12-10T22:18:55.317651+00:00",
     null,
     18
+   ],
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    19
    ]
   ],
   "prior_listings": 0,
@@ -636,7 +442,7 @@
   "deadline": "2026-12-08",
   "first_seen": "2026-12-06T23:23:48.508418+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -848,6 +654,11 @@
     "2026-12-10T22:18:55.317651+00:00",
     null,
     32
+   ],
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    34
    ]
   ],
   "prior_listings": 0,
@@ -865,7 +676,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:22.283857+00:00",
   "floor": 2,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -927,6 +738,11 @@
     "2026-12-10T22:18:55.317651+00:00",
     null,
     29
+   ],
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    31
    ]
   ],
   "prior_listings": 0,
@@ -944,7 +760,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:22.283857+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-03-01",
   "obs": [
    [
@@ -1031,274 +847,485 @@
   "type": "1 Rum",
   "unit": "af-3115"
  },
- "af-3470": {
-  "address": "Spolegatan 13",
-  "area": "Magasinet",
-  "class": "1room",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-06T23:23:48.508418+00:00",
-  "floor": 6,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
-  "move_in": "2027-03-01",
+ "af-4144": {
+  "address": "Kämnärsvägen 71 B",
+  "area": "Park",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
   "obs": [
    [
-    "2026-12-06T23:23:48.508418+00:00",
+    "2026-12-10T23:21:03.744486+00:00",
     null,
-    8
-   ],
-   [
-    "2026-12-07T00:21:13.530523+00:00",
-    null,
-    10
-   ],
-   [
-    "2026-12-07T06:19:22.661365+00:00",
-    null,
-    14
-   ],
-   [
-    "2026-12-07T07:19:54.054041+00:00",
-    null,
-    13
-   ],
-   [
-    "2026-12-07T08:20:44.040805+00:00",
-    null,
-    17
-   ],
-   [
-    "2026-12-07T09:03:11.699749+00:00",
-    null,
-    20
-   ],
-   [
-    "2026-12-07T09:19:12.338654+00:00",
-    null,
-    21
-   ],
-   [
-    "2026-12-07T10:19:43.849064+00:00",
-    null,
-    25
-   ],
-   [
-    "2026-12-07T11:19:09.944122+00:00",
-    null,
-    26
-   ],
-   [
-    "2026-12-07T12:20:08.079644+00:00",
-    null,
-    28
-   ],
-   [
-    "2026-12-07T14:20:04.921324+00:00",
-    null,
-    31
-   ],
-   [
-    "2026-12-07T16:19:16.003966+00:00",
-    null,
-    32
-   ],
-   [
-    "2026-12-07T17:19:23.792774+00:00",
-    null,
-    33
-   ],
-   [
-    "2026-12-07T18:19:10.144508+00:00",
-    null,
-    35
-   ],
-   [
-    "2026-12-07T20:20:20.342211+00:00",
-    null,
-    37
-   ],
-   [
-    "2026-12-07T21:19:34.683083+00:00",
-    null,
-    39
-   ],
-   [
-    "2026-12-07T22:20:14.939129+00:00",
-    null,
-    40
-   ],
-   [
-    "2026-12-07T23:19:56.291643+00:00",
-    null,
-    41
-   ],
-   [
-    "2026-12-08T01:19:21.928580+00:00",
-    null,
-    43
-   ],
-   [
-    "2026-12-08T07:19:09.675097+00:00",
-    null,
-    45
-   ],
-   [
-    "2026-12-08T08:19:17.611261+00:00",
-    null,
-    46
-   ],
-   [
-    "2026-12-08T10:19:24.824075+00:00",
-    null,
-    49
-   ],
-   [
-    "2026-12-08T12:19:46.882981+00:00",
-    null,
-    48
-   ],
-   [
-    "2026-12-08T15:20:37.725516+00:00",
-    null,
-    50
-   ],
-   [
-    "2026-12-08T17:20:23.258469+00:00",
-    null,
-    52
-   ],
-   [
-    "2026-12-08T21:19:21.737014+00:00",
-    null,
-    51
-   ],
-   [
-    "2026-12-08T22:20:23.639915+00:00",
-    null,
-    53
-   ],
-   [
-    "2026-12-09T09:19:34.016297+00:00",
-    null,
-    58
-   ],
-   [
-    "2026-12-09T10:19:17.839245+00:00",
-    null,
-    59
-   ],
-   [
-    "2026-12-09T11:19:55.180168+00:00",
-    null,
-    60
-   ],
-   [
-    "2026-12-09T12:03:37.408054+00:00",
-    null,
-    61
-   ],
-   [
-    "2026-12-09T13:21:13.964798+00:00",
-    null,
-    63
-   ],
-   [
-    "2026-12-09T15:19:21.676859+00:00",
-    null,
-    64
-   ],
-   [
-    "2026-12-09T16:19:38.623327+00:00",
-    null,
-    67
-   ],
-   [
-    "2026-12-09T19:20:52.514137+00:00",
-    null,
-    68
-   ],
-   [
-    "2026-12-09T21:19:53.836290+00:00",
-    null,
-    69
-   ],
-   [
-    "2026-12-09T23:20:22.283857+00:00",
-    null,
-    70
-   ],
-   [
-    "2026-12-10T00:20:19.888053+00:00",
-    null,
-    72
-   ],
-   [
-    "2026-12-10T02:19:02.207959+00:00",
-    null,
-    73
-   ],
-   [
-    "2026-12-10T07:20:37.357064+00:00",
-    null,
-    75
-   ],
-   [
-    "2026-12-10T10:19:32.541976+00:00",
-    null,
-    78
-   ],
-   [
-    "2026-12-10T12:19:37.898530+00:00",
-    null,
-    80
-   ],
-   [
-    "2026-12-10T13:19:09.373243+00:00",
-    null,
-    81
-   ],
-   [
-    "2026-12-10T14:20:33.026015+00:00",
-    null,
-    83
-   ],
-   [
-    "2026-12-10T15:18:59.763415+00:00",
-    null,
-    84
-   ],
-   [
-    "2026-12-10T17:19:02.076554+00:00",
-    null,
-    85
-   ],
-   [
-    "2026-12-10T19:00:25.714619+00:00",
-    null,
-    86
-   ],
-   [
-    "2026-12-10T20:19:06.068546+00:00",
-    null,
-    87
-   ],
-   [
-    "2026-12-10T21:20:07.737749+00:00",
-    null,
-    91
-   ],
-   [
-    "2026-12-10T22:18:55.317651+00:00",
-    null,
-    92
+    3
    ]
   ],
   "prior_listings": 0,
   "provider": "AF Bostäder",
   "published_at": null,
-  "rent": 5914,
-  "size": 35.1,
-  "type": "1 Rum",
-  "unit": "af-3470"
+  "rent": 4407,
+  "size": 19.4,
+  "type": "Korridorrum",
+  "unit": "af-4144"
+ },
+ "af-4186": {
+  "address": "Kämnärsvägen 71 G",
+  "area": "Park",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4407,
+  "size": 19.4,
+  "type": "Korridorrum",
+  "unit": "af-4186"
+ },
+ "af-4190": {
+  "address": "Kämnärsvägen 71 E",
+  "area": "Park",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    3
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4407,
+  "size": 19.4,
+  "type": "Korridorrum",
+  "unit": "af-4190"
+ },
+ "af-4231": {
+  "address": "Kämnärsvägen 71 H",
+  "area": "Park",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4407,
+  "size": 19.4,
+  "type": "Korridorrum",
+  "unit": "af-4231"
+ },
+ "af-4240": {
+  "address": "Kämnärsvägen 71 K",
+  "area": "Park",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4407,
+  "size": 19.4,
+  "type": "Korridorrum",
+  "unit": "af-4240"
+ },
+ "af-4294": {
+  "address": "Tunavägen 39 B",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5084,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4294"
+ },
+ "af-4295": {
+  "address": "Tunavägen 39 B",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5084,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4295"
+ },
+ "af-4308": {
+  "address": "Tunavägen 39 B",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5084,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4308"
+ },
+ "af-4318": {
+  "address": "Tunavägen 39 B",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5084,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4318"
+ },
+ "af-4350": {
+  "address": "Tunavägen 39 C",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5273,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4350"
+ },
+ "af-4380": {
+  "address": "Tunavägen 39 B",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5255,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4380"
+ },
+ "af-4390": {
+  "address": "Tunavägen 39 B",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4947,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4390"
+ },
+ "af-4443": {
+  "address": "Spolegatan 13",
+  "area": "Magasinet",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    4
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 6190,
+  "size": 21.3,
+  "type": "Korridorrum",
+  "unit": "af-4443"
+ },
+ "af-4471": {
+  "address": "Spolegatan 13",
+  "area": "Magasinet",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    3
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 6404,
+  "size": 23.0,
+  "type": "Korridorrum",
+  "unit": "af-4471"
+ },
+ "af-4514": {
+  "address": "Tunavägen 39 C",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5118,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4514"
+ },
+ "af-4574": {
+  "address": "Tunavägen 39 E",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5255,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4574"
+ },
+ "af-4612": {
+  "address": "Tunavägen 39 F",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5255,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4612"
+ },
+ "af-4627": {
+  "address": "Tunavägen 39 E",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5273,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4627"
+ },
+ "af-4632": {
+  "address": "Tunavägen 39 E",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5273,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4632"
+ },
+ "af-4640": {
+  "address": "Tunavägen 39 F",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5255,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4640"
  },
  "af-4655": {
   "address": "Tunavägen 39 F",
@@ -1307,7 +1334,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:22.283857+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1369,6 +1396,11 @@
     "2026-12-10T22:18:55.317651+00:00",
     null,
     16
+   ],
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    18
    ]
   ],
   "prior_listings": 0,
@@ -1379,6 +1411,822 @@
   "type": "Korridorrum",
   "unit": "af-4655"
  },
+ "af-4710": {
+  "address": "Tunavägen 39 D",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5084,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4710"
+ },
+ "af-4714": {
+  "address": "Tunavägen 39 C",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5101,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-4714"
+ },
+ "af-4737": {
+  "address": "Magistratsvägen 55 F",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5170,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-4737"
+ },
+ "af-4752": {
+  "address": "Magistratsvägen 55 H",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5290,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-4752"
+ },
+ "af-4755": {
+  "address": "Magistratsvägen 55 H",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5084,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-4755"
+ },
+ "af-4796": {
+  "address": "Magistratsvägen 55 K",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4741,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-4796"
+ },
+ "af-4814": {
+  "address": "Magistratsvägen 55 K",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5264,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-4814"
+ },
+ "af-4847": {
+  "address": "Magistratsvägen 55 K",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5050,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-4847"
+ },
+ "af-4848": {
+  "address": "Magistratsvägen 55 K",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5084,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-4848"
+ },
+ "af-4855": {
+  "address": "Magistratsvägen 55 K",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5050,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-4855"
+ },
+ "af-4906": {
+  "address": "Magistratsvägen 55 L",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5033,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-4906"
+ },
+ "af-4940": {
+  "address": "Magistratsvägen 55 H",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4784,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-4940"
+ },
+ "af-5006": {
+  "address": "Magistratsvägen 55 L",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4827,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-5006"
+ },
+ "af-5012": {
+  "address": "Magistratsvägen 55 NB",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5084,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-5012"
+ },
+ "af-5029": {
+  "address": "Magistratsvägen 55 NC",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4792,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-5029"
+ },
+ "af-5036": {
+  "address": "Magistratsvägen 55 NB",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5213,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-5036"
+ },
+ "af-5096": {
+  "address": "Magistratsvägen 55 NB",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5118,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-5096"
+ },
+ "af-5193": {
+  "address": "Magistratsvägen 55 U",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5170,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-5193"
+ },
+ "af-5194": {
+  "address": "Magistratsvägen 55 X",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5401,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-5194"
+ },
+ "af-5254": {
+  "address": "Magistratsvägen 55 X",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5230,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-5254"
+ },
+ "af-5257": {
+  "address": "Magistratsvägen 55 X",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5041,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-5257"
+ },
+ "af-5258": {
+  "address": "Magistratsvägen 55 X",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5041,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-5258"
+ },
+ "af-5319": {
+  "address": "Ulrikedalsvägen 28 B",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3721,
+  "size": 17.3,
+  "type": "Korridorrum",
+  "unit": "af-5319"
+ },
+ "af-5359": {
+  "address": "Ulrikedalsvägen 28 A",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3918,
+  "size": 18.8,
+  "type": "Korridorrum",
+  "unit": "af-5359"
+ },
+ "af-5383": {
+  "address": "Ulrikedalsvägen 30 A",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3849,
+  "size": 17.2,
+  "type": "Korridorrum",
+  "unit": "af-5383"
+ },
+ "af-5463": {
+  "address": "Ulrikedalsvägen 30 B",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3747,
+  "size": 17.3,
+  "type": "Korridorrum",
+  "unit": "af-5463"
+ },
+ "af-5482": {
+  "address": "Ulrikedalsvägen 28 A",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4029,
+  "size": 17.3,
+  "type": "Korridorrum",
+  "unit": "af-5482"
+ },
+ "af-5504": {
+  "address": "Ulrikedalsvägen 33 E",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3669,
+  "size": 17.4,
+  "type": "Korridorrum",
+  "unit": "af-5504"
+ },
+ "af-5527": {
+  "address": "Södra Esplanaden 30 B",
+  "area": "Parentesen",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3798,
+  "size": 18.5,
+  "type": "Korridorrum",
+  "unit": "af-5527"
+ },
+ "af-5601": {
+  "address": "Södra Esplanaden 30 A",
+  "area": "Parentesen",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4141,
+  "size": 18.5,
+  "type": "Korridorrum",
+  "unit": "af-5601"
+ },
+ "af-5622": {
+  "address": "Ulrikedalsvägen 35 A",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4570,
+  "size": 21.1,
+  "type": "Korridorrum",
+  "unit": "af-5622"
+ },
+ "af-5675": {
+  "address": "Ällingavägen 11 A",
+  "area": "Vildanden",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3884,
+  "size": 19.2,
+  "type": "Korridorrum",
+  "unit": "af-5675"
+ },
+ "af-5749": {
+  "address": "Ällingavägen 3 J",
+  "area": "Vildanden",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4227,
+  "size": 19.2,
+  "type": "Korridorrum",
+  "unit": "af-5749"
+ },
+ "af-5753": {
+  "address": "Ällingavägen 11 A",
+  "area": "Vildanden",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4055,
+  "size": 19.2,
+  "type": "Korridorrum",
+  "unit": "af-5753"
+ },
  "af-5757": {
   "address": "Ällingavägen 11 A",
   "area": "Vildanden",
@@ -1386,7 +2234,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:22.283857+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1433,6 +2281,11 @@
     "2026-12-10T16:19:14.071987+00:00",
     null,
     14
+   ],
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    15
    ]
   ],
   "prior_listings": 0,
@@ -1443,6 +2296,30 @@
   "type": "Korridorrum",
   "unit": "af-5757"
  },
+ "af-5764": {
+  "address": "Ällingavägen 11 A",
+  "area": "Vildanden",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4055,
+  "size": 19.2,
+  "type": "Korridorrum",
+  "unit": "af-5764"
+ },
  "af-5838": {
   "address": "Ällingavägen 1 J",
   "area": "Vildanden",
@@ -1450,7 +2327,7 @@
   "deadline": "2026-12-13",
   "first_seen": "2026-12-09T23:20:22.283857+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1517,6 +2394,78 @@
   "type": "Korridorrum",
   "unit": "af-5838"
  },
+ "af-5849": {
+  "address": "Tunavägen 39 E",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4930,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-5849"
+ },
+ "af-5878": {
+  "address": "Tunavägen 39 H",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5101,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-5878"
+ },
+ "af-5881": {
+  "address": "Tunavägen 39 H",
+  "area": "Sparta",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5255,
+  "size": 18.7,
+  "type": "Korridorrum",
+  "unit": "af-5881"
+ },
  "af-5882": {
   "address": "Tunavägen 39 H",
   "area": "Sparta",
@@ -1524,7 +2473,7 @@
   "deadline": "2026-12-08",
   "first_seen": "2026-12-04T23:20:28.365358+00:00",
   "floor": 5,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-02-01",
   "obs": [
    [
@@ -1711,6 +2660,11 @@
     "2026-12-10T22:18:55.317651+00:00",
     null,
     14
+   ],
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    16
    ]
   ],
   "prior_listings": 0,
@@ -1721,6 +2675,222 @@
   "type": "Korridorrum",
   "unit": "af-5882"
  },
+ "af-6045": {
+  "address": "Magistratsvägen 55 B",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4853,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-6045"
+ },
+ "af-6064": {
+  "address": "Magistratsvägen 55 B",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    2
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4887,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-6064"
+ },
+ "af-6124": {
+  "address": "Magistratsvägen 55 F",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5204,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-6124"
+ },
+ "af-6136": {
+  "address": "Magistratsvägen 55 F",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5341,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-6136"
+ },
+ "af-6169": {
+  "address": "Magistratsvägen 55 C",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5084,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-6169"
+ },
+ "af-6170": {
+  "address": "Magistratsvägen 55 C",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5118,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-6170"
+ },
+ "af-6178": {
+  "address": "Magistratsvägen 55 C",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5118,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-6178"
+ },
+ "af-6252": {
+  "address": "Magistratsvägen 55 B",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5024,
+  "size": 19.8,
+  "type": "Korridorrum",
+  "unit": "af-6252"
+ },
+ "af-6386": {
+  "address": "Magistratsvägen 55 Y",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5101,
+  "size": 20.2,
+  "type": "Korridorrum",
+  "unit": "af-6386"
+ },
  "af-6388": {
   "address": "Magistratsvägen 55 Y",
   "area": "Delphi",
@@ -1728,7 +2898,7 @@
   "deadline": "2026-12-12",
   "first_seen": "2026-12-08T23:22:11.035122+00:00",
   "floor": 4,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
@@ -1850,243 +3020,460 @@
   "type": "Korridorrum",
   "unit": "af-6388"
  },
- "af-6942": {
-  "address": "Ällingavägen 9 B",
-  "area": "Vildanden",
+ "af-6422": {
+  "address": "Magistratsvägen 55 D",
+  "area": "Delphi",
   "class": "corridor",
-  "deadline": "2026-12-10",
-  "first_seen": "2026-12-07T23:19:56.291643+00:00",
-  "floor": 5,
-  "last_seen": "2026-12-10T22:18:55.317651+00:00",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
   "move_in": "2027-01-01",
   "obs": [
    [
-    "2026-12-07T23:19:56.291643+00:00",
+    "2026-12-10T23:21:03.744486+00:00",
     null,
-    2
-   ],
-   [
-    "2026-12-08T00:19:14.809267+00:00",
-    null,
-    3
-   ],
-   [
-    "2026-12-08T01:19:21.928580+00:00",
-    null,
-    4
-   ],
-   [
-    "2026-12-08T03:20:26.363682+00:00",
-    null,
-    5
-   ],
-   [
-    "2026-12-08T04:20:15.115452+00:00",
-    null,
-    4
-   ],
-   [
-    "2026-12-08T07:19:09.675097+00:00",
-    null,
-    6
-   ],
-   [
-    "2026-12-08T09:20:31.187735+00:00",
-    null,
-    8
-   ],
-   [
-    "2026-12-08T10:19:24.824075+00:00",
-    null,
-    9
-   ],
-   [
-    "2026-12-08T12:19:46.882981+00:00",
-    null,
-    11
-   ],
-   [
-    "2026-12-08T13:19:40.704457+00:00",
-    null,
-    12
-   ],
-   [
-    "2026-12-08T14:19:20.858073+00:00",
-    null,
-    14
-   ],
-   [
-    "2026-12-08T15:20:37.725516+00:00",
-    null,
-    15
-   ],
-   [
-    "2026-12-08T17:20:23.258469+00:00",
-    null,
-    16
-   ],
-   [
-    "2026-12-08T18:20:05.478083+00:00",
-    null,
-    17
-   ],
-   [
-    "2026-12-08T20:19:08.608398+00:00",
-    null,
-    20
-   ],
-   [
-    "2026-12-08T21:19:21.737014+00:00",
-    null,
-    18
-   ],
-   [
-    "2026-12-08T22:20:23.639915+00:00",
-    null,
-    19
-   ],
-   [
-    "2026-12-08T23:50:17.233618+00:00",
-    null,
-    18
-   ],
-   [
-    "2026-12-09T05:20:02.785144+00:00",
-    null,
-    19
-   ],
-   [
-    "2026-12-09T08:19:13.426517+00:00",
-    null,
-    21
-   ],
-   [
-    "2026-12-09T09:19:34.016297+00:00",
-    null,
-    22
-   ],
-   [
-    "2026-12-09T10:19:17.839245+00:00",
-    null,
-    23
-   ],
-   [
-    "2026-12-09T11:19:55.180168+00:00",
-    null,
-    25
-   ],
-   [
-    "2026-12-09T13:21:13.964798+00:00",
-    null,
-    26
-   ],
-   [
-    "2026-12-09T14:19:52.307869+00:00",
-    null,
-    27
-   ],
-   [
-    "2026-12-09T16:19:38.623327+00:00",
-    null,
-    26
-   ],
-   [
-    "2026-12-09T17:19:12.250818+00:00",
-    null,
-    27
-   ],
-   [
-    "2026-12-09T18:20:17.768205+00:00",
-    null,
-    29
-   ],
-   [
-    "2026-12-09T21:19:53.836290+00:00",
-    null,
-    31
-   ],
-   [
-    "2026-12-09T22:19:33.255552+00:00",
-    null,
-    32
-   ],
-   [
-    "2026-12-09T23:20:22.283857+00:00",
-    null,
-    34
-   ],
-   [
-    "2026-12-10T00:20:19.888053+00:00",
-    null,
-    33
-   ],
-   [
-    "2026-12-10T07:20:37.357064+00:00",
-    null,
-    32
-   ],
-   [
-    "2026-12-10T08:19:29.877731+00:00",
-    null,
-    31
-   ],
-   [
-    "2026-12-10T09:19:05.935274+00:00",
-    null,
-    30
-   ],
-   [
-    "2026-12-10T10:19:32.541976+00:00",
-    null,
-    29
-   ],
-   [
-    "2026-12-10T11:18:53.457173+00:00",
-    null,
-    30
-   ],
-   [
-    "2026-12-10T12:19:37.898530+00:00",
-    null,
-    31
-   ],
-   [
-    "2026-12-10T15:18:59.763415+00:00",
-    null,
-    32
-   ],
-   [
-    "2026-12-10T16:19:14.071987+00:00",
-    null,
-    33
-   ],
-   [
-    "2026-12-10T17:19:02.076554+00:00",
-    null,
-    32
-   ],
-   [
-    "2026-12-10T20:19:06.068546+00:00",
-    null,
-    33
-   ],
-   [
-    "2026-12-10T21:20:07.737749+00:00",
-    null,
-    34
-   ],
-   [
-    "2026-12-10T22:18:55.317651+00:00",
-    null,
-    35
+    1
    ]
   ],
   "prior_listings": 0,
   "provider": "AF Bostäder",
   "published_at": null,
-  "rent": 3978,
+  "rent": 5101,
+  "size": 20.8,
+  "type": "Korridorrum",
+  "unit": "af-6422"
+ },
+ "af-6495": {
+  "address": "Magistratsvägen 55 E",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5101,
+  "size": 20.8,
+  "type": "Korridorrum",
+  "unit": "af-6495"
+ },
+ "af-6513": {
+  "address": "Magistratsvägen 55 E",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5101,
+  "size": 20.8,
+  "type": "Korridorrum",
+  "unit": "af-6513"
+ },
+ "af-6523": {
+  "address": "Magistratsvägen 55 E",
+  "area": "Delphi",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 5101,
+  "size": 20.8,
+  "type": "Korridorrum",
+  "unit": "af-6523"
+ },
+ "af-6547": {
+  "address": "Ulrikedalsvägen 10 D",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3738,
+  "size": 16.7,
+  "type": "Korridorrum",
+  "unit": "af-6547"
+ },
+ "af-6573": {
+  "address": "Ulrikedalsvägen 12 A",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3644,
+  "size": 17.0,
+  "type": "Korridorrum",
+  "unit": "af-6573"
+ },
+ "af-6577": {
+  "address": "Ulrikedalsvägen 12 B",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3678,
+  "size": 17.0,
+  "type": "Korridorrum",
+  "unit": "af-6577"
+ },
+ "af-6613": {
+  "address": "Ulrikedalsvägen 12 A",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4012,
+  "size": 17.0,
+  "type": "Korridorrum",
+  "unit": "af-6613"
+ },
+ "af-6654": {
+  "address": "Ulrikedalsvägen 12 B",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3849,
+  "size": 17.0,
+  "type": "Korridorrum",
+  "unit": "af-6654"
+ },
+ "af-6656": {
+  "address": "Ulrikedalsvägen 12 B",
+  "area": "Ulrikedal",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4501,
+  "size": 18.9,
+  "type": "Korridorrum",
+  "unit": "af-6656"
+ },
+ "af-6681": {
+  "address": "Södra Esplanaden 30 A",
+  "area": "Parentesen",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3764,
+  "size": 18.5,
+  "type": "Korridorrum",
+  "unit": "af-6681"
+ },
+ "af-6692": {
+  "address": "Södra Esplanaden 30 B",
+  "area": "Parentesen",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3969,
+  "size": 18.5,
+  "type": "Korridorrum",
+  "unit": "af-6692"
+ },
+ "af-6748": {
+  "address": "Södra Esplanaden 32 C",
+  "area": "Parentesen",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3301,
+  "size": 17.4,
+  "type": "Korridorrum",
+  "unit": "af-6748"
+ },
+ "af-6838": {
+  "address": "Södra Esplanaden 32 D",
+  "area": "Parentesen",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3935,
+  "size": 18.5,
+  "type": "Korridorrum",
+  "unit": "af-6838"
+ },
+ "af-6892": {
+  "address": "Ällingavägen 9 B",
+  "area": "Vildanden",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3635,
   "size": 19.2,
   "type": "Korridorrum",
-  "unit": "af-6942"
+  "unit": "af-6892"
+ },
+ "af-6894": {
+  "address": "Ällingavägen 9 B",
+  "area": "Vildanden",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    1
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3635,
+  "size": 19.2,
+  "type": "Korridorrum",
+  "unit": "af-6894"
+ },
+ "af-6904": {
+  "address": "Ällingavägen 9 D",
+  "area": "Vildanden",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4141,
+  "size": 19.2,
+  "type": "Korridorrum",
+  "unit": "af-6904"
+ },
+ "af-6952": {
+  "address": "Ällingavägen 9 D",
+  "area": "Vildanden",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 4312,
+  "size": 19.2,
+  "type": "Korridorrum",
+  "unit": "af-6952"
+ },
+ "af-7008": {
+  "address": "Ällingavägen 9 A",
+  "area": "Vildanden",
+  "class": "corridor",
+  "deadline": "2026-12-13",
+  "first_seen": "2026-12-10T23:21:03.744486+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-10T23:21:03.744486+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-10T23:21:03.744486+00:00",
+    null,
+    0
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "AF Bostäder",
+  "published_at": null,
+  "rent": 3772,
+  "size": 19.2,
+  "type": "Korridorrum",
+  "unit": "af-7008"
  }
 }
