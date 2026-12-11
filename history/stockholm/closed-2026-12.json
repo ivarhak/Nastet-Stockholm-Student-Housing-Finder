@@ -4237,6 +4237,32 @@
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202621703"
  },
+ "sbs-27316": {
+  "address": "Bromstensvägen 150",
+  "area": "Campus Star",
+  "class": "2plus",
+  "closed_at": "2026-12-11T14:18:58.135477+00:00",
+  "deadline": null,
+  "final_days": null,
+  "first_seen": "2026-12-06T04:20:54.703215+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-11T13:18:51.980361+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-06T04:20:54.703215+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SBS Student",
+  "published_at": null,
+  "rent": 10084,
+  "size": 31.0,
+  "type": "2 rum och kök",
+  "unit": "SBS Student:apt:Bromstensvägen 150 lgh 1401"
+ },
  "sbs-27727": {
   "address": "Bromstensvägen 150",
   "area": "Campus Star",
