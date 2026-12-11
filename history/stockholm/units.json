@@ -6505,6 +6505,8 @@
  ],
  "SBS Student:apt:Bromstensvägen 148 lgh 1010": [
   {
+   "closed_at": "2026-12-11T15:19:33.843094+00:00",
+   "final_days": null,
    "first_seen": "2026-12-06T04:20:54.703215+00:00",
    "id": "sbs-27315"
   }
