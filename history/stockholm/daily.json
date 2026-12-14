@@ -1033,16 +1033,16 @@
    "new": 0
   },
   "SBS Student": {
-   "available": 9,
+   "available": 10,
    "median_leader_days": null,
-   "median_rent_sqm": 445.7,
-   "new": 0
+   "median_rent_sqm": 440.0,
+   "new": 1
   },
   "SSSB": {
-   "available": 40,
-   "median_leader_days": 456.0,
-   "median_rent_sqm": 275.0,
-   "new": 3
+   "available": 41,
+   "median_leader_days": 0,
+   "median_rent_sqm": 272.1,
+   "new": 41
   }
  }
 }
