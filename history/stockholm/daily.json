@@ -1065,10 +1065,10 @@
    "new": 0
   },
   "SSSB": {
-   "available": 38,
-   "median_leader_days": 173.5,
-   "median_rent_sqm": 272.2,
-   "new": 0
+   "available": 39,
+   "median_leader_days": 170,
+   "median_rent_sqm": 272.1,
+   "new": 1
   }
  }
 }
