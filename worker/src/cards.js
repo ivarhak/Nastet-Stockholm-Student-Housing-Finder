@@ -11,7 +11,7 @@
 // values ≤ 1024 characters and ≤ 6000 characters across one message. Past
 // the budget a card says how many more there are and links to the site.
 
-import { commuteMin, fits, wouldGet, bfStanding, runningDays, stockholmToday, NO_UNION_CAP } from './match.js';
+import { commuteMin, fits, wouldGet, bfStanding, runningDays, stockholmToday, perListing, NO_UNION_CAP } from './match.js';
 import { CITIES, describeFilters } from './summary.js';
 
 const COLOR = { head: 0xd9a13b, get: 0x3ba55c, deadline: 0x5865f2, wait: 0x99aab5, fresh: 0xd9a13b, closing: 0xed4245 };
@@ -104,10 +104,10 @@ function header(env, sub, data, now, lines) {
   };
 }
 
-const FREQ_LABEL = { instant: 'Instant DMs', twice_daily: 'Twice a day', daily: 'Every day', weekly: 'Mondays' };
+const FREQ_LABEL = { instant: 'Instant DMs', leads: 'Only when you\'d be first', twice_daily: 'Twice a day', daily: 'Every day', weekly: 'Mondays' };
 function footer(sub) {
   const at = String(Number.isInteger(sub.hour) ? sub.hour : 8).padStart(2, '0');
-  return { text: `${FREQ_LABEL[sub.freq] || 'Summaries'}${sub.freq && sub.freq !== 'instant' ? ` at ${at}:00` : ''} · /watch set to change · /watch stop` };
+  return { text: `${FREQ_LABEL[sub.freq] || 'Summaries'}${sub.freq && !perListing(sub) ? ` at ${at}:00` : ''} · /watch set to change · /watch stop` };
 }
 
 export function cards(env, sub, data, now = new Date(), mode = 'all') {

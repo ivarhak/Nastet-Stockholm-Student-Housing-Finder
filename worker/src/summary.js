@@ -3,7 +3,7 @@
 // soon, and where things stand overall. Plain Discord markdown, under the
 // 2000-character message limit.
 
-import { commuteMin, fits, wouldGet, runningDays, stockholmToday } from './match.js';
+import { commuteMin, fits, wouldGet, bfStanding, runningDays, stockholmToday } from './match.js';
 
 export const CITIES = { stockholm: 'Stockholm', goteborg: 'Göteborg', lund: 'Lund' };
 const MAX_LIST = 5;
@@ -39,10 +39,17 @@ export function listingLine(env, city, sub, data, l, today) {
   const bike = commuteMin(l, data, sub.campus);
   const get = wouldGet(sub, l, today);
   const mine = runningDays(sub, today);
+  // Bostadsförmedlingen: against the earliest queue date among those who've
+  // applied so far — "so far", since it stays open until the deadline.
+  const bf = bfStanding(sub, l);
+  const first = Array.isArray(l.bf_queue_dates) ? l.bf_queue_dates[0] : null;
+  const bfText = bf && first ? (bf.lead ? `✅ you'd lead so far (first in line queued since ${first}, you since ${sub.bf_since})`
+                                        : `${nf(bf.short)} days short so far`)
+    : null;
   const stand = typeof l.queue_days === 'number'
-    ? (get ? `✅ you'd lead (${nf(l.queue_days)} queue days)`
+    ? (get ? `✅ you'd lead (top bid ${nf(l.queue_days)} queue days, you have ${nf(mine)})`
            : `${nf(l.queue_days)} queue days${mine != null ? ` (${nf(l.queue_days - mine)} short)` : ''}`)
-    : (l.deadline ? `apply by ${String(l.deadline).slice(0, 10)}` : 'open to apply');
+    : [bfText, l.deadline ? `apply by ${String(l.deadline).slice(0, 10)}` : 'open to apply'].filter(Boolean).join(' · ');
   const facts = [l.rent_sek != null ? `${nf(l.rent_sek)} kr` : null, l.size_sqm ? `${l.size_sqm} m²` : null,
                  bike != null ? `${bike} min by bike` : null].filter(Boolean).join(' · ');
   return `• **${md(l.address || l.area)}** (${md(l.area)}) · ${facts} · ${stand} — ${link(env, city, l)}`;

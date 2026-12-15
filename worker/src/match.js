@@ -7,8 +7,9 @@
 //     last_active }
 // `days` is the queue-day count on `from`; it grows a day per Stockholm day.
 // `freq` is 'instant' (a DM per matching listing, the original behaviour and
-// the default for watches made before summaries existed), 'twice_daily',
-// 'daily' or 'weekly'; summaries go out at `hour`, Stockholm time.
+// the default for watches made before summaries existed), 'leads' (a DM only
+// when a listing's highest bid is below yours, and nothing else),
+// 'twice_daily', 'daily' or 'weekly'; summaries go out at `hour`, Stockholm time.
 
 export function stockholmToday(now = new Date()) {
   return now.toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
@@ -118,6 +119,26 @@ export function matches(sub, l, today, data) {
   return !!sub.all_new;
 }
 
+// The "only when I'd be first" mode (freq 'leads'): a listing counts when
+// someone has bid on it and the highest bid is below yours. On SSSB the bid is
+// the queue-day figure — the most days among those who've applied so far; on
+// Bostadsförmedlingen it is the earliest queue date among them, against your
+// `bf_since`. Not counted: a listing nobody has applied to yet (every new ad
+// starts empty, so the mode would ping for everything), a bid equal to yours,
+// and listings with no bids to see (SBS, SGS, AF).
+export function beatsTopBid(sub, l, today) {
+  if (typeof l.queue_days === 'number') {
+    const bids = l.applicants ?? (l.queue_days > 0 ? 1 : 0);
+    const mine = runningDays(sub, today);
+    return bids > 0 && mine != null && mine > l.queue_days;
+  }
+  const first = Array.isArray(l.bf_queue_dates) ? l.bf_queue_dates[0] : null;
+  return !!(sub.bf_since && first && daysBetween(sub.bf_since, first) > 0);
+}
+export const leadsOnly = sub => sub.freq === 'leads';
+// Watches that DM per listing as data lands, rather than on a schedule.
+export const perListing = sub => ['instant', 'leads'].includes(sub.freq || 'instant');
+
 // The three kinds of message, each sent once per listing per subscriber:
 //   new      — a listing you could get turned up
 //   outbid   — one we told you about now needs more days than you have
@@ -129,6 +150,13 @@ export function plan(sub, listings, today, data) {
   const mine = runningDays(sub, today);
   const tomorrow = new Date(Date.parse(today + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10);
   const out = { fresh: [], outbid: [], closing: [] };
+  if (leadsOnly(sub)) {
+    // Only the good news: no "overtaken", no "closing tomorrow".
+    for (const l of listings) {
+      if (!notified.has(l.id) && fits(sub, l, data, today) && beatsTopBid(sub, l, today)) out.fresh.push(l);
+    }
+    return out;
+  }
   for (const l of listings) {
     const ok = matches(sub, l, today, data);
     if (ok && !notified.has(l.id)) out.fresh.push(l);
@@ -155,7 +183,7 @@ export function remember(sub, listings, sent, recentlyGone = {}) {
 }
 
 // ── When a summary is due ──────────────────────────────────────────────────
-export const FREQS = ['instant', 'twice_daily', 'daily', 'weekly'];
+export const FREQS = ['instant', 'leads', 'twice_daily', 'daily', 'weekly'];
 export const DEFAULT_HOUR = 8;
 
 export function stockholmHour(now = new Date()) {
@@ -171,8 +199,8 @@ const pad2 = n => String(n).padStart(2, '0');
 // sent — so a missed cron hour catches up at the next one instead of
 // skipping the day.
 export function latestSlot(sub, now = new Date()) {
-  const freq = sub.freq || 'instant';
-  if (freq === 'instant') return null;
+  if (perListing(sub)) return null;
+  const freq = sub.freq;
   const hour = Number.isInteger(sub.hour) ? sub.hour : DEFAULT_HOUR;
   const hours = freq === 'twice_daily' ? [hour, (hour + 12) % 24].sort((a, b) => b - a) : [hour];
   const today = stockholmToday(now), h = stockholmHour(now);

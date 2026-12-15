@@ -68,7 +68,9 @@ function options(interaction) {
   return out;
 }
 
-const FREQ_TEXT = { instant: 'a DM for each new listing you could get', twice_daily: 'a summary twice a day',
+const FREQ_TEXT = { instant: 'a DM for each new listing you could get',
+                    leads: 'a DM only when a listing\'s highest bid is below yours — nothing else',
+                    twice_daily: 'a summary twice a day',
                     daily: 'a daily summary', weekly: 'a weekly summary (Mondays)' };
 const hh = h => String(h).padStart(2, '0');
 
@@ -83,7 +85,8 @@ export function describe(sub, today, data) {
   bits.push(describeFilters(sub, data));
   const freq = sub.freq || 'instant';
   const at = Number.isInteger(sub.hour) ? sub.hour : DEFAULT_HOUR;
-  bits.push(freq === 'instant' ? FREQ_TEXT.instant + (sub.all_new ? ', plus every new deadline listing' : '')
+  bits.push(freq === 'leads' ? FREQ_TEXT.leads
+    : freq === 'instant' ? FREQ_TEXT.instant + (sub.all_new ? ', plus every new deadline listing' : '')
     : `${FREQ_TEXT[freq]} at ${hh(at)}:00${freq === 'twice_daily' ? ` and ${hh((at + 12) % 24)}:00` : ''}`
       + (sub.always ? ', even when nothing is new' : ''));
   return bits.join(' · ');
@@ -159,6 +162,10 @@ export function applySet(existing, o, data, today) {
   if (!Number.isInteger(sub.hour)) sub.hour = DEFAULT_HOUR;
   if (sub.days == null && !sub.all_new && (sub.freq || 'instant') === 'instant') {
     problems.push('Instant DMs need your queue days (`days`), or `all_new: True` to hear about every new listing within your limits.');
+  }
+  if (sub.freq === 'leads' && sub.days == null && !sub.bf_since) {
+    problems.push('“Only when I\'d be first” compares each listing\'s highest bid with yours, so it needs your SSSB queue days (`days`) '
+      + 'or the date you joined Bostadsförmedlingen\'s queue (`bf_since`), or both.');
   }
   return { sub, problems };
 }
@@ -274,7 +281,8 @@ export const COMMANDS = [{
       { type: 3, name: 'frequency', description: 'How often to hear from the bot',
         choices: [{ name: 'Daily summary', value: 'daily' }, { name: 'Twice a day', value: 'twice_daily' },
                   { name: 'Weekly summary (Mondays)', value: 'weekly' },
-                  { name: 'Instantly, a DM per listing you could get', value: 'instant' }] },
+                  { name: 'Instantly, a DM per listing you could get', value: 'instant' },
+                  { name: 'Only when I\'d be first — highest bid below mine', value: 'leads' }] },
       { type: 4, name: 'hour', description: 'Hour for summaries, Stockholm time (default 8)', min_value: 0, max_value: 23 },
       { type: 3, name: 'campus', description: 'Campus commutes are measured to, e.g. KTH, SU, KI' },
       { type: 4, name: 'max_commute', description: 'Longest bike ride in minutes (0 = no limit)', min_value: 0, max_value: 180 },

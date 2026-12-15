@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { verifySignature, handleInteraction, applySet } from '../src/discord.js';
-import { plan, remember, matches, runningDays, commuteMin, fits, latestSlot, dueSlot, bfStanding, ageOn, youthFits } from '../src/match.js';
+import { verifySignature, handleInteraction, applySet, describe, COMMANDS } from '../src/discord.js';
+import { plan, remember, matches, runningDays, commuteMin, fits, latestSlot, dueSlot, bfStanding, ageOn, youthFits, beatsTopBid } from '../src/match.js';
 import { summarize } from '../src/summary.js';
 import { syncCommands } from '../src/commands.js';
 import { cards } from '../src/cards.js';
@@ -166,7 +166,7 @@ test('summarize: new, fitting, would-get, closing, overall, length', () => {
   assert.match(s.content, /\*\*3 new listings\*\* since Sat 10 Oct, 08:00 \(2 SSSB · 1 Bostadsförmedlingen\)/);
   assert.match(s.content, /→ \*\*2\*\* fit your filters \(≤ 30 min by bike to KTH\)/);
   assert.match(s.content, /→ \*\*1\*\* you'd get today with your \*\*100\*\* queue days, plus \*\*1\*\* decided by deadline/);
-  assert.match(s.content, /Studentbacken 1\*\* \(Jerum\) · 4\s800 kr · 18 m² · 7 min by bike · ✅ you'd lead \(80 queue days\)/);
+  assert.match(s.content, /Studentbacken 1\*\* \(Jerum\) · 4\s800 kr · 18 m² · 7 min by bike · ✅ you'd lead \(top bid 80 queue days, you have 100\)/);
   assert.match(s.content, /Closing within two days/);
   assert.match(s.content, /you'd lead 1 of the 2 with queue days/);
   assert.ok(s.content.length <= 1990);
@@ -395,4 +395,74 @@ test('youth flats: only with a birth month, and only inside their age band', () 
   assert.match(text, /resets your Bostadsförmedlingen queue time/);
   const none = cards({ SITE_URL: 'https://x' }, { city: 'stockholm', freq: 'daily', seen: [] }, data, new Date('2026-12-06T09:00:00Z'));
   assert.doesNotMatch(JSON.stringify(none), /ages 18–25/);
+});
+
+test('leads mode: a DM only when the highest bid is below yours, nothing else', async () => {
+  const today = '2026-10-11';
+  const sub = { city: 'stockholm', freq: 'leads', days: 100, from: today, bf_since: '2024-01-01', all_new: true };
+  const sssb = (id, queue_days, applicants) => ({ id, provider: 'SSSB', area: 'Jerum', address: 'Studentbacken ' + id, queue_days, applicants, rent_sek: 4800 });
+  const bf = (id, dates) => ({ id, provider: 'Bostadsförmedlingen', area: 'Kärrtorp', deadline: '2026-10-12', bf_queue_dates: dates, rent_sek: 6000 });
+  // SSSB: most queue days among applicants so far, strictly below yours.
+  assert.equal(beatsTopBid(sub, sssb('a', 78, 2), today), true);
+  assert.equal(beatsTopBid(sub, sssb('b', 100, 1), today), false);       // a tie isn't lower
+  assert.equal(beatsTopBid(sub, sssb('c', 140, 4), today), false);
+  assert.equal(beatsTopBid(sub, sssb('d', 0, 0), today), false);         // nobody has bid yet
+  assert.equal(beatsTopBid({ ...sub, days: undefined }, sssb('a', 78, 2), today), false);
+  // Bostadsförmedlingen: earliest queue date among applicants, later than yours.
+  assert.equal(beatsTopBid(sub, bf('e', ['2025-09-08', '2026-01-02']), today), true);
+  assert.equal(beatsTopBid(sub, bf('f', ['2024-01-01']), today), false);  // same date
+  assert.equal(beatsTopBid(sub, bf('g', ['2019-05-05']), today), false);
+  assert.equal(beatsTopBid(sub, bf('h', []), today), false);              // nobody yet
+  assert.equal(beatsTopBid({ ...sub, bf_since: undefined }, bf('e', ['2025-09-08']), today), false);
+  assert.equal(beatsTopBid(sub, { id: 'sbs', provider: 'SBS Student', area: 'Spånga', rent_sek: 5000 }, today), false);
+
+  // Only the leads, even with all_new and a deadline tomorrow; no outbid notice later.
+  const listings = [sssb('a', 78, 2), sssb('b', 100, 1), sssb('d', 0, 0), bf('e', ['2025-09-08']), bf('h', [])];
+  let p = plan(sub, listings, today, DATA);
+  assert.deepEqual(p.fresh.map(l => l.id), ['a', 'e']);
+  assert.equal(p.outbid.length + p.closing.length, 0);
+  let s2 = remember(sub, listings, p);
+  p = plan(s2, [sssb('a', 150, 3), bf('e', ['2025-09-08'])], today, DATA);
+  assert.equal(p.fresh.length + p.outbid.length + p.closing.length, 0);   // told once, never "overtaken"
+  // An empty listing becomes news once someone with fewer days bids.
+  p = plan(s2, [sssb('d', 40, 1)], today, DATA);
+  assert.deepEqual(p.fresh.map(l => l.id), ['d']);
+  // Filters still apply.
+  assert.equal(plan({ ...sub, rent: 4000 }, [sssb('a', 78, 2)], today, DATA).fresh.length, 0);
+
+  // Never on a schedule; needs something to compare bids with.
+  assert.equal(latestSlot(sub, new Date('2026-10-11T10:00:00Z')), null);
+  assert.equal(applySet({ city: 'stockholm' }, { frequency: 'leads', days: 50 }, DATA, today).problems.length, 0);
+  assert.equal(applySet({ city: 'stockholm' }, { frequency: 'leads', bf_since: '2024-01-01' }, DATA, today).problems.length, 0);
+  assert.match(applySet({ city: 'stockholm', freq: 'daily' }, { frequency: 'leads' }, DATA, today).problems[0], /`days`.*`bf_since`/);
+  assert.match(describe(sub, today, DATA), /only when a listing's highest bid is below yours — nothing else/);
+  assert.ok(COMMANDS[0].options[0].options.find(o => o.name === 'frequency').choices.some(c => c.value === 'leads'));
+
+  // The DM: once, with the top bid against yours; quiet when nothing beats.
+  const SUBS = kv();
+  const now = new Date('2026-10-11T10:00:00Z');
+  await SUBS.put('sub:1', JSON.stringify({ ...sub, dm: 'c1', last_active: now.toISOString() }));
+  let data = { generated_at: 'g1', listings: [sssb('a', 78, 2), sssb('b', 120, 3)] };
+  const posts = [];
+  const f = async (url, init) => {
+    url = String(url);
+    if (url.endsWith('/cities.json')) return new Response(JSON.stringify({ cities: { stockholm: { generated_at: data.generated_at } } }));
+    if (url.endsWith('/listings-stockholm.json')) return new Response(JSON.stringify(data));
+    posts.push([url, init && JSON.parse(init.body)]);
+    return new Response('{"id":"c1"}');
+  };
+  const env = { SUBS, SITE_URL: 'https://xn--nstet-gra.se', DISCORD_BOT_TOKEN: 't' };
+  let r = await runNotify(env, now, f);
+  assert.equal(r.sent, 1);
+  const dm = posts.find(x => x[0].includes('/channels/c1/messages'))[1].content;
+  assert.match(dm, /You'd be first — the highest bid is below yours/);
+  assert.match(dm, /Studentbacken a.*top bid 78 queue days, you have 100/);
+  assert.doesNotMatch(dm, /Studentbacken b/);
+  data = { generated_at: 'g2', listings: [sssb('a', 130, 3), sssb('b', 120, 3)] };   // overtaken: silence
+  r = await runNotify(env, now, f);
+  assert.equal(r.sent, 0);
+  assert.equal(posts.filter(x => x[0].includes('/channels/c1/messages')).length, 1);
+  // Bostadsförmedlingen lines say "so far", with both queue dates.
+  const line = compose(env, 'stockholm', { fresh: [bf('e', ['2025-09-08'])], outbid: [], closing: [] }, sub, DATA, today);
+  assert.match(line, /you'd lead so far \(first in line queued since 2025-09-08, you since 2024-01-01\) · apply by 2026-10-12/);
 });

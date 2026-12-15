@@ -1,6 +1,7 @@
 // The notification pass. Two kinds of watch:
 //   · instant — after each publish, compare the watch against the fresh
-//     listings and DM a line per listing you could get;
+//     listings and DM a line per listing you could get; 'leads' is the quiet
+//     version, a DM only when a listing's highest bid is below yours;
 //   · summaries (twice a day, daily, weekly) — at the watch's hour, one DM
 //     with what's new since the last one (see summary.js).
 // Run two ways, both harmless to repeat because each watch remembers what it
@@ -11,7 +12,7 @@
 // A city's listings are read only when they changed (instant) or when a
 // summary there is due, which keeps KV and fetches well inside the free tier.
 
-import { plan, remember, stockholmToday, dueSlot } from './match.js';
+import { plan, remember, stockholmToday, dueSlot, perListing, leadsOnly } from './match.js';
 import { sendDm, CITIES } from './discord.js';
 import { summarize, listingLine, md } from './summary.js';
 import { cards } from './cards.js';
@@ -60,7 +61,12 @@ export function compose(env, city, sent, sub, data, today) {
   const fmt = l => (sub && data ? listingLine(env, city, sub, data, l, today) : line(env, city, l));
   const parts = [];
   const name = CITIES[city] || city;
-  if (sent.fresh.length) {
+  if (sent.fresh.length && sub && leadsOnly(sub)) {
+    parts.push(sent.fresh.length === 1 ? `**You'd be first — the highest bid is below yours** (${name})`
+                                       : `**You'd be first in ${sent.fresh.length} places — the highest bid is below yours** (${name})`);
+    parts.push(...sent.fresh.slice(0, MAX_LINES).map(fmt));
+    if (sent.fresh.length > MAX_LINES) parts.push(`…and ${sent.fresh.length - MAX_LINES} more on the site.`);
+  } else if (sent.fresh.length) {
     parts.push(sent.fresh.length === 1 ? `**A place you could get in ${name}**` : `**${sent.fresh.length} places you could get in ${name}**`);
     parts.push(...sent.fresh.slice(0, MAX_LINES).map(fmt));
     if (sent.fresh.length > MAX_LINES) parts.push(`…and ${sent.fresh.length - MAX_LINES} more on the site.`);
@@ -138,7 +144,7 @@ export async function runNotify(env, now = new Date(), fetchImpl = fetch) {
           && sub.idle_warned < new Date(now.getTime() - 6 * 86400000).toISOString()) {
         await env.SUBS.delete(name); out.deleted++; continue;
       }
-      if ((sub.freq || 'instant') === 'instant') {
+      if (perListing(sub)) {
         const data = fresh[sub.city];
         if (!data) continue;
         const todo = plan(sub, data.listings, today, data);

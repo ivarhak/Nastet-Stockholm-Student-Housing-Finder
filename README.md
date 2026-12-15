@@ -302,6 +302,7 @@ give is changed):
 |---|---|
 | `/watch set days:312 campus:KTH max_commute:30 max_rent:6000` | Start a watch, or change any part of it |
 | `/watch set frequency:twice_daily hour:7` | Summaries at 07:00 and 19:00, Stockholm time. Also `daily`, `weekly` (Mondays) and `instant` |
+| `/watch set frequency:leads` | Quiet mode: a DM only when a listing's highest bid so far is below yours, and nothing else — no summaries, no "overtaken", no "closing tomorrow". On SSSB the bid is the most queue days among those who've applied; on Bostadsförmedlingen it's the earliest queue date among them, compared with `bf_since`. Needs `days`, `bf_since` or both. A listing nobody has applied to yet, or a tie, doesn't count |
 | `/watch set bf_since:2025-09-01` | Your place in Bostadsförmedlingen's queue: its listings then say whether you'd lead so far, and a listing you lead counts as a match |
 | `/watch set student_union:False` | Not in a student union (kår): your days stop at 90, as SSSB counts them |
 | `/watch set born:2003-05` | Your birth year and month: youth flats (ungdomsbostäder) for your age are included. Without it the bot leaves youth flats out |
