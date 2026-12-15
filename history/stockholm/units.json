@@ -7605,6 +7605,8 @@
    "id": "sssb-Fyrtalet-Värtavägen 66-1711"
   },
   {
+   "closed_at": "2026-12-15T09:18:58.500415+00:00",
+   "final_days": 1476,
    "first_seen": "2026-12-14T09:19:02.665971+00:00",
    "id": "sssb-Fyrtalet-Värtavägen 66-1711"
   }
@@ -8417,6 +8419,8 @@
    "id": "sssb-Kungshamra-Kungshamra 11-1122"
   },
   {
+   "closed_at": "2026-12-15T09:18:58.500415+00:00",
+   "final_days": 256,
    "first_seen": "2026-12-14T09:19:02.665971+00:00",
    "id": "sssb-Kungshamra-Kungshamra 11-1122"
   }
@@ -8755,6 +8759,8 @@
  ],
  "sssb-Kungshamra-Kungshamra 41-1213": [
   {
+   "closed_at": "2026-12-15T09:18:58.500415+00:00",
+   "final_days": 177,
    "first_seen": "2026-12-14T15:18:30.961766+00:00",
    "id": "sssb-Kungshamra-Kungshamra 41-1213"
   }
@@ -11017,6 +11023,8 @@
  ],
  "sssb-Pax-Emmylundsvägen 3-1920": [
   {
+   "closed_at": "2026-12-15T09:18:58.500415+00:00",
+   "final_days": 197,
    "first_seen": "2026-12-14T11:18:32.365843+00:00",
    "id": "sssb-Pax-Emmylundsvägen 3-1920"
   }
