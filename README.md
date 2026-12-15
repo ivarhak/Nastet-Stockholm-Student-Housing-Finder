@@ -252,7 +252,8 @@ One-time setup, about ten minutes:
    wrangler login
    ```
 3. **Create the KV store** it keeps its alert flag (and later the Discord
-   watch subscriptions) in, then paste the printed `id` into `wrangler.toml`:
+   watch subscriptions) in, then paste the printed `id` into `wrangler.toml`
+   in place of the one there, which is this project's own store:
    ```bash
    wrangler kv namespace create SUBS
    ```

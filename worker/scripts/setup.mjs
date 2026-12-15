@@ -6,7 +6,8 @@
 // What it does, in order, skipping anything already done (so it's safe to run
 // again after stopping half-way):
 //   1. logs you in to Cloudflare (opens the browser)
-//   2. creates the KV namespace and writes its id into wrangler.toml
+//   2. creates the KV namespace and writes its id into wrangler.toml (the id
+//      already there is this project's own, so on another account it's replaced)
 //   3. deploys, which also gives the URL Discord needs
 //   4. asks for the GitHub token and the Discord keys and stores them as
 //      Worker secrets — typed at wrangler's own prompt, never written to a
@@ -89,6 +90,18 @@ async function main() {
 
   step(2, 'Storage for watches (KV namespace)');
   let toml = readFileSync(TOML, 'utf8');
+  // The id in the repo is this project's own store. On any other Cloudflare
+  // account it doesn't exist, so there it counts as not set yet.
+  const set = (toml.match(/^id = "([0-9a-f]{32})"/m) || [])[1];
+  if (set && !DRY) {
+    const listed = run(['kv', 'namespace', 'list']);
+    let mine = null;
+    try { mine = JSON.parse(listed.out.slice(listed.out.indexOf('['))); } catch (e) { /* unknown: leave it */ }
+    if (Array.isArray(mine) && !mine.some(n => n.id === set)) {
+      say('The storage id in wrangler.toml is from another Cloudflare account — making one in yours.');
+      toml = toml.replace(`id = "${set}"`, 'id = "REPLACE_WITH_KV_NAMESPACE_ID"');
+    }
+  }
   if (/REPLACE_WITH_KV_NAMESPACE_ID/.test(toml)) {
     let r = run(['kv', 'namespace', 'create', 'SUBS']);
     let id = (r.out.match(/id\s*[=:]\s*"([0-9a-f]{32})"/) || [])[1];
