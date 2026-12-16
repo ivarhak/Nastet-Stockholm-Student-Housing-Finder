@@ -13,7 +13,8 @@ spec.loader.exec_module(bh)
 def test_builds_from_the_real_page():
     out = bh.build((ROOT / "index.html").read_text(encoding="utf-8"))
     assert '<link rel="stylesheet" href="handmade/handmade.css">' in out
-    assert 'class="mark nest"' in out
+    assert 'class="mark leafy"' in out and 'class="nest-leaves"' in out
+    assert 'fill="#5C8AB8"' in out          # still the bird in the nest
     assert '<script src="handmade/theme.js"></script>' in out
     assert "let currentTheme = hmTheme.resolve();" in out and "hmTheme.cycle(currentTheme)" in out
     assert "hmTheme.decorate(btn, light)" in out

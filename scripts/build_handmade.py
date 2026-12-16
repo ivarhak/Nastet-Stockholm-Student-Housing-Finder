@@ -8,7 +8,7 @@ feature added to index.html shows up in both without being written twice:
     sizes grow (they were only readable because they were spaced-out capitals);
   * handmade/handmade.css goes in after it, with the palettes (Äng, light, and
     Granskog, dark), the typefaces and the reshaped pieces;
-  * the logo becomes the hand-drawn nest, and the theme follows daylight
+  * the logo gets a few leaves in its nest, and the theme follows daylight
     where the map is until you pick one (handmade/theme.js).
 
 Usage: python scripts/build_handmade.py [index.html] [new.html]
@@ -25,31 +25,18 @@ OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "new.html"
 # Label sizes that only worked as spaced-out capitals, and what they become.
 SIZES = {7: 10.5, 7.5: 11, 8: 11, 8.5: 11.5, 9: 12, 9.5: 12, 10: 12.5, 10.5: 13, 11: 13, 11.5: 13.5}
 
-NEST = """<svg class="mark nest" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
-      <defs>
-        <filter id="nestWobble" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7"/>
-          <feDisplacementMap in="SourceGraphic" scale="1.6"/>
-        </filter>
-      </defs>
-      <g filter="url(#nestWobble)" stroke-linecap="round" stroke-linejoin="round">
-        <!-- three eggs, drawn first so the rim twigs cross in front of them -->
-        <ellipse cx="23.5" cy="27.5" rx="6.2" ry="7.6" fill="#F1E8CF" stroke="#6E5236" stroke-width="1.5"/>
-        <ellipse cx="33.5" cy="25" rx="6.4" ry="8.2" fill="#D8E6C4" stroke="#6E5236" stroke-width="1.5"/>
-        <ellipse cx="43" cy="28" rx="5.6" ry="7.2" fill="#F1E8CF" stroke="#6E5236" stroke-width="1.5"/>
-        <g fill="none" stroke="#7A5A3A">
-          <path d="M6 30C8.5 43.5 19.5 52 32 52S55.5 43.5 58 30" stroke-width="3.2"/>
-          <path d="M5 30.5C19 35 45 35.5 59 29" stroke-width="2.6"/>
-          <path d="M8.5 34C15 41.5 25 46 41 45.5" stroke-width="2.1"/>
-          <path d="M56 33C49.5 41 39 46.5 23 46" stroke-width="2.1"/>
-          <path d="M11 39C21 42.5 43 42.5 53.5 38" stroke-width="1.7"/>
-          <path d="M58.5 29.5L63 26.5M6 31L1.5 28.5M31 52L29 57.5M40 50.5L43 55" stroke-width="1.6"/>
-        </g>
-        <!-- a sprig of birch leaves on the rim -->
-        <path d="M49 27c3-7 9-9.5 13.5-8.5c-1.5 6-7 9.5-13.5 8.5z" fill="#6E9A4E" stroke="#3E6B3A" stroke-width="1.2"/>
-        <path d="M50 27c4-3.5 7.5-5.5 11-7" fill="none" stroke="#3E6B3A" stroke-width="1"/>
-      </g>
-    </svg>"""
+# The original logo, the bird in its nest, with three leaves tucked in: one
+# out of each end of the rim and one peeking out at the front. They go in just
+# before the front strands, so the twigs cross over them and they sit *in* it.
+LEAF = "M0 0C3-4.6 9.5-5.2 13.5 0C9.5 5.2 3 4.6 0 0Z"
+NEST_LEAVES = "".join(
+    f'<g transform="translate({x} {y}) rotate({a}) scale({k})">'
+    f'<path d="{LEAF}" fill="{fill}" stroke="#3E6B3A" stroke-width="0.9" stroke-linejoin="round"/>'
+    f'<path d="M1 0L11.5 0" stroke="#3E6B3A" stroke-width="0.6" opacity="0.75"/></g>'
+    for x, y, a, k, fill in [(11.5, 31.5, 215, 0.92, "#7DA35A"),    # out of the left of the rim
+                             (52.5, 31.5, -35, 0.92, "#A6C97A"),    # out of the right
+                             (19, 42, 160, 0.7, "#8DB255")])      # peeking out at the front
+FRONT_STRANDS = '<g fill="none" stroke="#96694A" stroke-linecap="round">\n        <path d="M8 32.5'
 
 
 # Labels typed in capitals in the page itself; the rest were capitals by CSS.
@@ -160,9 +147,14 @@ def build(src: str) -> str:
         + '<link rel="stylesheet" href="handmade/handmade.css">\n' \
         + '<script src="handmade/theme.js"></script>' + src[style.end():]
 
-    out, n = re.subn(r'<svg class="mark"[^>]*>.*?</svg>', NEST, out, count=1, flags=re.S)
-    if not n:
-        raise SystemExit("index.html has no logo (<svg class=\"mark\">) to replace")
+    logo = re.search(r'<svg class="mark"[^>]*>.*?</svg>', out, re.S)
+    if not logo or logo.group(0).count(FRONT_STRANDS) != 1:
+        raise SystemExit("index.html's logo changed: can't find the nest's front strands to tuck the leaves under")
+    leafy = (logo.group(0)
+             .replace('<svg class="mark"', '<svg class="mark leafy"', 1)
+             .replace('width="36" height="36"', 'width="40" height="40"', 1)
+             .replace(FRONT_STRANDS, f'<g class="nest-leaves">{NEST_LEAVES}</g>\n      ' + FRONT_STRANDS, 1))
+    out = out[:logo.start()] + leafy + out[logo.end():]
 
     # The map: CARTO's own dark tiles in dark mode (tinted green in
     # handmade.css) rather than inverted light ones, whose edges show as a grid.
