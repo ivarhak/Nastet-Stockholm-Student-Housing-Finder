@@ -1956,14 +1956,14 @@
     <h3 data-i18n="lg_who_h">Who runs this</h3>
     <p data-i18n="lg_who">Nästet is a personal, non-commercial project by Ivar Håkansson, a student in Stockholm. It is free, carries no advertising, and nothing on it is for sale. To get in touch, <a href="https://github.com/ivarhak/Nastet-Stockholm-Student-Housing-Finder/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
 
-    <h3 data-i18n="lg_collect_h">What is collected about you: nothing, unless you use the Discord bot</h3>
-    <p data-i18n="lg_collect">There are no accounts, no sign-up, no analytics and no tracking cookies. I do not record what you search for, which listings you look at, or that you visited at all. The one exception is the optional Discord bot, described below — and only if you start it yourself.</p>
+    <h3 data-i18n="lg_collect_h">What is collected: a count of visits, and nothing about you unless you use the Discord bot</h3>
+    <p data-i18n="lg_collect">There are no accounts, no sign-up and no tracking cookies. Visits are counted with <b>Cloudflare Web Analytics</b>, which sets no cookies and stores nothing on your device. When the page opens, your browser sends Cloudflare a short report: the page's address with everything after ? and # removed (so not the listing or shortlist a link pointed to), the site that linked you here, your browser and operating system, and how quickly the page loaded and responded to clicks. Those timings name the part of the page involved, such as a button or the map image that loaded first (a few kilometres of map), but not which listing or anything you typed. Cloudflare works out your country from your IP address and says it does not use the address to recognise or follow you. I see only totals — visits, which sites they came from, countries, browsers — never a single visitor. I do not record what you search for or which listings you look at. The one exception is the optional Discord bot, described below — and only if you start it yourself.</p>
 
     <h3 data-i18n="lg_device_h">What is stored on your device</h3>
     <p data-i18n="lg_device">Everything you set up on this site is kept in your own browser and never sent anywhere: <code>nastet-theme</code> (light or dark), <code>nastet-profile</code> (the queue days, dates, budget and move-in window you entered), <code>nastet-marks</code> (listings you saved, applied to or hid), <code>nastet-compare</code> (your compare list), <code>nastet-seen</code> (which listings were up on your last visit and their queue days, for "since your last visit"), and display choices: <code>nastet-allin</code>, <code>nastet-iso</code>, <code>nastet-sort</code>, <code>nastet-mode</code>, <code>nastet-sidebar-off</code> and <code>nastet-rows-folded</code>. "Forget this device" under Queues to join deletes all of them. A profile link or a shared shortlist carries its contents inside the link itself — anyone you send it to can read them, and nobody else. Calendar reminders are built in your browser and downloaded straight to you.</p>
 
     <h3 data-i18n="lg_third_h">Who your browser talks to</h3>
-    <p data-i18n="lg_third">Loading any web page reveals your IP address to whoever serves it. This page is hosted on <b>GitHub Pages</b> and its map tiles come from <b>CARTO</b>; everything else — the typefaces and the map library included — is served from this site itself. Those two companies see your IP address in their own logs, under their own privacy policies. I get nothing back from them — no report, no counts, no identities.</p>
+    <p data-i18n="lg_third">Loading any web page reveals your IP address to whoever serves it. This page is hosted on <b>GitHub Pages</b>, its map tiles come from <b>CARTO</b>, and visits are counted by <b>Cloudflare</b> (see above); everything else — the typefaces and the map library included — is served from this site itself. Those three companies see your IP address in their own logs, under their own privacy policies. From GitHub and CARTO I get nothing back — no report, no counts, no identities; from Cloudflare only the totals described above.</p>
 
     <h3 data-i18n="lg_discord_h">The Discord bot (optional)</h3>
     <p data-i18n="lg_discord">If you use <code>/watch set</code>, the bot keeps, under your Discord user id: the city, your queue days and the date you gave them, max rent, areas, whether you want every new listing, the id of your DM channel with the bot, and which listings it has already told you about. That is all — no name, no messages. It is stored by <b>Cloudflare</b> (Workers KV), which runs the bot, and Discord itself of course handles the messages under its own policy. <code>/watch stop</code> deletes it immediately; a watch nobody has touched for six months is deleted automatically.</p>
@@ -1983,7 +1983,7 @@
     <h3 data-i18n="lg_code_h">The code</h3>
     <p data-i18n="lg_code">Nästet is open source under the MIT licence, and is provided as is, without warranty of any kind. Use it at your own risk.</p>
 
-    <p class="legal-date" data-i18n="lg_updated">Last updated 2026-11-14.</p>
+    <p class="legal-date" data-i18n="lg_updated">Last updated 2026-12-16.</p>
   </div>
 </div>
 
@@ -2490,14 +2490,14 @@ const I18N = { sv: {
   lg_h: 'Integritet & villkor',
   lg_who_h: 'Vem som driver det här',
   lg_who: 'Nästet är ett personligt, icke-kommersiellt projekt av Ivar Håkansson, student i Stockholm. Det är gratis, har ingen reklam, och ingenting på sidan är till salu. Hör av dig genom att <a href="https://github.com/ivarhak/Nastet-Stockholm-Student-Housing-Finder/issues" target="_blank" rel="noopener noreferrer">skapa ett ärende på GitHub</a>.',
-  lg_collect_h: 'Vad som samlas in om dig: ingenting, om du inte använder Discord-boten',
-  lg_collect: 'Det finns inga konton, ingen registrering, ingen analys och inga spårningskakor. Jag registrerar inte vad du söker på, vilka bostäder du tittar på, eller ens att du varit här. Enda undantaget är den valfria Discord-boten, som beskrivs nedan — och bara om du själv startar den.',
+  lg_collect_h: 'Vad som samlas in: antal besök, och inget om dig om du inte använder Discord-boten',
+  lg_collect: 'Det finns inga konton, ingen registrering och inga spårningskakor. Besök räknas med <b>Cloudflare Web Analytics</b>, som inte sätter några kakor och inte sparar något på din enhet. När sidan öppnas skickar din webbläsare en kort rapport till Cloudflare: sidans adress utan allt efter ? och # (alltså inte vilken bostad eller lista en länk pekade på), sidan som länkade hit, din webbläsare och ditt operativsystem, och hur snabbt sidan laddade och svarade på klick. De mätningarna nämner vilken del av sidan det gällde, till exempel en knapp eller kartbilden som laddades först (några kilometer karta), men inte vilken bostad eller något du skrev. Cloudflare räknar ut ditt land från din IP-adress och uppger att adressen inte används för att känna igen eller följa dig. Jag ser bara summor — besök, vilka sidor de kom från, länder, webbläsare — aldrig en enskild besökare. Jag registrerar inte vad du söker på eller vilka bostäder du tittar på. Enda undantaget är den valfria Discord-boten, som beskrivs nedan — och bara om du själv startar den.',
   lg_device_h: 'Vad som sparas på din enhet',
   lg_discord_h: 'Discord-boten (valfri)',
   lg_discord: 'Om du använder <code>/watch set</code> sparar boten, under ditt Discord-användar-id: stad, dina ködagar och datumet du angav dem, maxhyra, områden, om du vill ha varje ny bostad, id:t för din DM-kanal med boten och vilka bostäder den redan berättat om. Inget mer — inget namn, inga meddelanden. Det lagras hos <b>Cloudflare</b> (Workers KV), som kör boten, och Discord hanterar förstås meddelandena enligt sin egen policy. <code>/watch stop</code> raderar det direkt; en bevakning som ingen rört på sex månader raderas automatiskt.',
   lg_device: 'Allt du ställer in här sparas i din egen webbläsare och skickas ingenstans: <code>nastet-theme</code> (ljust eller mörkt), <code>nastet-profile</code> (ködagar, datum, budget och inflyttningsfönster du fyllt i), <code>nastet-marks</code> (bostäder du sparat, sökt eller dolt), <code>nastet-compare</code> (din jämförelselista), <code>nastet-seen</code> (vilka bostäder som fanns vid ditt senaste besök och deras ködagar) samt visningsval: <code>nastet-allin</code>, <code>nastet-iso</code>, <code>nastet-sort</code>, <code>nastet-mode</code>, <code>nastet-sidebar-off</code> och <code>nastet-rows-folded</code>. "Glöm den här enheten" under Köer att gå med i raderar allt. En profillänk eller en delad lista bär sitt innehåll i själva länken — den du skickar den till kan läsa det, ingen annan. Kalenderpåminnelser skapas i din webbläsare och laddas ner direkt till dig.',
   lg_third_h: 'Vem din webbläsare pratar med',
-  lg_third: 'Att ladda vilken webbsida som helst avslöjar din IP-adress för den som levererar den. Den här sidan ligger på <b>GitHub Pages</b> och kartrutorna kommer från <b>CARTO</b>; allt annat — typsnitten och kartbiblioteket också — levereras från sidan själv. De två företagen ser din IP-adress i sina egna loggar, under sina egna integritetspolicyer. Jag får ingenting tillbaka från dem — ingen rapport, inga siffror, inga identiteter.',
+  lg_third: 'Att ladda vilken webbsida som helst avslöjar din IP-adress för den som levererar den. Den här sidan ligger på <b>GitHub Pages</b>, kartrutorna kommer från <b>CARTO</b> och besök räknas av <b>Cloudflare</b> (se ovan); allt annat — typsnitten och kartbiblioteket också — levereras från sidan själv. De tre företagen ser din IP-adress i sina egna loggar, under sina egna integritetspolicyer. Från GitHub och CARTO får jag ingenting tillbaka — ingen rapport, inga siffror, inga identiteter; från Cloudflare bara summorna som beskrivs ovan.',
   lg_rights_h: 'Dina rättigheter',
   lg_rights: 'Har du inte använt Discord-boten har jag inga personuppgifter om dig, och det finns inget att visa, rätta eller radera. Har du det visar <code>/watch show</code> allt som sparats och <code>/watch stop</code> raderar det — eller hör av dig så gör jag det åt dig. Du kan också klaga hos <a href="https://www.imy.se" target="_blank" rel="noopener noreferrer">Integritetsskyddsmyndigheten (IMY)</a>.',
   lg_official_h: 'Inte officiellt',
@@ -2508,7 +2508,7 @@ const I18N = { sv: {
   lg_landlord: 'Är du hyresvärd eller bostadsförmedlare och hellre slipper se dina annonser här, så säg till, så tas de bort — ingen diskussion, ingen jurist behövs. Samma länk som ovan.',
   lg_code_h: 'Koden',
   lg_code: 'Nästet är öppen källkod under MIT-licens och tillhandahålls i befintligt skick, utan garantier av något slag. Använd på egen risk.',
-  lg_updated: 'Senast uppdaterad 2026-11-14.',
+  lg_updated: 'Senast uppdaterad 2026-12-16.',
 
   ph_days: 't.ex. 900',
   ph_rent: 'kr / mån',
@@ -7220,6 +7220,22 @@ firstLoad
   // the only file there is to read.
   .then(() => (dataSource === 'static' ? null : pollForChanges()))
   .then(scheduleNextPoll);
+</script>
+<!-- Cloudflare Web Analytics: visit counts, only on the public site, so
+     local runs and the sweep aren't counted. No cookies, nothing stored.
+     The beacon itself drops everything after ? and # from the address and
+     referrer before sending (its ot() helper), so ?listing=, ?sl= and
+     ?profile= never leave the browser. "spa": false because picking a listing
+     rewrites the address with replaceState, which it would otherwise count as
+     another page view. The privacy section (lg_collect) says what is sent. -->
+<script>
+  if (location.hostname === 'xn--nstet-gra.se') {
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', '{"token": "bc5698ba6c5a4513b1a87134f9f06bce", "spa": false}');
+    document.head.appendChild(s);
+  }
 </script>
 </body>
 </html>
