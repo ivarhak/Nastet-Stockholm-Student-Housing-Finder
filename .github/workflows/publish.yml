@@ -177,12 +177,15 @@ jobs:
         # grow what a visitor downloads.
         run: |
           mkdir -p _site
-          cp index.html _site/index.html
-          # The previous interface, kept reachable at /classic.html as a fallback.
-          cp classic.html _site/classic.html
-          # The handmade redesign, built from index.html at /new.html while it's
-          # being tried out (scripts/build_handmade.py says how).
+          # The front page is the handmade look, built from index.html
+          # (scripts/build_handmade.py says how). The same page stays at /new.html,
+          # its address while it was tried out, so links to it keep working.
+          python scripts/build_handmade.py --front index.html _site/index.html
           python scripts/build_handmade.py index.html _site/new.html
+          # Earlier looks, kept reachable as fallbacks and out of search results:
+          # the one before the handmade look at /old.html, the first at /classic.html.
+          python scripts/build_handmade.py --old index.html _site/old.html
+          cp classic.html _site/classic.html
           cp -r handmade _site/
           # The manifest and PNG icons make the site installable on a phone's
           # Home Screen. sw.js is only used by classic.html now (its in-page

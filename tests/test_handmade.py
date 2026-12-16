@@ -45,3 +45,13 @@ def test_assets_exist():
     css = (ROOT / "handmade" / "handmade.css").read_text(encoding="utf-8")
     for font in re.findall(r"url\(\.\./(vendor/fonts/[^)]+)\)", css):
         assert (ROOT / font).is_file(), font
+
+
+def test_front_page_and_old_page():
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    front = bh.build(page, front=True)
+    assert "noindex" not in front and "handmade/handmade.css" in front      # the front page is for search engines
+    assert bh.NOINDEX in bh.build(page)                                       # /new.html is not
+    old = bh.noindex(page)
+    assert bh.NOINDEX in old and "handmade/handmade.css" not in old           # /old.html: the previous look, unchanged
+    assert old.replace(bh.NOINDEX + "\n", "", 1) == page

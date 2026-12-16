@@ -9,14 +9,21 @@ SGS in Göteborg, AF Bostäder in Lund — works out the commute from each addre
 to your chosen campus, and puts the result on one map instead of five separate
 queue portals.
 
-It is read-only and asks nothing of you: no account, no sign-up, nothing
-tracked. If you want to support the work, there's a Ko-fi link in the header.
+It is read-only and asks nothing of you: no account, no sign-up, no cookies.
+Visits are counted anonymously with Cloudflare Web Analytics, as the page's
+privacy section explains. If you want to support the work, there's a Ko-fi link in the header.
 
 **Live version:** [nästet.se](https://nästet.se) — published from this repo and
 re-scraped hourly. Read-only; run it locally for desktop notifications
-and an on-demand Refresh. See section 4. The interface as it was before the
-November 2026 redesign is kept at
-[nästet.se/classic.html](https://nästet.se/classic.html).
+and an on-demand Refresh. See section 4.
+
+The front page wears the handmade look (meadow-green and cream by day,
+spruce-forest dark at dusk), which `scripts/build_handmade.py` builds from
+`index.html` and `handmade/` at publish time. The earlier looks are kept:
+the one before it at [nästet.se/old.html](https://nästet.se/old.html), and
+the interface from before the November 2026 redesign at
+[nästet.se/classic.html](https://nästet.se/classic.html). Running locally
+serves `index.html` as it is, in the earlier look.
 
 The pieces:
 - `monitor.py` — runs on your machine: Selenium scraping for SSSB, plain HTTP

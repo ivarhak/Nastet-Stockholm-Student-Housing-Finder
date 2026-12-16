@@ -1,4 +1,4 @@
-"""Builds new.html, the handmade look, from index.html.
+"""Builds the handmade look, the site's front page, from index.html.
 
 The new look is a layer over the same page rather than a fork of it, so every
 feature added to index.html shows up in both without being written twice:
@@ -11,16 +11,21 @@ feature added to index.html shows up in both without being written twice:
   * the logo gets a few leaves in its nest, and the theme follows daylight
     where the map is until you pick one (handmade/theme.js).
 
-Usage: python scripts/build_handmade.py [index.html] [new.html]
-The publish workflow runs it; run it locally to preview /new.html.
+The handmade look is the site's front page. The publish workflow runs:
+
+  python scripts/build_handmade.py --front index.html _site/index.html   the front page
+  python scripts/build_handmade.py index.html _site/new.html             the same, at its old preview address
+  python scripts/build_handmade.py --old index.html _site/old.html       the previous look, kept as a fallback
+
+Every page but the front one is kept out of search results. With no
+arguments it writes new.html beside index.html, to preview locally.
 """
 import pathlib
 import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "index.html"
-OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "new.html"
+NOINDEX = '<meta name="robots" content="noindex">'
 
 # Label sizes that only worked as spaced-out capitals, and what they become.
 SIZES = {7: 10.5, 7.5: 11, 8: 11, 8.5: 11.5, 9: 12, 9.5: 12, 10: 12.5, 10.5: 13, 11: 13, 11.5: 13.5}
@@ -139,7 +144,14 @@ def loosen(css: str) -> str:
     return css
 
 
-def build(src: str) -> str:
+def noindex(src: str) -> str:
+    """The page as it is, kept out of search results."""
+    if "<head>" not in src:
+        raise SystemExit("index.html has no <head> to mark noindex")
+    return src.replace("<head>", "<head>\n" + NOINDEX, 1)
+
+
+def build(src: str, front: bool = False) -> str:
     style = re.search(r"<style>(.*?)</style>", src, re.S)
     if not style:
         raise SystemExit("index.html has no <style> block")
@@ -168,11 +180,17 @@ def build(src: str) -> str:
         out = out.replace(old, new)
     out = out.replace("</body>", FILTERS + "</body>", 1)
 
-    # A preview: kept out of search results until it replaces the main page.
-    out = out.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
-    return out
+    # Only the front page is for search engines; copies elsewhere stay out.
+    return out if front else noindex(out)
 
 
 if __name__ == "__main__":
-    OUT.write_text(build(SRC.read_text(encoding="utf-8")), encoding="utf-8")
-    print(f"built {OUT} from {SRC}")
+    flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    paths = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if flags - {"--front", "--old"} or flags == {"--front", "--old"}:
+        raise SystemExit("usage: build_handmade.py [--front | --old] [index.html] [out.html]")
+    src = pathlib.Path(paths[0]) if paths else ROOT / "index.html"
+    out = pathlib.Path(paths[1]) if len(paths) > 1 else ROOT / "new.html"
+    page = src.read_text(encoding="utf-8")
+    out.write_text(noindex(page) if "--old" in flags else build(page, front="--front" in flags), encoding="utf-8")
+    print(f"built {out} from {src}" + (" (the previous look)" if "--old" in flags else " (front page)" if "--front" in flags else ""))
