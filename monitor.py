@@ -675,8 +675,8 @@ CITIES = {
         "fetchers": ["sgs"],
         "coverage_note": ("Covers SGS Studentbostad, Göteborg's biggest student "
                           "landlord. SGS publishes no queue figure, so listings show "
-                          "when the contract starts rather than a queue length — you "
-                          "apply and the longest queue wins. Studentbostad Express "
+                          "when the contract starts rather than a queue length. You "
+                          "apply, and the longest queue wins. Studentbostad Express "
                           "couldn't be read automatically, and Chalmers "
                           "Studentbostäder and Boplats aren't included yet:"),
         "coverage_links": [
@@ -720,7 +720,7 @@ CITIES = {
                           "student rooms. They publish no per-listing queue length, "
                           "so rows show how many people have already applied "
                           "instead. LKF, the municipal landlord, has no public "
-                          "vacancy list we could find — check them separately:"),
+                          "vacancy list we could find, so check them separately:"),
         "coverage_links": [
             {"label": "LKF", "url": "https://www.lkf.se/"},
             {"label": "Boplats Syd", "url": "https://www.boplatssyd.se/"},

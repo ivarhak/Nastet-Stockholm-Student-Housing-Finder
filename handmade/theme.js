@@ -85,8 +85,8 @@
       let tip;
       if (mode === 'auto') {
         tip = sv()
-          ? `Auto: följer dagsljuset i ${city}${at ? ` — ${light ? 'mörkt' : 'ljust'} från ${hhmm(at)}` : ''}. Klicka för ${light ? 'mörkt' : 'ljust'}.`
-          : `Auto: follows daylight in ${city}${at ? ` — ${light ? 'dark' : 'light'} from ${hhmm(at)}` : ''}. Click for ${light ? 'dark' : 'light'}.`;
+          ? `Auto: följer dagsljuset i ${city}${at ? `, ${light ? 'mörkt' : 'ljust'} från ${hhmm(at)}` : ''}. Klicka för ${light ? 'mörkt' : 'ljust'}.`
+          : `Auto: follows daylight in ${city}${at ? `, ${light ? 'dark' : 'light'} from ${hhmm(at)}` : ''}. Click for ${light ? 'dark' : 'light'}.`;
       } else {
         const back = (light ? 'light' : 'dark') === (daylight() ? 'light' : 'dark');
         tip = sv()

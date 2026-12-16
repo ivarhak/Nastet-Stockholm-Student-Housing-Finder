@@ -264,7 +264,7 @@ jobs:
           where = names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
           providers = sorted({p for c in index.values() for p in c["providers"]})
           desc = (f"{total} student homes available right now in {where}, from "
-                  f"{', '.join(providers)} — queue days, rent and the commute to "
+                  f"{', '.join(providers)}: queue days, rent and the commute to "
                   f"your campus, on one map.")
 
           def attr(s):
@@ -299,7 +299,7 @@ jobs:
               f'<link rel="canonical" href="{site}/" />\n'
               '<meta property="og:type" content="website" />\n'
               '<meta property="og:site_name" content="Nästet" />\n'
-              '<meta property="og:title" content="Nästet — student housing in Sweden" />\n'
+              '<meta property="og:title" content="Nästet: student housing in Sweden" />\n'
               f'<meta property="og:description" content="{attr(desc)}" />\n'
               f'<meta property="og:url" content="{site}/" />\n'
               f'<link rel="alternate" hreflang="en" href="{site}/" />\n'
