@@ -38,6 +38,18 @@ def sprig(c):
             + f'<circle cx="9" cy="30" r="1.9" fill="{c["berry"]}" stroke="{c["stroke"]}" stroke-width="0.5"/>')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 50" width="68" height="50"><g transform="translate(4 7)">{body}</g></svg>'
 
+def twig(c):
+    """A twig lying flat along a card's top edge: the stem sits on the border,
+    leaves alternate above it and hanging just inside, nothing sticks up."""
+    stem = "M3 13C22 10.5 44 16 66 12.5S86 11 89 12.5"
+    spots = [(15, 12.2, -62, 0.78), (26, 12.6, 58, 0.74), (39, 14.2, -66, 0.82), (52, 14.6, 62, 0.72),
+             (64, 12.8, -58, 0.78), (76, 12, 55, 0.7), (88, 12.6, -8, 0.66)]
+    body = (f'<path d="{stem}" fill="none" stroke="{c["stem"]}" stroke-width="1.3" stroke-linecap="round"/>'
+            + leaves(spots, c["fills"], c["stroke"])
+            + f'<circle cx="8" cy="15.6" r="1.8" fill="{c["berry"]}" stroke="{c["stroke"]}" stroke-width="0.5"/>'
+            + f'<circle cx="11.4" cy="16.4" r="1.6" fill="{c["berry"]}" stroke="{c["stroke"]}" stroke-width="0.5"/>')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 28" width="96" height="28"><g transform="translate(2 1)">{body}</g></svg>'
+
 LIGHT = dict(stem="#5E7F45", fills=["#7DA35A", "#A6C97A", "#8DB255"], stroke="#3E6B3A", berry="#C2553C")
 DARK = dict(stem="#7FA765", fills=["#5E8C4A", "#8FBF7A", "#6E9A58"], stroke="#1F3019", berry="#E07A5F")
 
@@ -49,7 +61,8 @@ if __name__ == "__main__":
     if which == "preview":
         for name, c in (("light", LIGHT), ("dark", DARK)):
             open(f"vine-{name}.svg", "w").write(vine(c)); open(f"sprig-{name}.svg", "w").write(sprig(c))
+            open(f"twig-{name}.svg", "w").write(twig(c))
     else:
-        print(f"  --vine:{uri(vine(DARK))};\n  --sprig:{uri(sprig(DARK))};")
+        print(f"  --vine:{uri(vine(DARK))};\n  --sprig:{uri(sprig(DARK))};\n  --twig:{uri(twig(DARK))};")
         print("LIGHT")
-        print(f"  --vine:{uri(vine(LIGHT))};\n  --sprig:{uri(sprig(LIGHT))};")
+        print(f"  --vine:{uri(vine(LIGHT))};\n  --sprig:{uri(sprig(LIGHT))};\n  --twig:{uri(twig(LIGHT))};")
