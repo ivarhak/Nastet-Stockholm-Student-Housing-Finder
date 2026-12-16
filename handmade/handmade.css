@@ -1,0 +1,290 @@
+/* The handmade look: nature, leafy greens and cream.
+ *
+ * Loaded after the page's own stylesheet (see scripts/build_handmade.py), so
+ * at equal specificity these rules win. Two palettes, both driven through the
+ * tokens the page already reads:
+ *   Äng (meadow)          — light: cream paper, forest-green ink
+ *   Granskog (spruce dusk) — dark: green-black, warm cream text
+ * Pins: SSSB fir green, Bostadsförmedlingen rowan red, SBS birch ochre,
+ * youth flats heather purple.
+ */
+
+@font-face{
+  font-family:'Fraunces'; font-style:normal; font-display:swap; font-weight:100 900;
+  src:url(../vendor/fonts/fraunces.woff2) format('woff2-variations'), url(../vendor/fonts/fraunces.woff2) format('woff2');
+}
+@font-face{
+  font-family:'Figtree'; font-style:normal; font-display:swap; font-weight:300 900;
+  src:url(../vendor/fonts/figtree.woff2) format('woff2-variations'), url(../vendor/fonts/figtree.woff2) format('woff2');
+}
+/* Stand-in for your own handwriting (make it at calligraphr.com and drop the
+   file in as vendor/fonts/hand.woff2 — only this rule changes). */
+@font-face{
+  font-family:'Hand'; font-style:normal; font-display:swap; font-weight:400 700;
+  src:url(../vendor/fonts/caveat.woff2) format('woff2-variations'), url(../vendor/fonts/caveat.woff2) format('woff2');
+}
+
+/* ── Granskog: the dark palette (the page's default token set) ────────────── */
+:root{
+  --bg:#151C15;
+  --panel:#151C15;
+  --card:#1E281D;
+  --chip:#263224;
+  --rule:#2E3B2B;
+  --border:#3D4E39;
+  --ink:#E9E3D0;
+  --dim:#9AA38E;
+  --faint:#8E977F;
+  --empty:#4A5546;
+  --leaf:#8FBF7A;      /* City line, and the general green accent */
+  --clay:#E07A5F;      /* South line */
+  --slate:#7FA9BC;     /* North line: lake blue */
+  --teal:#6FB08A;      /* SSSB: fir green */
+  --plum:#E07A5F;      /* Bostadsförmedlingen: rowan berry */
+  --rose:#D9B76A;      /* SBS Student: birch-bark ochre */
+  --heather:#A996C4;   /* youth flats */
+  --ochre:#D9B76A;     /* campus marker, refresh */
+  --spring:#B7D67A;    /* anything new */
+  --accent-ink:#B7D67A;
+  --ochre-rgb:217,183,106;
+  --teal-soft:rgba(111,176,138,0.16);
+  --teal-line:rgba(111,176,138,0.45);
+  --plum-soft:rgba(224,122,95,0.16);
+  --plum-line:rgba(224,122,95,0.45);
+  --school-pin:#E9E3D0;
+  --pin-ring:#151C15;
+  --tape:rgba(214,201,160,0.28);
+  --shadow:rgba(0,0,0,0.35);
+  --scribble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='6' viewBox='0 0 160 6'%3E%3Cpath d='M1 3.2C18 1.6 30 4.6 52 3S86 1.7 104 3.4S140 4.5 159 2.8' fill='none' stroke='%233D4E39' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .7 0 0 0 0 .45 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --display:'Figtree', system-ui, sans-serif;
+  --mono:'Figtree', system-ui, sans-serif;
+  --figure:'Fraunces', Georgia, serif;
+  --serif:'Fraunces', Georgia, serif;
+  --hand:'Hand', 'Bradley Hand', 'Segoe Print', cursive;
+  /* Corners that don't quite match, so nothing looks stamped out. */
+  --wobbly:14px 9px 16px 8px / 9px 15px 8px 14px;
+  --wobbly-sm:7px 4px 8px 5px / 5px 8px 4px 7px;
+}
+
+/* ── Äng: the light palette ────────────────────────────────────────────────── */
+:root[data-theme="light"]{
+  --bg:#F4EFE3;
+  --panel:#F4EFE3;
+  --card:#FAF7EF;
+  --chip:#ECE6D6;
+  --rule:#DCD5C2;
+  --border:#A9B79A;
+  --ink:#22301F;
+  --dim:#5C6352;       /* moss grey, darkened to 4.5:1 on the cream */
+  --faint:#64604E;
+  --empty:#B8B29F;
+  --leaf:#3E6B3A;
+  --clay:#B5523B;
+  --slate:#4C7A8C;
+  --teal:#2F6B47;
+  --plum:#B5523B;
+  --rose:#B98E3E;
+  --heather:#8E7AA8;
+  --ochre:#C9A45C;
+  --spring:#8DB255;
+  --accent-ink:#3E6B3A;
+  --ochre-rgb:201,164,92;
+  --teal-soft:rgba(47,107,71,0.13);
+  --teal-line:rgba(47,107,71,0.42);
+  --plum-soft:rgba(181,82,59,0.13);
+  --plum-line:rgba(181,82,59,0.42);
+  --school-pin:#22301F;
+  --pin-ring:#F4EFE3;
+  --tape:rgba(214,196,140,0.55);
+  --shadow:rgba(64,52,28,0.16);
+  --scribble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='6' viewBox='0 0 160 6'%3E%3Cpath d='M1 3.2C18 1.6 30 4.6 52 3S86 1.7 104 3.4S140 4.5 159 2.8' fill='none' stroke='%23A9B79A' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Paper and type ────────────────────────────────────────────────────────── */
+body{ font-variant-numeric:tabular-nums; }
+body, header, #filterBar, #filterSummary, #advFilters, #sidebar, .tabs, .city-card{
+  background-color:var(--panel);
+  background-image:var(--grain);
+}
+h1, h2, h3, .brand h1, .panel-header h2, .city-card h2, .queue-card h3, .city-option .city-name{
+  font-family:var(--serif) !important;
+  font-stretch:normal !important;
+  font-variation-settings:"SOFT" 100, "WONK" 1;
+  letter-spacing:-0.005em;
+}
+.brand h1{ font-size:30px; font-weight:600; }
+.brand .sub{ font-size:12.5px; color:var(--dim); margin-top:5px; }
+#meta{ font-size:12px; line-height:1.6; }
+
+/* Hand-drawn lines instead of hairlines. */
+header{ border-bottom:none; background-image:var(--scribble), var(--grain); background-repeat:repeat-x, repeat; background-position:left bottom, 0 0; }
+#filterBar .control{ border-right:none; }
+#filterBar .control-wide{ border-top:none; background:var(--scribble) repeat-x left top; }
+#filterSummary{ border-bottom:none; background-image:var(--scribble), var(--grain); background-repeat:repeat-x, repeat; background-position:left bottom, 0 0; }
+.map-col{ border-right:none; }
+#sidebar{ border-left:1.5px solid var(--rule); }
+
+/* ── Buttons and toggles: words, not boxes ─────────────────────────────────── */
+#themeToggle, #langToggle, #cityBtn{
+  border:none; background:transparent; font-size:13px; padding:6px 8px;
+  border-radius:var(--wobbly-sm);
+}
+#themeToggle:hover, #langToggle:hover, #cityBtn:hover{ background:var(--chip); }
+#browseAllBtn, #refreshBtn{
+  font-size:13.5px; padding:8px 14px; border-radius:var(--wobbly);
+  border:1.6px solid var(--ink);
+}
+#browseAllBtn.active{ background:var(--leaf); border-color:var(--leaf); color:var(--card); }
+/* A doodled sun or moon instead of the dot. */
+.theme-dot{
+  width:16px !important; height:16px !important; border:none !important; border-radius:0 !important; background:none !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 3.5c-4.5.6-7.6 4.6-7 9.1c.5 3.8 3.7 6.8 7.6 6.9c-1.4 1-3.1 1.5-4.9 1.4c-4.8-.3-8.4-4.5-8.1-9.3C3.4 6.9 7.5 3.3 12.3 3.4c1.1 0 2.2.1 3.2.1z' fill='%23E9E3D0' stroke='%23E9E3D0' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-size:contain !important; background-repeat:no-repeat !important;
+}
+:root[data-theme="light"] .theme-dot{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B98E3E' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12.3' r='4.6' fill='%23E2C27A'/%3E%3Cpath d='M12 2.2v2.6M12.3 19.4v2.4M2.3 12.2h2.5M19.3 11.9h2.4M5 5.3l1.8 1.7M17.2 17.3l1.7 1.6M5.2 18.9l1.7-1.8M17.4 6.9l1.6-1.8'/%3E%3C/svg%3E") !important;
+}
+
+/* Provider and line toggles become underlined words. */
+.legend button{
+  border:none !important; background:transparent !important; border-radius:0;
+  font-size:13.5px; padding:4px 6px; gap:7px; color:var(--ink);
+  text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px;
+  text-decoration-color:var(--border);
+}
+.legend button:hover{ color:var(--ink); text-decoration-color:var(--leaf); }
+.legend button .sw{ width:9px; height:9px; border-radius:60% 0 60% 0; }
+.legend button.off{ color:var(--faint); text-decoration:none; }
+.legend button.off:hover{ color:var(--ink); }
+#groceryChip .sw{ border-radius:50%; }
+#youthChip .sw{ background:var(--heather); border-radius:60% 0 60% 0; outline:none; }
+
+.tabs button{ font-size:14px; border-bottom:none !important; }
+.tabs button.active{
+  color:var(--ink); font-weight:700;
+  text-decoration:underline wavy var(--leaf); text-decoration-thickness:1.5px; text-underline-offset:7px;
+}
+
+.f-chip{ border-radius:var(--wobbly-sm); }
+.row-toggle{ border-radius:var(--wobbly-sm); font-size:11.5px; }
+.list-tools select, #schoolSelect, .search-input{ border-radius:var(--wobbly-sm); }
+.mode-seg button{ border-radius:0; }
+.mode-seg button:first-child{ border-radius:7px 0 0 5px / 5px 0 0 7px; }
+.mode-seg button:last-child{ border-radius:0 6px 4px 0 / 0 4px 6px 0; }
+input[type=range], input[type=checkbox], input[type=radio]{ accent-color:var(--leaf); }
+
+/* ── The count reads as a sentence, not a scoreboard ───────────────────────── */
+.panel-figure{ display:block; }
+.panel-figure > div, .panel-figure .fig-cap{ display:inline; }
+.panel-figure .fig-sub{ display:block; margin-top:6px; }
+.panel-figure .fig{
+  display:inline; margin-right:5px; font-family:var(--serif); font-size:30px; line-height:1.1; font-weight:600;
+  letter-spacing:0; font-variation-settings:"SOFT" 100, "WONK" 1; color:var(--leaf);
+}
+.panel-figure .fig-cap{ font-family:var(--serif); font-size:19px; font-variation-settings:"SOFT" 100; }
+.panel-figure .fig-sub{ font-size:12.5px; }
+
+/* Small notes in handwriting. */
+.today-line .tl-h, .since-strip .sc-h{
+  font-family:var(--hand); font-size:21px; font-weight:600; color:var(--leaf);
+  letter-spacing:0; line-height:1;
+}
+
+/* ── Listings ──────────────────────────────────────────────────────────────── */
+.listing-row{ border-top:none; background:var(--scribble) repeat-x left top; padding:13px 2px 12px; }
+.listing-row:last-child{ border-bottom:none; }
+.listing-row:hover{ background:var(--scribble) repeat-x left top, color-mix(in srgb, var(--card) 70%, transparent); box-shadow:none; }
+.listing-row .area-name{ font-family:var(--serif); font-weight:600; font-size:17px; font-variation-settings:"SOFT" 100, "WONK" 1; }
+.listing-row .area-name::before{ width:8px; height:8px; flex-basis:8px; border-radius:60% 0 60% 0; }
+.rent-fig{ font-family:var(--serif); font-weight:600; font-size:17px; }
+.row-index{ font-family:var(--hand); font-size:17px; padding-top:0; }
+.listing-row .details{ font-size:13px; color:var(--dim); }
+.fact{ border-radius:var(--wobbly-sm); border-color:var(--rule); font-size:12px; }
+.provider-tag{ border-radius:var(--wobbly-sm); font-size:12px; }
+.provider-tag::before{ border-radius:60% 0 60% 0; }
+.provider-tag.slot-2::before{ background:var(--rose); }
+.qbar{ height:3px; border-radius:2px; }
+.qbar i{ background:var(--leaf); border-radius:2px; }
+.trend i{ border-radius:2px 1px 3px 1px; background:var(--leaf); }
+
+/* The featured listing: a note pinned to a board. */
+.listing-row.featured{
+  background:var(--card); border:none; border-radius:3px 4px 2px 5px;
+  padding:22px 18px 16px; margin:16px 4px 16px 2px;
+  box-shadow:0 1px 1px var(--shadow), 2px 7px 14px -6px var(--shadow);
+  transform:rotate(-0.6deg);
+}
+.listing-row.featured.rail-0, .listing-row.featured.rail-1, .listing-row.featured.rail-2, .listing-row.featured.rail-3{ border-left:none; }
+.listing-row.featured::before{
+  content:''; position:absolute; top:-9px; left:34px; width:78px; height:21px;
+  background:var(--tape); transform:rotate(-3.5deg);
+  box-shadow:0 1px 1px rgba(0,0,0,0.04);
+  clip-path:polygon(2% 8%, 98% 0, 100% 92%, 0 100%);
+}
+.listing-row.featured:hover{
+  background:var(--card); transform:rotate(-0.6deg); border-color:transparent;
+  box-shadow:0 1px 1px var(--shadow), 3px 10px 18px -6px var(--shadow);
+  animation:sway 1.4s ease-in-out;
+}
+.listing-row.featured .area-name{ font-size:24px; font-weight:600; }
+.listing-row.featured .area-name::before{ width:0; }
+.listing-row.featured .rent-fig{ font-size:34px; font-weight:600; letter-spacing:-0.01em; }
+.listing-row.featured .rent-unit{ font-size:12px; }
+.listing-row.featured .details{ font-size:13.5px; }
+
+/* "new" as a handwritten note with a sprout. */
+.new-tag{
+  background:transparent; border:none; color:var(--leaf);
+  font-family:var(--hand); font-size:24px; font-weight:700; letter-spacing:0; padding:0 4px 0 21px;
+  transform:rotate(-6deg); top:-14px; right:14px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236E9A4E' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M10 18V9'/%3E%3Cpath d='M10 10C9.5 6 6.5 4 3 4.5C3.5 8 6 10 10 10Z' fill='%23A6C97A'/%3E%3Cpath d='M10 8.5C10.5 4.5 13.5 2.5 17 3C16.5 6.5 14 8.5 10 8.5Z' fill='%238DB255'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-size:17px 17px; background-position:0 55%;
+}
+
+/* ── Map ───────────────────────────────────────────────────────────────────── */
+/* Light: the tiles multiplied by the page's cream (the #hm-cream filter that
+   build_handmade.py adds), so water stays blue and parks green. */
+:root[data-theme="light"] .leaflet-tile-pane{ filter:url(#hm-cream); }
+/* CARTO's dark tiles (build_handmade.py switches them in) through #hm-dusk:
+   land to spruce black, water to dark lake teal. A plain hue filter can't do
+   that — the water is lighter than the land there, so it turned to moss. */
+:root:not([data-theme="light"]) .leaflet-tile-pane{ filter:url(#hm-dusk); }
+/* The page oversizes tiles by half a pixel on sharp screens to hide hairline
+   gaps, which only appear where tile edges fall between device pixels (ratios
+   like 2.625). On whole-number screens — Macs, iPhones — the overlap itself
+   drew a light grid, which shows on the dark map. */
+@media (resolution:1dppx), (resolution:2dppx), (resolution:3dppx){
+  .leaflet-tile-container img.leaflet-tile{ width:256px !important; height:256px !important; }
+}
+.leaflet-container{ background:var(--bg); }
+/* The metro lines (drawn at 62% in SL's colours) wobble a little, and on the
+   dark map they need full strength to read. */
+.leaflet-overlay-pane path[stroke-opacity="0.62"]{ filter:url(#hm-wobble); }
+:root:not([data-theme="light"]) .leaflet-overlay-pane path[stroke-opacity="0.62"]{ stroke-opacity:0.95; }
+
+/* Pins: leaves and seeds rather than discs. */
+.area-roundel, .listing-dot{ border-radius:62% 12% 62% 12% / 62% 12% 62% 12%; border-width:2px; }
+.listing-dot.many{ border-radius:60% 14% 60% 14%; }
+.bf-pin{ border-radius:55% 55% 55% 55% / 65% 65% 40% 40%; }
+.has-new{ box-shadow:0 0 0 2.5px var(--spring); }
+.leaflet-marker-icon:hover > div{ animation:sway 0.9s ease-in-out; }
+.kth-pulse{ border-radius:50% 50% 50% 50% / 60% 60% 42% 42%; }
+
+.leaflet-bar a, .leaflet-bar a:hover{ background:var(--card); color:var(--ink); }
+.leaflet-touch .leaflet-bar, .leaflet-bar{ border-radius:var(--wobbly-sm); overflow:hidden; border:1.5px solid var(--border) !important; }
+
+/* City picker and queue cards as notes too. */
+.city-card{ border-radius:var(--wobbly); border:none; box-shadow:0 2px 3px var(--shadow), 4px 14px 30px -10px var(--shadow); }
+.city-option{ border-radius:var(--wobbly-sm); }
+.queue-card{ border-radius:var(--wobbly); }
+
+@keyframes sway{
+  0%, 100%{ rotate:0deg; }
+  30%{ rotate:-2deg; }
+  65%{ rotate:1.4deg; }
+}
+@media (prefers-reduced-motion: reduce){
+  .listing-row.featured:hover, .leaflet-marker-icon:hover > div{ animation:none; }
+}

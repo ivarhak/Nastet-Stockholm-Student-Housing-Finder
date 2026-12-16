@@ -42,3 +42,6 @@ CLAUDE.md
 .idea/
 .vscode/
 .DS_Store
+
+# Built by scripts/build_handmade.py; the publish workflow makes its own.
+/new.html

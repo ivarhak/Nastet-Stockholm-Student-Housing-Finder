@@ -35,6 +35,8 @@ on:
       - 'manifest.webmanifest'
       - 'icon-*.png'
       - 'vendor/**'
+      - 'handmade/**'
+      - 'scripts/build_handmade.py'
       - 'history.py'
       - 'og_image.py'
       - 'enrich.py'
@@ -178,6 +180,10 @@ jobs:
           cp index.html _site/index.html
           # The previous interface, kept reachable at /classic.html as a fallback.
           cp classic.html _site/classic.html
+          # The handmade redesign, built from index.html at /new.html while it's
+          # being tried out (scripts/build_handmade.py says how).
+          python scripts/build_handmade.py index.html _site/new.html
+          cp -r handmade _site/
           # The manifest and PNG icons make the site installable on a phone's
           # Home Screen. sw.js is only used by classic.html now (its in-page
           # watch shows notifications through it); the main page has the

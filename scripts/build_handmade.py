@@ -1,0 +1,151 @@
+"""Builds new.html, the handmade look, from index.html.
+
+The new look is a layer over the same page rather than a fork of it, so every
+feature added to index.html shows up in both without being written twice:
+
+  * the page's own stylesheet is loosened as it is copied: uppercase labels
+    become sentence case, the wide letter spacing goes, and the tiny label
+    sizes grow (they were only readable because they were spaced-out capitals);
+  * handmade/handmade.css goes in after it, with the palettes (Äng, light, and
+    Granskog, dark), the typefaces and the reshaped pieces;
+  * the logo becomes the hand-drawn nest, and the theme follows the device's
+    setting until you pick one.
+
+Usage: python scripts/build_handmade.py [index.html] [new.html]
+The publish workflow runs it; run it locally to preview /new.html.
+"""
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "index.html"
+OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "new.html"
+
+# Label sizes that only worked as spaced-out capitals, and what they become.
+SIZES = {7: 10.5, 7.5: 11, 8: 11, 8.5: 11.5, 9: 12, 9.5: 12, 10: 12.5, 10.5: 13, 11: 13, 11.5: 13.5}
+
+NEST = """<svg class="mark nest" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <filter id="nestWobble" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" scale="1.6"/>
+        </filter>
+      </defs>
+      <g filter="url(#nestWobble)" stroke-linecap="round" stroke-linejoin="round">
+        <!-- three eggs, drawn first so the rim twigs cross in front of them -->
+        <ellipse cx="23.5" cy="27.5" rx="6.2" ry="7.6" fill="#F1E8CF" stroke="#6E5236" stroke-width="1.5"/>
+        <ellipse cx="33.5" cy="25" rx="6.4" ry="8.2" fill="#D8E6C4" stroke="#6E5236" stroke-width="1.5"/>
+        <ellipse cx="43" cy="28" rx="5.6" ry="7.2" fill="#F1E8CF" stroke="#6E5236" stroke-width="1.5"/>
+        <g fill="none" stroke="#7A5A3A">
+          <path d="M6 30C8.5 43.5 19.5 52 32 52S55.5 43.5 58 30" stroke-width="3.2"/>
+          <path d="M5 30.5C19 35 45 35.5 59 29" stroke-width="2.6"/>
+          <path d="M8.5 34C15 41.5 25 46 41 45.5" stroke-width="2.1"/>
+          <path d="M56 33C49.5 41 39 46.5 23 46" stroke-width="2.1"/>
+          <path d="M11 39C21 42.5 43 42.5 53.5 38" stroke-width="1.7"/>
+          <path d="M58.5 29.5L63 26.5M6 31L1.5 28.5M31 52L29 57.5M40 50.5L43 55" stroke-width="1.6"/>
+        </g>
+        <!-- a sprig of birch leaves on the rim -->
+        <path d="M49 27c3-7 9-9.5 13.5-8.5c-1.5 6-7 9.5-13.5 8.5z" fill="#6E9A4E" stroke="#3E6B3A" stroke-width="1.2"/>
+        <path d="M50 27c4-3.5 7.5-5.5 11-7" fill="none" stroke="#3E6B3A" stroke-width="1"/>
+      </g>
+    </svg>"""
+
+
+# Labels typed in capitals in the page itself; the rest were capitals by CSS.
+RECASE = {
+    ">LISTINGS<": ">Listings<", ">QUEUES TO JOIN<": ">Queues to join<", ">MARKET<": ">Market<",
+    "tab_listings: 'BOSTÄDER'": "tab_listings: 'Bostäder'",
+    "tab_queues: 'KÖER ATT GÅ MED I'": "tab_queues: 'Köer att gå med i'",
+    "tab_market: 'MARKNAD'": "tab_market: 'Marknad'",
+    "t('new_badge', 'NEW')": "t('new_badge', 'new!')",
+    "new_badge: 'NY',": "new_badge: 'ny!',",
+}
+
+TILES = {
+    "L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`, {\n    maxZoom: 18,":
+        "window.hmBaseTiles = L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/{style}/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`, {\n"
+        "    maxZoom: 18,\n"
+        "    style: () => document.documentElement.getAttribute('data-theme') === 'light' ? 'voyager' : 'dark_all',",
+    "  restyleGroceries();\n}\n\nlet currentTheme":
+        "  restyleGroceries();\n  if (window.hmBaseTiles) window.hmBaseTiles.redraw();\n}\n\nlet currentTheme",
+}
+
+# Multiplies the map tiles by the cream of the page, so white paper turns
+# cream while water stays blue and parks stay green (a CSS filter can't do
+# that: sepia yellows everything). Used by handmade.css in light mode.
+FILTERS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="hm-cream" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0.968 0 0 0 0  0 0.948 0 0 0  0 0 0.9 0 0  0 0 0 1 0"/>
+  </filter>
+  <!-- CARTO's dark tiles at dusk: near-black land to spruce green, slate water
+       to dark lake teal, labels and roads left nearly neutral -->
+  <filter id="hm-dusk" color-interpolation-filters="sRGB">
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="0.9" intercept="0.035"/>
+      <feFuncG type="linear" slope="0.9" intercept="0.059"/>
+      <feFuncB type="linear" slope="1.05" intercept="0.008"/>
+    </feComponentTransfer>
+  </filter>
+  <!-- a slight tremble, so the metro lines look drawn by hand -->
+  <filter id="hm-wobble" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/>
+    <feDisplacementMap in="SourceGraphic" scale="3.2"/>
+  </filter>
+</svg>
+"""
+
+
+def bigger(match: re.Match) -> str:
+    size = float(match.group(2))
+    new = SIZES.get(size)
+    return f"{match.group(1)}{new:g}px" if new else match.group(0)
+
+
+def loosen(css: str) -> str:
+    css = re.sub(r"text-transform:\s*uppercase", "text-transform:none", css)
+    # Positive tracking only: the slight negative tightening on big figures stays.
+    css = re.sub(r"letter-spacing:\s*(?!-)\d*\.?\d+em", "letter-spacing:0", css)
+    css = re.sub(r"(font-size:\s*)(\d+(?:\.\d+)?)px", bigger, css)
+    css = re.sub(r"(font:\s*(?:\d{3}\s+|italic\s+)*)(\d+(?:\.\d+)?)px", bigger, css)
+    return css
+
+
+def build(src: str) -> str:
+    style = re.search(r"<style>(.*?)</style>", src, re.S)
+    if not style:
+        raise SystemExit("index.html has no <style> block")
+    out = src[:style.start()] + "<style>" + loosen(style.group(1)) + "</style>\n" \
+        + '<link rel="stylesheet" href="handmade/handmade.css">' + src[style.end():]
+
+    out, n = re.subn(r'<svg class="mark"[^>]*>.*?</svg>', NEST, out, count=1, flags=re.S)
+    if not n:
+        raise SystemExit("index.html has no logo (<svg class=\"mark\">) to replace")
+
+    # The device's own light/dark setting until a choice is saved.
+    out, n = re.subn(r"let currentTheme = 'dark';",
+                     "let currentTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';", out, count=1)
+    if not n:
+        raise SystemExit("index.html no longer starts the theme with `let currentTheme = 'dark';`")
+
+    # The map: CARTO's own dark tiles in dark mode (tinted green in
+    # handmade.css) rather than inverted light ones, whose edges show as a grid.
+    # Leaflet fills {style} from the function on every tile, and a theme switch
+    # redraws the layer.
+    for old, new in TILES.items():
+        if old not in out:
+            raise SystemExit(f"index.html changed where the map tiles are set up: {old[:50]}…")
+        out = out.replace(old, new, 1)
+
+    for old, new in RECASE.items():
+        out = out.replace(old, new)
+    out = out.replace("</body>", FILTERS + "</body>", 1)
+
+    # A preview: kept out of search results until it replaces the main page.
+    out = out.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+    return out
+
+
+if __name__ == "__main__":
+    OUT.write_text(build(SRC.read_text(encoding="utf-8")), encoding="utf-8")
+    print(f"built {OUT} from {SRC}")
