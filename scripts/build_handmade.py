@@ -8,8 +8,8 @@ feature added to index.html shows up in both without being written twice:
     sizes grow (they were only readable because they were spaced-out capitals);
   * handmade/handmade.css goes in after it, with the palettes (Äng, light, and
     Granskog, dark), the typefaces and the reshaped pieces;
-  * the logo becomes the hand-drawn nest, and the theme follows the device's
-    setting until you pick one.
+  * the logo becomes the hand-drawn nest, and the theme follows daylight
+    where the map is until you pick one (handmade/theme.js).
 
 Usage: python scripts/build_handmade.py [index.html] [new.html]
 The publish workflow runs it; run it locally to preview /new.html.
@@ -60,6 +60,8 @@ RECASE = {
     "tab_market: 'MARKNAD'": "tab_market: 'Marknad'",
     "t('new_badge', 'NEW')": "t('new_badge', 'new!')",
     "new_badge: 'NY',": "new_badge: 'ny!',",
+    "t('fp_btn', '▦ Floor plan')": "t('fp_btn', 'Floor plan')",
+    "fp_btn: '▦ Planritning'": "fp_btn: 'Planritning'",
 }
 
 TILES = {
@@ -67,8 +69,26 @@ TILES = {
         "window.hmBaseTiles = L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/{style}/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`, {\n"
         "    maxZoom: 18,\n"
         "    style: () => document.documentElement.getAttribute('data-theme') === 'light' ? 'voyager' : 'dark_all',",
-    "  restyleGroceries();\n}\n\nlet currentTheme":
-        "  restyleGroceries();\n  if (window.hmBaseTiles) window.hmBaseTiles.redraw();\n}\n\nlet currentTheme",
+}
+
+# The theme: by daylight unless you pick one (handmade/theme.js), and a theme
+# switch also redraws the map tiles, which differ between light and dark.
+THEME = {
+    "  document.getElementById('themeToggleLabel').textContent = light ? t('light', 'Light') : t('dark', 'Dark');\n"
+    "  restyleGroceries();\n}":
+        "  document.getElementById('themeToggleLabel').textContent = light ? t('light', 'Light') : t('dark', 'Dark');\n"
+        "  if (window.hmTheme) hmTheme.decorate(btn, light);\n"
+        "  restyleGroceries();\n"
+        "  if (window.hmBaseTiles) window.hmBaseTiles.redraw();\n}",
+    "let currentTheme = 'dark';\ntry {\n  const saved = localStorage.getItem('nastet-theme');\n"
+    "  if (saved === 'light' || saved === 'dark') currentTheme = saved;\n"
+    "} catch (e) { /* sandboxed preview — stay on the default */ }\napplyTheme(currentTheme);":
+        "// The saved choice, or daylight where the map is (handmade/theme.js).\n"
+        "let currentTheme = hmTheme.resolve();\napplyTheme(currentTheme);\n"
+        "hmTheme.watch(theme => { currentTheme = theme; applyTheme(theme); });",
+    "  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';\n  applyTheme(currentTheme);\n"
+    "  try { localStorage.setItem('nastet-theme', currentTheme); } catch (e) {}\n":
+        "  currentTheme = hmTheme.cycle(currentTheme);\n  applyTheme(currentTheme);\n",
 }
 
 # Multiplies the map tiles by the cream of the page, so white paper turns
@@ -102,7 +122,28 @@ def bigger(match: re.Match) -> str:
     return f"{match.group(1)}{new:g}px" if new else match.group(0)
 
 
+# Leftovers of the old look, made consistent wherever they are: square corners
+# become slightly uneven ones, hard offset shadows soft ones, and the yellow
+# hover and focus rings green.
+SOFTEN = [
+    (r"border-radius:0(?=[;}\s])", "border-radius:var(--wobbly-sm)"),
+    (r"box-shadow:\s*\d+px \d+px 0 color-mix\(in srgb, var\(--bg\) \d+%, transparent\)",
+     "box-shadow:0 1px 1px var(--shadow), 2px 8px 18px -8px var(--shadow)"),
+    (r"outline:(\d+(?:\.\d+)?px) solid var\(--ochre\)", r"outline:\1 solid var(--leaf)"),
+    (r"outline-color:var\(--ochre\)", "outline-color:var(--leaf)"),
+    (r"border-color:var\(--ochre\)", "border-color:var(--leaf)"),
+    (r"inset 2px 0 0 var\(--ochre\)", "inset 2px 0 0 var(--leaf)"),
+    (r"border-bottom-color:var\(--ochre\)", "border-bottom-color:var(--leaf)"),
+    (r"border:1px solid var\(--ochre\)", "border:1px solid var(--leaf)"),
+    # The ring on a pin with something new pops in green, as it then stays.
+    (r"0 0 0 2px var\(--ochre\)", "0 0 0 2px var(--spring)"),
+    (r"color-mix\(in srgb, var\(--ochre\) 60%, transparent\)", "color-mix(in srgb, var(--spring) 60%, transparent)"),
+]
+
+
 def loosen(css: str) -> str:
+    for pattern, new in SOFTEN:
+        css = re.sub(pattern, new, css)
     css = re.sub(r"text-transform:\s*uppercase", "text-transform:none", css)
     # Positive tracking only: the slight negative tightening on big figures stays.
     css = re.sub(r"letter-spacing:\s*(?!-)\d*\.?\d+em", "letter-spacing:0", css)
@@ -116,25 +157,19 @@ def build(src: str) -> str:
     if not style:
         raise SystemExit("index.html has no <style> block")
     out = src[:style.start()] + "<style>" + loosen(style.group(1)) + "</style>\n" \
-        + '<link rel="stylesheet" href="handmade/handmade.css">' + src[style.end():]
+        + '<link rel="stylesheet" href="handmade/handmade.css">\n' \
+        + '<script src="handmade/theme.js"></script>' + src[style.end():]
 
     out, n = re.subn(r'<svg class="mark"[^>]*>.*?</svg>', NEST, out, count=1, flags=re.S)
     if not n:
         raise SystemExit("index.html has no logo (<svg class=\"mark\">) to replace")
 
-    # The device's own light/dark setting until a choice is saved.
-    out, n = re.subn(r"let currentTheme = 'dark';",
-                     "let currentTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';", out, count=1)
-    if not n:
-        raise SystemExit("index.html no longer starts the theme with `let currentTheme = 'dark';`")
-
     # The map: CARTO's own dark tiles in dark mode (tinted green in
     # handmade.css) rather than inverted light ones, whose edges show as a grid.
-    # Leaflet fills {style} from the function on every tile, and a theme switch
-    # redraws the layer.
-    for old, new in TILES.items():
-        if old not in out:
-            raise SystemExit(f"index.html changed where the map tiles are set up: {old[:50]}…")
+    # Leaflet fills {style} from the function on every tile. Then the theme.
+    for old, new in [*TILES.items(), *THEME.items()]:
+        if out.count(old) != 1:
+            raise SystemExit(f"index.html changed where the map tiles or the theme are set up: {old[:60]}…")
         out = out.replace(old, new, 1)
 
     for old, new in RECASE.items():

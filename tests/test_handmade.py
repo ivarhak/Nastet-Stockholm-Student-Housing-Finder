@@ -14,7 +14,10 @@ def test_builds_from_the_real_page():
     out = bh.build((ROOT / "index.html").read_text(encoding="utf-8"))
     assert '<link rel="stylesheet" href="handmade/handmade.css">' in out
     assert 'class="mark nest"' in out
-    assert "prefers-color-scheme: dark" in out
+    assert '<script src="handmade/theme.js"></script>' in out
+    assert "let currentTheme = hmTheme.resolve();" in out and "hmTheme.cycle(currentTheme)" in out
+    assert "hmTheme.decorate(btn, light)" in out
+    assert "localStorage.setItem('nastet-theme', currentTheme)" not in out   # theme.js saves the mode
     assert 'id="hm-cream"' in out and 'id="hm-wobble"' in out and 'id="hm-dusk"' in out
     assert "rastertiles/{style}/" in out and "hmBaseTiles.redraw()" in out
     assert '<meta name="robots" content="noindex">' in out
@@ -30,6 +33,8 @@ def test_loosen_keeps_tight_figures_and_grows_small_labels():
     assert "letter-spacing:0;" in css and "letter-spacing:-0.03em" in css
     assert "font-size:50px" in css and "font-size:11.5px" in css
     assert "uppercase" not in css
+    soft = bh.loosen(".x{border-radius:0;outline:2px solid var(--ochre)}.y{box-shadow:4px 4px 0 color-mix(in srgb, var(--bg) 70%, transparent)}")
+    assert "border-radius:var(--wobbly-sm)" in soft and "solid var(--leaf)" in soft and "var(--shadow)" in soft
 
 
 def test_assets_exist():
