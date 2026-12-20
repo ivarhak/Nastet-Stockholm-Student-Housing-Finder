@@ -1177,13 +1177,13 @@
  },
  "2026-12-20": {
   "Bostadsförmedlingen": {
-   "available": 83,
+   "available": 65,
    "median_leader_days": null,
-   "median_rent_sqm": 276.8,
+   "median_rent_sqm": 291.5,
    "new": 0
   },
   "Bostadsförmedlingen (ungdom)": {
-   "available": 45,
+   "available": 39,
    "median_leader_days": null,
    "median_rent_sqm": 243.3,
    "new": 0
@@ -1196,7 +1196,7 @@
   },
   "SSSB": {
    "available": 49,
-   "median_leader_days": 461,
+   "median_leader_days": 462,
    "median_rent_sqm": 262.4,
    "new": 0
   }
