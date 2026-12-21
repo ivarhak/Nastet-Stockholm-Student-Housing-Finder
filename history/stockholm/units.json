@@ -7705,6 +7705,8 @@
  ],
  "SBS Student:apt:Nekvägen 41 lgh 1306": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": null,
    "first_seen": "2026-12-12T19:20:46.444618+00:00",
    "id": "sbs-27979"
   }
@@ -7747,6 +7749,8 @@
  ],
  "sssb-Apeln-Apelbergsgatan 54-1304": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 1459,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Apeln-Apelbergsgatan 54-1304"
   }
@@ -7803,6 +7807,12 @@
    "id": "sssb-Birka-Simrishamnsvägen 15-1309"
   }
  ],
+ "sssb-Birka-Simrishamnsvägen 15-1403": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Birka-Simrishamnsvägen 15-1403"
+  }
+ ],
  "sssb-Birka-Simrishamnsvägen 15-1408": [
   {
    "closed_at": "2026-10-22T08:19:16.433957+00:00",
@@ -7837,10 +7847,16 @@
    "final_days": 60,
    "first_seen": "2026-12-14T15:18:30.961766+00:00",
    "id": "sssb-Birka-Simrishamnsvägen 15-1506"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Birka-Simrishamnsvägen 15-1506"
   }
  ],
  "sssb-Birka-Simrishamnsvägen 15-1608": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 517,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Birka-Simrishamnsvägen 15-1608"
   }
@@ -7887,12 +7903,24 @@
    "final_days": 368,
    "first_seen": "2026-12-14T15:18:30.961766+00:00",
    "id": "sssb-Birka-Understensvägen 20-1003"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Birka-Understensvägen 20-1003"
   }
  ],
  "sssb-Birka-Understensvägen 20-1011": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 517,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Birka-Understensvägen 20-1011"
+  }
+ ],
+ "sssb-Birka-Understensvägen 20-1101": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Birka-Understensvägen 20-1101"
   }
  ],
  "sssb-Birka-Understensvägen 20-1111": [
@@ -7957,6 +7985,12 @@
    "id": "sssb-Domus-Körsbärsvägen 3-1305"
   }
  ],
+ "sssb-Domus-Körsbärsvägen 3-1307": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Domus-Körsbärsvägen 3-1307"
+  }
+ ],
  "sssb-Domus-Körsbärsvägen 5-1208": [
   {
    "closed_at": "2026-12-07T15:19:59.362042+00:00",
@@ -7981,6 +8015,12 @@
    "id": "sssb-Domus-Körsbärsvägen 5-1510"
   }
  ],
+ "sssb-Embla-Hammarby Allé 78 C-1005": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Embla-Hammarby Allé 78 C-1005"
+  }
+ ],
  "sssb-Embla-Maltgatan 12-1104": [
   {
    "closed_at": "2026-12-07T15:19:59.362042+00:00",
@@ -7991,6 +8031,8 @@
  ],
  "sssb-Embla-Maltgatan 12-1115": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 498,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Embla-Maltgatan 12-1115"
   }
@@ -8045,6 +8087,8 @@
  ],
  "sssb-Embla-Maltgatan 4-1506": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 572,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Embla-Maltgatan 4-1506"
   }
@@ -8063,6 +8107,12 @@
    "final_days": 537,
    "first_seen": "2026-11-02T15:19:01.962740+00:00",
    "id": "sssb-Embla-Maltgatan 4-1515"
+  }
+ ],
+ "sssb-Embla-Maltgatan 4-1517": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Embla-Maltgatan 4-1517"
   }
  ],
  "sssb-Embla-Maltgatan 8-1104": [
@@ -8103,6 +8153,12 @@
    "final_days": 532,
    "first_seen": "2026-12-10T09:19:03.129362+00:00",
    "id": "sssb-Embla-Maltgatan 8-1309"
+  }
+ ],
+ "sssb-Embla-Maltgatan 8-1404": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Embla-Maltgatan 8-1404"
   }
  ],
  "sssb-Embla-Maltgatan 8-1503": [
@@ -8197,6 +8253,12 @@
    "id": "sssb-Forum-Körsbärsvägen 4 B-1116"
   }
  ],
+ "sssb-Forum-Körsbärsvägen 4 B-1201": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Forum-Körsbärsvägen 4 B-1201"
+  }
+ ],
  "sssb-Forum-Körsbärsvägen 4 B-1217": [
   {
    "closed_at": "2026-10-29T09:18:58.473728+00:00",
@@ -8219,6 +8281,12 @@
    "final_days": 125,
    "first_seen": "2026-11-09T10:19:11.898463+00:00",
    "id": "sssb-Forum-Körsbärsvägen 4 B-1302"
+  }
+ ],
+ "sssb-Forum-Körsbärsvägen 4 B-1313": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Forum-Körsbärsvägen 4 B-1313"
   }
  ],
  "sssb-Forum-Körsbärsvägen 4 B-1403": [
@@ -8257,6 +8325,12 @@
    "final_days": 508,
    "first_seen": "2026-11-26T09:18:37.143143+00:00",
    "id": "sssb-Forum-Körsbärsvägen 4 C-1019"
+  }
+ ],
+ "sssb-Forum-Körsbärsvägen 4 C-1104": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Forum-Körsbärsvägen 4 C-1104"
   }
  ],
  "sssb-Forum-Körsbärsvägen 4 C-1113": [
@@ -8321,8 +8395,16 @@
  ],
  "sssb-Forum-Körsbärsvägen 4 C-1501": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 571,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Forum-Körsbärsvägen 4 C-1501"
+  }
+ ],
+ "sssb-Forum-Körsbärsvägen 4 C-1502": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Forum-Körsbärsvägen 4 C-1502"
   }
  ],
  "sssb-Forum-Körsbärsvägen 4 C-1506": [
@@ -8357,8 +8439,16 @@
    "id": "sssb-Frösunda-Gustav III:s Boulevard 2-1503"
   }
  ],
+ "sssb-Frösunda-Gustav III:s Boulevard 4-1205": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Frösunda-Gustav III:s Boulevard 4-1205"
+  }
+ ],
  "sssb-Frösunda-Gustav III:s Boulevard 4-1311": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 929,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Frösunda-Gustav III:s Boulevard 4-1311"
   }
@@ -8419,8 +8509,16 @@
  ],
  "sssb-Fyrtalet-Värtavägen 66-1205": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 571,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Fyrtalet-Värtavägen 66-1205"
+  }
+ ],
+ "sssb-Fyrtalet-Värtavägen 66-1207": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Fyrtalet-Värtavägen 66-1207"
   }
  ],
  "sssb-Fyrtalet-Värtavägen 66-1214": [
@@ -8557,6 +8655,12 @@
    "id": "sssb-Hugin & Munin-Öregrundsgatan 9-1407"
   }
  ],
+ "sssb-Hugin & Munin-Öregrundsgatan 9-1707": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Hugin & Munin-Öregrundsgatan 9-1707"
+  }
+ ],
  "sssb-Hugin & Munin-Öregrundsgatan 9-1901": [
   {
    "closed_at": "2026-11-05T09:19:14.983131+00:00",
@@ -8667,6 +8771,8 @@
  ],
  "sssb-Idun-Norra Stationsgatan 99-1283": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 677,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Idun-Norra Stationsgatan 99-1283"
   }
@@ -8681,6 +8787,8 @@
  ],
  "sssb-Idun-Norra Stationsgatan 99-1339": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 931,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Idun-Norra Stationsgatan 99-1339"
   }
@@ -8715,6 +8823,12 @@
    "final_days": 618,
    "first_seen": "2026-10-26T15:19:14.455882+00:00",
    "id": "sssb-Idun-Norra Stationsgatan 99-1369"
+  }
+ ],
+ "sssb-Idun-Norra Stationsgatan 99-1378": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Idun-Norra Stationsgatan 99-1378"
   }
  ],
  "sssb-Idun-Norra Stationsgatan 99-1402": [
@@ -8853,6 +8967,8 @@
  ],
  "sssb-Idun-Norra Stationsgatan 99-1774": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 1012,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Idun-Norra Stationsgatan 99-1774"
   }
@@ -8877,6 +8993,12 @@
    "final_days": 1968,
    "first_seen": "2026-10-19T14:02:47.569899+00:00",
    "id": "sssb-Idun-Norra Stationsgatan 99-1779"
+  }
+ ],
+ "sssb-Idun-Norra Stationsgatan 99-1785": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Idun-Norra Stationsgatan 99-1785"
   }
  ],
  "sssb-Jerum-Studentbacken 21-1008": [
@@ -8977,6 +9099,8 @@
  ],
  "sssb-Jerum-Studentbacken 21-1304": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 211,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Jerum-Studentbacken 21-1304"
   }
@@ -9039,6 +9163,12 @@
    "final_days": 176,
    "first_seen": "2026-11-16T16:19:42.647371+00:00",
    "id": "sssb-Jerum-Studentbacken 21-1412"
+  }
+ ],
+ "sssb-Jerum-Studentbacken 21-1417": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Jerum-Studentbacken 21-1417"
   }
  ],
  "sssb-Jerum-Studentbacken 21-1509": [
@@ -9105,6 +9235,12 @@
    "id": "sssb-Jerum-Studentbacken 23-1016"
   }
  ],
+ "sssb-Jerum-Studentbacken 23-1113": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Jerum-Studentbacken 23-1113"
+  }
+ ],
  "sssb-Jerum-Studentbacken 23-1114": [
   {
    "closed_at": "2026-10-19T14:02:47.569899+00:00",
@@ -9131,6 +9267,8 @@
  ],
  "sssb-Jerum-Studentbacken 23-1307": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 148,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Jerum-Studentbacken 23-1307"
   }
@@ -9175,6 +9313,8 @@
  ],
  "sssb-Jerum-Studentbacken 23-1609": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 192,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Jerum-Studentbacken 23-1609"
   }
@@ -9187,12 +9327,24 @@
    "id": "sssb-Jerum-Studentbacken 23-1610"
   }
  ],
+ "sssb-Jerum-Studentbacken 23-1613": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Jerum-Studentbacken 23-1613"
+  }
+ ],
  "sssb-Jerum-Studentbacken 23-1701": [
   {
    "closed_at": "2026-10-29T09:18:58.473728+00:00",
    "final_days": 167,
    "first_seen": "2026-10-26T15:19:14.455882+00:00",
    "id": "sssb-Jerum-Studentbacken 23-1701"
+  }
+ ],
+ "sssb-Jerum-Studentbacken 25-1004": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Jerum-Studentbacken 25-1004"
   }
  ],
  "sssb-Jerum-Studentbacken 25-1015": [
@@ -9213,6 +9365,8 @@
  ],
  "sssb-Jerum-Studentbacken 25-1109": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 148,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Jerum-Studentbacken 25-1109"
   }
@@ -9289,8 +9443,16 @@
    "id": "sssb-Jerum-Studentbacken 25-1515"
   }
  ],
+ "sssb-Jerum-Studentbacken 25-1607": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Jerum-Studentbacken 25-1607"
+  }
+ ],
  "sssb-Jerum-Studentbacken 25-1704": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 192,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Jerum-Studentbacken 25-1704"
   }
@@ -9385,12 +9547,24 @@
    "id": "sssb-Kungshamra-Kungshamra 11-1208"
   }
  ],
+ "sssb-Kungshamra-Kungshamra 11-1210": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 11-1210"
+  }
+ ],
  "sssb-Kungshamra-Kungshamra 11-1215": [
   {
    "closed_at": "2026-12-17T09:18:38.138900+00:00",
    "final_days": 459,
    "first_seen": "2026-12-14T15:18:30.961766+00:00",
    "id": "sssb-Kungshamra-Kungshamra 11-1215"
+  }
+ ],
+ "sssb-Kungshamra-Kungshamra 11-1216": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 11-1216"
   }
  ],
  "sssb-Kungshamra-Kungshamra 11-1220": [
@@ -9413,6 +9587,12 @@
    "final_days": 448,
    "first_seen": "2026-12-10T09:19:03.129362+00:00",
    "id": "sssb-Kungshamra-Kungshamra 11-1314"
+  }
+ ],
+ "sssb-Kungshamra-Kungshamra 11-1320": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 11-1320"
   }
  ],
  "sssb-Kungshamra-Kungshamra 12 A-1101": [
@@ -9471,8 +9651,16 @@
    "id": "sssb-Kungshamra-Kungshamra 16 B-1002"
   }
  ],
+ "sssb-Kungshamra-Kungshamra 2-1207": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 2-1207"
+  }
+ ],
  "sssb-Kungshamra-Kungshamra 2-1312": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 650,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Kungshamra-Kungshamra 2-1312"
   }
@@ -9487,8 +9675,16 @@
  ],
  "sssb-Kungshamra-Kungshamra 21-1015": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 146,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Kungshamra-Kungshamra 21-1015"
+  }
+ ],
+ "sssb-Kungshamra-Kungshamra 21-1018": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 21-1018"
   }
  ],
  "sssb-Kungshamra-Kungshamra 21-1124": [
@@ -9523,6 +9719,8 @@
    "id": "sssb-Kungshamra-Kungshamra 22 A-1101"
   },
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 1273,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Kungshamra-Kungshamra 22 A-1101"
   }
@@ -9563,6 +9761,12 @@
    "final_days": 413,
    "first_seen": "2026-10-22T08:19:16.433957+00:00",
    "id": "sssb-Kungshamra-Kungshamra 25 B-1001"
+  }
+ ],
+ "sssb-Kungshamra-Kungshamra 26 A-1102": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 26 A-1102"
   }
  ],
  "sssb-Kungshamra-Kungshamra 3-1024": [
@@ -9655,6 +9859,8 @@
  ],
  "sssb-Kungshamra-Kungshamra 3-1231": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 858,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Kungshamra-Kungshamra 3-1231"
   }
@@ -9807,6 +10013,18 @@
    "id": "sssb-Kungshamra-Kungshamra 48-1105"
   }
  ],
+ "sssb-Kungshamra-Kungshamra 51-1007": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 51-1007"
+  }
+ ],
+ "sssb-Kungshamra-Kungshamra 51-1010": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 51-1010"
+  }
+ ],
  "sssb-Kungshamra-Kungshamra 51-1011": [
   {
    "closed_at": "2026-11-26T09:18:37.143143+00:00",
@@ -9826,6 +10044,10 @@
    "closed_at": "2026-12-17T09:18:38.138900+00:00",
    "final_days": 85,
    "first_seen": "2026-12-14T15:18:30.961766+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 51-1020"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
    "id": "sssb-Kungshamra-Kungshamra 51-1020"
   }
  ],
@@ -9851,6 +10073,12 @@
    "id": "sssb-Kungshamra-Kungshamra 51-1119"
   }
  ],
+ "sssb-Kungshamra-Kungshamra 51-1123": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 51-1123"
+  }
+ ],
  "sssb-Kungshamra-Kungshamra 51-1208": [
   {
    "closed_at": "2026-12-17T09:18:38.138900+00:00",
@@ -9867,8 +10095,22 @@
    "id": "sssb-Kungshamra-Kungshamra 51-1209"
   }
  ],
+ "sssb-Kungshamra-Kungshamra 51-1214": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 51-1214"
+  }
+ ],
+ "sssb-Kungshamra-Kungshamra 51-1221": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 51-1221"
+  }
+ ],
  "sssb-Kungshamra-Kungshamra 53 B-1002": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 650,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Kungshamra-Kungshamra 53 B-1002"
   }
@@ -9909,12 +10151,24 @@
    "id": "sssb-Kungshamra-Kungshamra 62 B-1102"
   }
  ],
+ "sssb-Kungshamra-Kungshamra 73 A-1001": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 73 A-1001"
+  }
+ ],
  "sssb-Kungshamra-Kungshamra 74 A-1101": [
   {
    "closed_at": "2026-12-07T15:19:59.362042+00:00",
    "final_days": 1273,
    "first_seen": "2026-12-03T09:18:44.658400+00:00",
    "id": "sssb-Kungshamra-Kungshamra 74 A-1101"
+  }
+ ],
+ "sssb-Kungshamra-Kungshamra 81-1104": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 81-1104"
   }
  ],
  "sssb-Kungshamra-Kungshamra 81-1202": [
@@ -9951,6 +10205,8 @@
  ],
  "sssb-Kungshamra-Kungshamra 81-1320": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 757,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Kungshamra-Kungshamra 81-1320"
   }
@@ -9977,6 +10233,12 @@
    "id": "sssb-Kungshamra-Kungshamra 82-1215"
   }
  ],
+ "sssb-Kungshamra-Kungshamra 82-1222": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 82-1222"
+  }
+ ],
  "sssb-Kungshamra-Kungshamra 82-1224": [
   {
    "closed_at": "2026-10-19T14:02:47.569899+00:00",
@@ -9987,8 +10249,16 @@
  ],
  "sssb-Kungshamra-Kungshamra 82-1314": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 1234,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Kungshamra-Kungshamra 82-1314"
+  }
+ ],
+ "sssb-Kungshamra-Kungshamra 83-1002": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Kungshamra-Kungshamra 83-1002"
   }
  ],
  "sssb-Kungshamra-Kungshamra 83-1009": [
@@ -10059,6 +10329,12 @@
    "id": "sssb-Kurland-Kammakargatan 36 B-1302"
   }
  ],
+ "sssb-Lappkärrsberget-Amanuensvägen 1-1002": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Amanuensvägen 1-1002"
+  }
+ ],
  "sssb-Lappkärrsberget-Amanuensvägen 1-1007": [
   {
    "closed_at": "2026-12-10T09:19:03.129362+00:00",
@@ -10072,6 +10348,10 @@
    "closed_at": "2026-12-17T09:18:38.138900+00:00",
    "final_days": 172,
    "first_seen": "2026-12-14T15:18:30.961766+00:00",
+   "id": "sssb-Lappkärrsberget-Amanuensvägen 1-1102"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
    "id": "sssb-Lappkärrsberget-Amanuensvägen 1-1102"
   }
  ],
@@ -10113,6 +10393,8 @@
  ],
  "sssb-Lappkärrsberget-Amanuensvägen 12-1007": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 140,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Amanuensvägen 12-1007"
   }
@@ -10155,6 +10437,12 @@
    "final_days": 464,
    "first_seen": "2026-12-10T09:19:03.129362+00:00",
    "id": "sssb-Lappkärrsberget-Amanuensvägen 2-1210"
+  }
+ ],
+ "sssb-Lappkärrsberget-Amanuensvägen 2-1303": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Amanuensvägen 2-1303"
   }
  ],
  "sssb-Lappkärrsberget-Amanuensvägen 2-1313": [
@@ -10211,6 +10499,10 @@
    "final_days": 464,
    "first_seen": "2026-12-10T09:19:03.129362+00:00",
    "id": "sssb-Lappkärrsberget-Amanuensvägen 5-1309"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Amanuensvägen 5-1309"
   }
  ],
  "sssb-Lappkärrsberget-Amanuensvägen 6-1005": [
@@ -10247,8 +10539,16 @@
  ],
  "sssb-Lappkärrsberget-Amanuensvägen 8-1210": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 152,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Amanuensvägen 8-1210"
+  }
+ ],
+ "sssb-Lappkärrsberget-Forskarbacken 1-1102": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Forskarbacken 1-1102"
   }
  ],
  "sssb-Lappkärrsberget-Forskarbacken 1-1111": [
@@ -10305,6 +10605,12 @@
    "final_days": 537,
    "first_seen": "2026-12-03T09:18:44.658400+00:00",
    "id": "sssb-Lappkärrsberget-Forskarbacken 11-1402"
+  }
+ ],
+ "sssb-Lappkärrsberget-Forskarbacken 11-1414": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Forskarbacken 11-1414"
   }
  ],
  "sssb-Lappkärrsberget-Forskarbacken 11-1604": [
@@ -10377,6 +10683,8 @@
  ],
  "sssb-Lappkärrsberget-Forskarbacken 15-1412": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 357,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Forskarbacken 15-1412"
   }
@@ -10413,6 +10721,8 @@
  ],
  "sssb-Lappkärrsberget-Forskarbacken 17-1505": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 205,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Forskarbacken 17-1505"
   }
@@ -10429,6 +10739,12 @@
    "final_days": 878,
    "first_seen": "2026-11-30T15:18:14.975151+00:00",
    "id": "sssb-Lappkärrsberget-Forskarbacken 17-1601"
+  }
+ ],
+ "sssb-Lappkärrsberget-Forskarbacken 19-1106": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Forskarbacken 19-1106"
   }
  ],
  "sssb-Lappkärrsberget-Forskarbacken 19-1212": [
@@ -10469,6 +10785,8 @@
  ],
  "sssb-Lappkärrsberget-Forskarbacken 21-1006": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 152,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Forskarbacken 21-1006"
   }
@@ -10489,6 +10807,12 @@
    "id": "sssb-Lappkärrsberget-Forskarbacken 21-1103"
   }
  ],
+ "sssb-Lappkärrsberget-Forskarbacken 21-1201": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Forskarbacken 21-1201"
+  }
+ ],
  "sssb-Lappkärrsberget-Forskarbacken 21-1210": [
   {
    "closed_at": "2026-10-26T15:19:14.455882+00:00",
@@ -10499,6 +10823,8 @@
  ],
  "sssb-Lappkärrsberget-Forskarbacken 21-1308": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 287,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Forskarbacken 21-1308"
   }
@@ -10524,6 +10850,10 @@
    "closed_at": "2026-12-17T09:18:38.138900+00:00",
    "final_days": 139,
    "first_seen": "2026-12-14T15:18:30.961766+00:00",
+   "id": "sssb-Lappkärrsberget-Forskarbacken 3-0909"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
    "id": "sssb-Lappkärrsberget-Forskarbacken 3-0909"
   }
  ],
@@ -10557,6 +10887,10 @@
    "final_days": 634,
    "first_seen": "2026-12-07T15:19:59.362042+00:00",
    "id": "sssb-Lappkärrsberget-Forskarbacken 3-1316"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Forskarbacken 3-1316"
   }
  ],
  "sssb-Lappkärrsberget-Forskarbacken 4-1005": [
@@ -10583,6 +10917,12 @@
    "id": "sssb-Lappkärrsberget-Forskarbacken 5-1205"
   }
  ],
+ "sssb-Lappkärrsberget-Forskarbacken 5-1312": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Forskarbacken 5-1312"
+  }
+ ],
  "sssb-Lappkärrsberget-Forskarbacken 6-1004": [
   {
    "closed_at": "2026-10-15T14:19:37.813555+00:00",
@@ -10597,6 +10937,10 @@
    "final_days": 197,
    "first_seen": "2026-12-10T09:19:03.129362+00:00",
    "id": "sssb-Lappkärrsberget-Forskarbacken 6-1209"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Forskarbacken 6-1209"
   }
  ],
  "sssb-Lappkärrsberget-Forskarbacken 6-1210": [
@@ -10605,6 +10949,12 @@
    "final_days": 252,
    "first_seen": "2026-11-19T09:20:04.476453+00:00",
    "id": "sssb-Lappkärrsberget-Forskarbacken 6-1210"
+  }
+ ],
+ "sssb-Lappkärrsberget-Forskarbacken 6-1308": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Forskarbacken 6-1308"
   }
  ],
  "sssb-Lappkärrsberget-Forskarbacken 7-1108": [
@@ -10637,6 +10987,12 @@
    "final_days": 521,
    "first_seen": "2026-10-22T08:19:16.433957+00:00",
    "id": "sssb-Lappkärrsberget-Forskarbacken 9-1103"
+  }
+ ],
+ "sssb-Lappkärrsberget-Forskarbacken 9-1305": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Forskarbacken 9-1305"
   }
  ],
  "sssb-Lappkärrsberget-Forskarbacken 9-1411": [
@@ -10675,6 +11031,10 @@
    "final_days": 1273,
    "first_seen": "2026-12-03T09:18:44.658400+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 10-0913"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 10-0913"
   }
  ],
  "sssb-Lappkärrsberget-Professorsslingan 10-0917": [
@@ -10683,6 +11043,12 @@
    "final_days": 513,
    "first_seen": "2026-11-30T15:18:14.975151+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 10-0917"
+  }
+ ],
+ "sssb-Lappkärrsberget-Professorsslingan 10-1002": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 10-1002"
   }
  ],
  "sssb-Lappkärrsberget-Professorsslingan 10-1026": [
@@ -10719,8 +11085,16 @@
  ],
  "sssb-Lappkärrsberget-Professorsslingan 10-1318": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 1303,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 10-1318"
+  }
+ ],
+ "sssb-Lappkärrsberget-Professorsslingan 10-1323": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 10-1323"
   }
  ],
  "sssb-Lappkärrsberget-Professorsslingan 10-1334": [
@@ -10729,6 +11103,12 @@
    "final_days": 832,
    "first_seen": "2026-11-02T15:19:01.962740+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 10-1334"
+  }
+ ],
+ "sssb-Lappkärrsberget-Professorsslingan 11-1207": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 11-1207"
   }
  ],
  "sssb-Lappkärrsberget-Professorsslingan 13-1102": [
@@ -10797,6 +11177,8 @@
  ],
  "sssb-Lappkärrsberget-Professorsslingan 19-1205": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 287,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 19-1205"
   }
@@ -10811,6 +11193,8 @@
  ],
  "sssb-Lappkärrsberget-Professorsslingan 25-1003": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 236,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 25-1003"
   }
@@ -10879,6 +11263,8 @@
  ],
  "sssb-Lappkärrsberget-Professorsslingan 33-1704": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 1323,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 33-1704"
   }
@@ -11001,6 +11387,8 @@
  ],
  "sssb-Lappkärrsberget-Professorsslingan 43-1203": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 1285,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 43-1203"
   }
@@ -11011,6 +11399,12 @@
    "final_days": 977,
    "first_seen": "2026-10-22T08:19:16.433957+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 43-1504"
+  }
+ ],
+ "sssb-Lappkärrsberget-Professorsslingan 43-1604": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 43-1604"
   }
  ],
  "sssb-Lappkärrsberget-Professorsslingan 43-1702": [
@@ -11089,6 +11483,10 @@
    "final_days": 422,
    "first_seen": "2026-12-14T15:18:30.961766+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 47-1602"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 47-1602"
   }
  ],
  "sssb-Lappkärrsberget-Professorsslingan 47-1605": [
@@ -11117,11 +11515,21 @@
    "id": "sssb-Lappkärrsberget-Professorsslingan 47-1605"
   }
  ],
+ "sssb-Lappkärrsberget-Professorsslingan 47-1804": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 47-1804"
+  }
+ ],
  "sssb-Lappkärrsberget-Professorsslingan 47-1901": [
   {
    "closed_at": "2026-12-14T15:18:30.961766+00:00",
    "final_days": 174,
    "first_seen": "2026-12-10T09:19:03.129362+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 47-1901"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 47-1901"
   }
  ],
@@ -11165,6 +11573,12 @@
    "id": "sssb-Lappkärrsberget-Professorsslingan 49-1305"
   }
  ],
+ "sssb-Lappkärrsberget-Professorsslingan 49-1405": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 49-1405"
+  }
+ ],
  "sssb-Lappkärrsberget-Professorsslingan 49-1507": [
   {
    "closed_at": "2026-10-12T14:18:15.110068+00:00",
@@ -11189,6 +11603,8 @@
  ],
  "sssb-Lappkärrsberget-Professorsslingan 49-1607": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 218,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 49-1607"
   }
@@ -11255,6 +11671,8 @@
  ],
  "sssb-Lappkärrsberget-Professorsslingan 51-1303": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 218,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 51-1303"
   }
@@ -11289,6 +11707,12 @@
    "final_days": 149,
    "first_seen": "2026-10-22T08:19:16.433957+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 51-1603"
+  }
+ ],
+ "sssb-Lappkärrsberget-Professorsslingan 51-1607": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 51-1607"
   }
  ],
  "sssb-Lappkärrsberget-Professorsslingan 51-1705": [
@@ -11499,6 +11923,8 @@
  ],
  "sssb-Lappkärrsberget-Professorsslingan 57-1207": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 152,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 57-1207"
   }
@@ -11519,6 +11945,12 @@
    "id": "sssb-Lappkärrsberget-Professorsslingan 57-1310"
   }
  ],
+ "sssb-Lappkärrsberget-Professorsslingan 57-1409": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 57-1409"
+  }
+ ],
  "sssb-Lappkärrsberget-Professorsslingan 57-1510": [
   {
    "closed_at": "2026-11-19T09:20:04.476453+00:00",
@@ -11535,6 +11967,8 @@
  ],
  "sssb-Lappkärrsberget-Professorsslingan 61-1001": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 80,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 61-1001"
   }
@@ -11566,6 +12000,10 @@
    "closed_at": "2026-11-12T09:19:41.255372+00:00",
    "final_days": 86,
    "first_seen": "2026-11-09T15:18:10.991503+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 61-1309"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 61-1309"
   }
  ],
@@ -11619,6 +12057,12 @@
    "final_days": 360,
    "first_seen": "2026-11-05T09:19:14.983131+00:00",
    "id": "sssb-Lappkärrsberget-Professorsslingan 65-1211"
+  }
+ ],
+ "sssb-Lappkärrsberget-Professorsslingan 65-1306": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Lappkärrsberget-Professorsslingan 65-1306"
   }
  ],
  "sssb-Lappkärrsberget-Professorsslingan 65-1401": [
@@ -11835,12 +12279,16 @@
  ],
  "sssb-Mjölner-Löjtnantsgatan 15-1204": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 1768,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Mjölner-Löjtnantsgatan 15-1204"
   }
  ],
  "sssb-Nyponet-Körsbärsvägen 9-1002": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 1578,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Nyponet-Körsbärsvägen 9-1002"
   }
@@ -11989,6 +12437,8 @@
  ],
  "sssb-Pax-Emmylundsvägen 1-1205": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 143,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Pax-Emmylundsvägen 1-1205"
   }
@@ -12001,8 +12451,16 @@
    "id": "sssb-Pax-Emmylundsvägen 1-1216"
   }
  ],
+ "sssb-Pax-Emmylundsvägen 1-1404": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Pax-Emmylundsvägen 1-1404"
+  }
+ ],
  "sssb-Pax-Emmylundsvägen 1-1413": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 193,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Pax-Emmylundsvägen 1-1413"
   }
@@ -12029,6 +12487,12 @@
    "final_days": 685,
    "first_seen": "2026-10-12T14:18:15.110068+00:00",
    "id": "sssb-Pax-Emmylundsvägen 1-1519"
+  }
+ ],
+ "sssb-Pax-Emmylundsvägen 1-1615": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Pax-Emmylundsvägen 1-1615"
   }
  ],
  "sssb-Pax-Emmylundsvägen 1-1617": [
@@ -12071,8 +12535,16 @@
    "id": "sssb-Pax-Emmylundsvägen 1-1806"
   },
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 563,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Pax-Emmylundsvägen 1-1806"
+  }
+ ],
+ "sssb-Pax-Emmylundsvägen 1-1904": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Pax-Emmylundsvägen 1-1904"
   }
  ],
  "sssb-Pax-Emmylundsvägen 1-1915": [
@@ -12107,6 +12579,12 @@
    "id": "sssb-Pax-Emmylundsvägen 3-1105"
   }
  ],
+ "sssb-Pax-Emmylundsvägen 3-1201": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Pax-Emmylundsvägen 3-1201"
+  }
+ ],
  "sssb-Pax-Emmylundsvägen 3-1311": [
   {
    "closed_at": "2026-10-12T14:18:15.110068+00:00",
@@ -12129,6 +12607,12 @@
    "final_days": 203,
    "first_seen": "2026-12-03T09:18:44.658400+00:00",
    "id": "sssb-Pax-Emmylundsvägen 3-1401"
+  }
+ ],
+ "sssb-Pax-Emmylundsvägen 3-1512": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Pax-Emmylundsvägen 3-1512"
   }
  ],
  "sssb-Pax-Emmylundsvägen 3-1519": [
@@ -12157,8 +12641,16 @@
  ],
  "sssb-Pax-Emmylundsvägen 3-1810": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 193,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Pax-Emmylundsvägen 3-1810"
+  }
+ ],
+ "sssb-Pax-Emmylundsvägen 3-1910": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Pax-Emmylundsvägen 3-1910"
   }
  ],
  "sssb-Pax-Emmylundsvägen 3-1915": [
@@ -12261,6 +12753,12 @@
    "id": "sssb-Pax-Emmylundsvägen 5-1307"
   }
  ],
+ "sssb-Pax-Emmylundsvägen 5-1316": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Pax-Emmylundsvägen 5-1316"
+  }
+ ],
  "sssb-Pax-Emmylundsvägen 5-1317": [
   {
    "closed_at": "2026-11-16T16:19:42.647371+00:00",
@@ -12335,6 +12833,12 @@
    "final_days": 370,
    "first_seen": "2026-10-19T14:02:47.569899+00:00",
    "id": "sssb-Pax-Emmylundsvägen 5-1508"
+  }
+ ],
+ "sssb-Pax-Emmylundsvägen 5-1511": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Pax-Emmylundsvägen 5-1511"
   }
  ],
  "sssb-Pax-Emmylundsvägen 5-1520": [
@@ -12541,6 +13045,8 @@
  ],
  "sssb-Strix-Armégatan 32 A-1021": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 492,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Strix-Armégatan 32 A-1021"
   }
@@ -12579,6 +13085,12 @@
    "final_days": 180,
    "first_seen": "2026-11-09T15:18:10.991503+00:00",
    "id": "sssb-Strix-Armégatan 32 A-1118"
+  }
+ ],
+ "sssb-Strix-Armégatan 32 A-1129": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Strix-Armégatan 32 A-1129"
   }
  ],
  "sssb-Strix-Armégatan 32 A-1205": [
@@ -12627,6 +13139,8 @@
  ],
  "sssb-Strix-Armégatan 32 A-1226": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 211,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Strix-Armégatan 32 A-1226"
   }
@@ -12671,8 +13185,16 @@
    "id": "sssb-Strix-Armégatan 32 A-1426"
   }
  ],
+ "sssb-Strix-Armégatan 32 A-1513": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Strix-Armégatan 32 A-1513"
+  }
+ ],
  "sssb-Strix-Armégatan 32 A-1526": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 543,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Strix-Armégatan 32 A-1526"
   }
@@ -12735,6 +13257,8 @@
  ],
  "sssb-Strix-Armégatan 32 A-1630": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 1920,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Strix-Armégatan 32 A-1630"
   }
@@ -12821,6 +13345,12 @@
    "id": "sssb-Strix-Armégatan 32 A-1814"
   }
  ],
+ "sssb-Strix-Armégatan 32 A-1819": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Strix-Armégatan 32 A-1819"
+  }
+ ],
  "sssb-Strix-Armégatan 32 A-1830": [
   {
    "closed_at": "2026-10-28T09:19:12.982175+00:00",
@@ -12883,6 +13413,12 @@
    "id": "sssb-Strix-Armégatan 32 A-1928"
   }
  ],
+ "sssb-Strix-Armégatan 32 B-1013": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Strix-Armégatan 32 B-1013"
+  }
+ ],
  "sssb-Strix-Armégatan 32 B-1104": [
   {
    "closed_at": "2026-11-19T09:20:04.476453+00:00",
@@ -12919,6 +13455,12 @@
    "final_days": 146,
    "first_seen": "2026-10-12T14:18:15.110068+00:00",
    "id": "sssb-Strix-Armégatan 32 B-1213"
+  }
+ ],
+ "sssb-Strix-Armégatan 32 B-1306": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Strix-Armégatan 32 B-1306"
   }
  ],
  "sssb-Strix-Armégatan 32 B-1309": [
@@ -12996,6 +13538,10 @@
    "closed_at": "2026-12-14T15:18:30.961766+00:00",
    "final_days": 538,
    "first_seen": "2026-12-10T09:19:03.129362+00:00",
+   "id": "sssb-Strix-Armégatan 32 C-1101"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
    "id": "sssb-Strix-Armégatan 32 C-1101"
   }
  ],
@@ -13099,6 +13645,10 @@
    "final_days": 469,
    "first_seen": "2026-12-14T15:18:30.961766+00:00",
    "id": "sssb-Strix-Armégatan 32 C-1707"
+  },
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Strix-Armégatan 32 C-1707"
   }
  ],
  "sssb-Strix-Armégatan 32 C-1709": [
@@ -13107,6 +13657,12 @@
    "final_days": 230,
    "first_seen": "2026-10-29T09:18:58.473728+00:00",
    "id": "sssb-Strix-Armégatan 32 C-1709"
+  }
+ ],
+ "sssb-Strix-Armégatan 32 C-1802": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Strix-Armégatan 32 C-1802"
   }
  ],
  "sssb-Strix-Armégatan 34-1003": [
@@ -13159,8 +13715,16 @@
  ],
  "sssb-Unknown-Nathorstvägen 46-1307": [
   {
+   "closed_at": "2026-12-21T15:19:30.589366+00:00",
+   "final_days": 1484,
    "first_seen": "2026-12-17T09:18:38.138900+00:00",
    "id": "sssb-Unknown-Nathorstvägen 46-1307"
+  }
+ ],
+ "sssb-Unknown-Nathorstvägen 46-1309": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Unknown-Nathorstvägen 46-1309"
   }
  ],
  "sssb-Vätan-David Bagares Gata 6-1201": [
@@ -13169,6 +13733,12 @@
    "final_days": 1535,
    "first_seen": "2026-10-22T08:19:16.433957+00:00",
    "id": "sssb-Vätan-David Bagares Gata 6-1201"
+  }
+ ],
+ "sssb-Vätan-David Bagares Gata 6-1203": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Vätan-David Bagares Gata 6-1203"
   }
  ],
  "sssb-Vätan-David Bagares Gata 6-1304": [
@@ -13201,6 +13771,12 @@
    "final_days": 2545,
    "first_seen": "2026-10-15T08:19:26.780474+00:00",
    "id": "sssb-Vätan-David Bagares Gata 6-1407"
+  }
+ ],
+ "sssb-Vätan-David Bagares Gata 6-1603": [
+  {
+   "first_seen": "2026-12-21T15:19:30.589366+00:00",
+   "id": "sssb-Vätan-David Bagares Gata 6-1603"
   }
  ]
 }
