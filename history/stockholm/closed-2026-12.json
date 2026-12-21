@@ -8631,6 +8631,32 @@
   "type": "1 rum och kök",
   "unit": "SBS Student:apt:Nekvägen 29 lgh 1505"
  },
+ "sbs-28067": {
+  "address": "Bromstensvägen 148",
+  "area": "Campus Star",
+  "class": "1room",
+  "closed_at": "2026-12-21T14:19:06.432020+00:00",
+  "deadline": null,
+  "final_days": null,
+  "first_seen": "2026-12-17T17:18:57.461862+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-21T13:18:41.864033+00:00",
+  "move_in": "2027-01-01",
+  "obs": [
+   [
+    "2026-12-17T17:18:57.461862+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SBS Student",
+  "published_at": null,
+  "rent": 7755,
+  "size": 20.0,
+  "type": "1 rum och kök",
+  "unit": "SBS Student:apt:Bromstensvägen 148 lgh 1202"
+ },
  "sssb-Apeln-Apelbergsgatan 54-1301": {
   "address": "Apelbergsgatan 54",
   "area": "Apeln",
