@@ -7633,6 +7633,12 @@
    "id": "bf-311297"
   }
  ],
+ "SBS Student:apt:Bromstensvägen 148 lgh 1003": [
+  {
+   "first_seen": "2026-12-21T21:19:13.774409+00:00",
+   "id": "sbs-28119"
+  }
+ ],
  "SBS Student:apt:Bromstensvägen 148 lgh 1010": [
   {
    "closed_at": "2026-12-11T15:19:33.843094+00:00",
@@ -7655,6 +7661,12 @@
    "final_days": null,
    "first_seen": "2026-12-06T04:20:54.703215+00:00",
    "id": "sbs-27727"
+  }
+ ],
+ "SBS Student:apt:Bromstensvägen 150 lgh 1303": [
+  {
+   "first_seen": "2026-12-21T21:19:13.774409+00:00",
+   "id": "sbs-28117"
   }
  ],
  "SBS Student:apt:Bromstensvägen 150 lgh 1401": [
@@ -7683,6 +7695,12 @@
    "id": "sbs-27089"
   }
  ],
+ "SBS Student:apt:Nekvägen 23 lgh 1410": [
+  {
+   "first_seen": "2026-12-21T21:19:13.774409+00:00",
+   "id": "sbs-28120"
+  }
+ ],
  "SBS Student:apt:Nekvägen 27 lgh 1203": [
   {
    "first_seen": "2026-12-14T15:18:30.961766+00:00",
@@ -7701,6 +7719,12 @@
   {
    "first_seen": "2026-12-06T04:20:54.703215+00:00",
    "id": "sbs-26167"
+  }
+ ],
+ "SBS Student:apt:Nekvägen 41 lgh 1304": [
+  {
+   "first_seen": "2026-12-21T21:19:13.774409+00:00",
+   "id": "sbs-28118"
   }
  ],
  "SBS Student:apt:Nekvägen 41 lgh 1306": [
