@@ -1241,14 +1241,14 @@
    "new": 0
   },
   "SBS Student": {
-   "available": 13,
+   "available": 12,
    "median_leader_days": null,
-   "median_rent_sqm": 374.5,
+   "median_rent_sqm": 367.7,
    "new": 0
   },
   "SSSB": {
    "available": 84,
-   "median_leader_days": 185.0,
+   "median_leader_days": 204.0,
    "median_rent_sqm": 271.9,
    "new": 0
   }
