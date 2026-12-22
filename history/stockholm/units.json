@@ -7953,6 +7953,8 @@
    "id": "sssb-Apeln-Apelbergsgatan 54-1301"
   },
   {
+   "closed_at": "2026-12-22T09:19:10.414441+00:00",
+   "final_days": 1097,
    "first_seen": "2026-12-21T10:19:00.598851+00:00",
    "id": "sssb-Apeln-Apelbergsgatan 54-1301"
   }
@@ -13249,6 +13251,8 @@
    "id": "sssb-Strix-Armégatan 32 A-1014"
   },
   {
+   "closed_at": "2026-12-22T09:19:10.414441+00:00",
+   "final_days": 227,
    "first_seen": "2026-12-21T10:19:00.598851+00:00",
    "id": "sssb-Strix-Armégatan 32 A-1014"
   }
