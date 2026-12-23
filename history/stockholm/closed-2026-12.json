@@ -9255,6 +9255,32 @@
   "type": "Studentlägenhet",
   "unit": "Bostadsförmedlingen:apt:202621958"
  },
+ "bf-311221": {
+  "address": "Optimusvägen 5",
+  "area": "Väsby Centrum",
+  "class": "1room",
+  "closed_at": "2026-12-23T06:20:09.453368+00:00",
+  "deadline": "2026-12-28",
+  "final_days": null,
+  "first_seen": "2026-12-17T23:20:18.745210+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-23T05:18:43.889688+00:00",
+  "move_in": "2027-04-01",
+  "obs": [
+   [
+    "2026-12-17T23:20:18.745210+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "Bostadsförmedlingen (ungdom)",
+  "published_at": "2026-12-18",
+  "rent": 7032,
+  "size": 26,
+  "type": "Ungdomslägenhet",
+  "unit": "Bostadsförmedlingen:apt:202621950"
+ },
  "bf-311235": {
   "address": "Russinvägen 41",
   "area": "Hökarängen",
