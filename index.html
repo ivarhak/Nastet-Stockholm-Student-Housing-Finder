@@ -2939,7 +2939,10 @@ function t(key, en){ return (lang === 'sv' && I18N.sv[key] !== undefined) ? I18N
 // Swedish groups thousands with a space (4 968), English with a comma. Named
 // rather than the browser's own locale: an English page read in a German
 // browser wrote 7.402 in one place and 2 000 in the next.
-function num(n){ return Number(n).toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-GB'); }
+// Built once: a render formats ~2,000 numbers, and toLocaleString builds a fresh
+// ICU formatter for every call (it was the biggest single cost in a render).
+const NUM_FMT = { sv: new Intl.NumberFormat('sv-SE'), en: new Intl.NumberFormat('en-GB') };
+function num(n){ return NUM_FMT[lang === 'sv' ? 'sv' : 'en'].format(Number(n)); }
 
 // ── Swedish dates, in both languages ───────────────────────────────────────
 // Everything dated here is Swedish — the scrape runs in Sweden, the deadlines
@@ -2952,14 +2955,19 @@ function num(n){ return Number(n).toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-G
 // another country showed an "updated" time that was simply wrong — an hour or
 // nine off, and stale data reads as fresh at a glance.
 const STHLM = 'Europe/Stockholm';
-function stamp(iso){
-  return new Date(iso).toLocaleString('sv-SE', { timeZone: STHLM,
-    year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
-}
+// The formatters are built once, for the same reason as num()'s.
+const STAMP_FMT = new Intl.DateTimeFormat('sv-SE', { timeZone: STHLM,
+  year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+const DAY_FMT = new Intl.DateTimeFormat('sv-SE', { timeZone: STHLM });
+function stamp(iso){ return STAMP_FMT.format(new Date(iso)); }
 // Today in Stockholm as YYYY-MM-DD. sv-SE already formats dates this way, which
 // is why it's used even when the reader is on English.
+// Asked a few hundred times per render, so the answer is kept for a minute.
+let todayMemo = { at: 0, iso: '' };
 function todayISO(){
-  return new Date().toLocaleDateString('sv-SE', { timeZone: STHLM });
+  const now = Date.now();
+  if (now - todayMemo.at > 60000) todayMemo = { at: now, iso: DAY_FMT.format(now) };
+  return todayMemo.iso;
 }
 // "14 min ago" / "för 14 min sedan". Coarse on purpose — a scrape timestamp
 // doesn't deserve seconds, and the exact time is one hover away.
@@ -6137,7 +6145,7 @@ function rentShown(l){
 let moveByDate = null;   // YYYY-MM-DD, from the "Move in by" filter
 function listedDays(l){
   const from = l.published_at ? String(l.published_at).slice(0, 10)
-    : l.first_seen ? new Date(l.first_seen).toLocaleDateString('sv-SE', { timeZone: STHLM }) : null;
+    : l.first_seen ? DAY_FMT.format(new Date(l.first_seen)) : null;
   return from && ISO_DAY.test(from) ? Math.max(0, daysBetween(from, todayISO())) : null;
 }
 function whenLine(l){
