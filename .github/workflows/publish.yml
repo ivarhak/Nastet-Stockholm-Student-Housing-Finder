@@ -196,7 +196,7 @@ jobs:
           # rather than Google Fonts and cdnjs — see the comment in index.html.
           cp -r vendor _site/
           python - <<'PY'
-          import html, json, os, pathlib, sys
+          import html, json, os, pathlib, re, sys
           sys.path.insert(0, ".")
           from monitor import CITIES, DEFAULT_CITY, listings_file
 
@@ -279,6 +279,22 @@ jobs:
           if len(desc) > 160:
               desc = (f"Student housing in {where} on one map: rent, queue days "
                       "and your commute to campus, updated hourly.")
+          # The same in Swedish, for /sv.html: the page Swedish searches
+          # ("studentlägenhet Stockholm", "SSSB lediga") should land on.
+          where_sv = names[0] if len(names) == 1 else f"{', '.join(names[:-1])} och {names[-1]}"
+          desc_sv = (f"Studentbostäder i {where_sv} på en karta: hyra, ködagar och "
+                     f"restid till ditt campus, för {total} bostäder från "
+                     f"{len(providers)} hyresvärdar, uppdaterat varje timme.")
+          if len(desc_sv) > 160:
+              desc_sv = (f"Studentbostäder i {where_sv} på en karta: hyra, ködagar "
+                         "och restid till ditt campus, uppdaterat varje timme.")
+          # Titles name every city the site covers, empty or not: they describe
+          # the site, not today's count.
+          all_names = [c["name"] for c in index.values()]
+          every = all_names[0] if len(all_names) == 1 else f"{', '.join(all_names[:-1])} and {all_names[-1]}"
+          every_sv = all_names[0] if len(all_names) == 1 else f"{', '.join(all_names[:-1])} och {all_names[-1]}"
+          title_en = f"Nästet: student housing in {every}"
+          title_sv = f"Nästet: studentbostäder i {every_sv}"
 
           def attr(s):
               return html.escape(s, quote=True)
@@ -317,33 +333,50 @@ jobs:
           except Exception as e:
               print(f"::warning title=og image::not drawn ({e})")
 
-          head = (
-              f'<meta name="description" content="{attr(desc)}" />\n'
-              f'<link rel="canonical" href="{site}/" />\n'
-              '<meta property="og:type" content="website" />\n'
-              '<meta property="og:site_name" content="Nästet" />\n'
-              '<meta property="og:title" content="Nästet: student housing in Sweden" />\n'
-              f'<meta property="og:description" content="{attr(desc)}" />\n'
-              f'<meta property="og:url" content="{site}/" />\n'
-              '<meta property="og:locale" content="en_GB" />\n'
-              '<meta property="og:locale:alternate" content="sv_SE" />\n'
-              # No hreflang pair: ?lang=sv is the same document with a canonical
-              # pointing at /, and search engines ignore a pair like that.
-              + og_img +
-              f'<meta name="twitter:card" content="{card}" />\n'
-              '<script type="application/ld+json">'
-              f'{json.dumps([ld, site_ld], ensure_ascii=False)}</script>\n')
+          # Two documents from one page: / in English and /sv.html in Swedish,
+          # each canonical to itself and naming the other, so search engines
+          # list the right one for the language of the search. The page reads
+          # its language from the address (index.html, langFromUrl).
+          alternates = (f'<link rel="alternate" hreflang="en" href="{site}/" />\n'
+                        f'<link rel="alternate" hreflang="sv" href="{site}/sv.html" />\n'
+                        f'<link rel="alternate" hreflang="x-default" href="{site}/" />\n')
+
+          def head_for(url, title, description, locale, other):
+              page_ld = dict(ld, url=url, description=description)
+              return (
+                  f'<meta name="description" content="{attr(description)}" />\n'
+                  f'<link rel="canonical" href="{url}" />\n'
+                  + alternates +
+                  '<meta property="og:type" content="website" />\n'
+                  '<meta property="og:site_name" content="Nästet" />\n'
+                  f'<meta property="og:title" content="{attr(title)}" />\n'
+                  f'<meta property="og:description" content="{attr(description)}" />\n'
+                  f'<meta property="og:url" content="{url}" />\n'
+                  f'<meta property="og:locale" content="{locale}" />\n'
+                  f'<meta property="og:locale:alternate" content="{other}" />\n'
+                  + og_img +
+                  f'<meta name="twitter:card" content="{card}" />\n'
+                  '<script type="application/ld+json">'
+                  f'{json.dumps([page_ld, site_ld], ensure_ascii=False)}</script>\n')
 
           page = pathlib.Path("_site/index.html")
           src = page.read_text()
-          if "</head>" not in src:
-              raise SystemExit("index.html has no </head> to inject metadata into")
-          page.write_text(src.replace("</head>", head + "</head>", 1))
+          if "</head>" not in src or "<title>" not in src:
+              raise SystemExit("index.html has no <title> or </head> to fill in")
+          def with_head(text, title, head, lang):
+              text = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", text, count=1, flags=re.S)
+              text = text.replace('<html lang="en"', f'<html lang="{lang}"', 1)
+              return text.replace("</head>", head + "</head>", 1)
+          page.write_text(with_head(src, title_en,
+              head_for(f"{site}/", title_en, desc, "en_GB", "sv_SE"), "en"))
+          pathlib.Path("_site/sv.html").write_text(with_head(src, title_sv,
+              head_for(f"{site}/sv.html", title_sv, desc_sv, "sv_SE", "en_GB"), "sv"))
           print(f"page description: {desc}")
+          print(f"sidans beskrivning: {desc_sv}")
 
           # Cities are URL *fragments* (…/#lund), not separate documents, so
-          # there is exactly one canonical URL to list. A sitemap naming #lund
-          # would be submitting the same page three times.
+          # the sitemap lists the page once per language: / and /sv.html. One
+          # naming #lund would be submitting the same page again.
           newest = max((c["generated_at"] or "" for c in index.values()), default="")
           lastmod = f"<lastmod>{newest[:10]}</lastmod>" if newest[:10] else ""
           pathlib.Path("_site/robots.txt").write_text(
@@ -352,6 +385,7 @@ jobs:
               '<?xml version="1.0" encoding="UTF-8"?>\n'
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
               f'  <url><loc>{site}/</loc>{lastmod}</url>\n'
+              f'  <url><loc>{site}/sv.html</loc>{lastmod}</url>\n'
               '</urlset>\n')
           print(f"robots.txt + sitemap.xml written for {site}")
           PY

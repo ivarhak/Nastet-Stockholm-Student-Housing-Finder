@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Nästet: student housing in Sweden</title>
+<title>Nästet: student housing in Stockholm, Göteborg and Lund</title>
 <!-- Files rather than a data URI: search engines build result icons from a
      crawlable URL, and plenty of clients ask for /favicon.ico regardless. -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -2312,7 +2312,7 @@
       </g>
     </svg>
     <div>
-      <h1 id="brandTitle">Nästet</h1>
+      <h1 id="brandTitle">Nästet<span class="sr-title" data-i18n="h1_more">: student housing in Stockholm, Göteborg and Lund</span></h1>
       <div class="sub" id="brandSub">Stockholm · SSSB + Bostadsförmedlingen + SBS Student · commutes to KTH</div>
     </div>
   </div>
@@ -3135,6 +3135,7 @@ const I18N = { sv: {
   no_limit: 'Ingen gräns', edit_num_aria: 'skriv in en exakt siffra',
   iso_bike_only: '(bara cykel)',
 
+  h1_more: ': studentbostäder i Stockholm, Göteborg och Lund',
   // (end of header strings)
 
 } };
@@ -3197,8 +3198,13 @@ function daysBetween(fromISO, toISO){
   return Math.round((Date.parse(toISO + 'T00:00:00Z') - Date.parse(fromISO + 'T00:00:00Z')) / 86400000);
 }
 
+// ?lang= when it's there; otherwise the page itself: /sv.html is the Swedish
+// page search engines list for Swedish searches, / the English one.
+const ON_SV_PAGE = /\/sv\.html$/.test(location.pathname);
 function langFromUrl(){
-  return new URLSearchParams(location.search).get('lang') === 'sv' ? 'sv' : 'en';
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'sv' || q === 'en') return q;
+  return ON_SV_PAGE ? 'sv' : 'en';
 }
 
 function applyLang(next, rerender){
@@ -4331,7 +4337,10 @@ function renderSchoolPicker(){
   document.getElementById('brandSub').textContent =
     [cityName, providers.join(' + '), `${t('commutes_to', 'commutes to')} ${selectedSchool}`]
       .filter(Boolean).join(' · ');
-  document.title = `Nästet: ${cityName}, ${selectedSchool}`;
+  // Says what the page is, in the words people search with, before the campus.
+  document.title = lang === 'sv'
+    ? `Nästet: studentbostäder i ${cityName} nära ${selectedSchool}`
+    : `Nästet: student housing in ${cityName} near ${selectedSchool}`;
 }
 
 function setSchool(id){
@@ -8496,7 +8505,8 @@ document.getElementById('langToggle').addEventListener('click', () => {
   // replaceState keeps the #city fragment and doesn't stack history entries,
   // and deliberately doesn't fire hashchange — the city handler stays out of it.
   const u = new URL(location.href);
-  if (next === 'sv') u.searchParams.set('lang', 'sv'); else u.searchParams.delete('lang');
+  // Only what differs from the page's own language goes in the address.
+  if (next === (ON_SV_PAGE ? 'sv' : 'en')) u.searchParams.delete('lang'); else u.searchParams.set('lang', next);
   history.replaceState(null, '', u);
   applyLang(next, true);
 });
