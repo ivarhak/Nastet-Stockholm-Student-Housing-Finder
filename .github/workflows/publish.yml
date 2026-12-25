@@ -217,6 +217,12 @@ jobs:
               # Lets the page say "updates every N hours" without the number
               # being written down twice.
               data["update_every_hours"] = every
+              # Bookkeeping only the next scrape needs (when a detail page was
+              # last read, the landlords' own ids) stays in the cached state and
+              # out of what every visitor downloads. The page reads none of it.
+              for l in data["listings"]:
+                  for k in ("bf_detail_at", "sbs_detail_at", "sbs_modified", "apartment_id"):
+                      l.pop(k, None)
               pathlib.Path(f"_site/listings-{cid}.json").write_text(
                   json.dumps(data, ensure_ascii=False))
               published += 1
@@ -259,13 +265,20 @@ jobs:
           site = (os.environ.get("SITE_URL") or "").rstrip("/")
           if not site:
               raise SystemExit("SITE_URL is empty — canonical and sitemap URLs need it")
-          total = sum(c["listings"] for c in index.values())
-          names = [c["name"] for c in index.values()]
+          # Only cities with something listed: a search result promising
+          # Göteborg while it's empty is a broken promise.
+          live = {k: c for k, c in index.items() if c["listings"]} or index
+          total = sum(c["listings"] for c in live.values())
+          names = [c["name"] for c in live.values()]
           where = names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
-          providers = sorted({p for c in index.values() for p in c["providers"]})
-          desc = (f"{total} student homes available right now in {where}, from "
-                  f"{', '.join(providers)}: queue days, rent and the commute to "
-                  f"your campus, on one map.")
+          providers = sorted({p for c in live.values() for p in c["providers"]})
+          # Kept under ~155 characters, where search results cut it off.
+          desc = (f"Student housing in {where} on one map: rent, queue days and "
+                  f"your commute to campus, for {total} homes from "
+                  f"{len(providers)} landlords, updated hourly.")
+          if len(desc) > 160:
+              desc = (f"Student housing in {where} on one map: rent, queue days "
+                      "and your commute to campus, updated hourly.")
 
           def attr(s):
               return html.escape(s, quote=True)
@@ -274,7 +287,11 @@ jobs:
                 "name": "Nästet", "url": f"{site}/", "description": desc,
                 "applicationCategory": "BrowserApplication",
                 "operatingSystem": "Any", "isAccessibleForFree": True,
-                "inLanguage": "en", "areaServed": names}
+                "inLanguage": ["en", "sv"], "areaServed": names}
+          # Names Google may show for the site, since the domain is an IDN.
+          site_ld = {"@context": "https://schema.org", "@type": "WebSite",
+                     "name": "Nästet", "alternateName": ["nästet.se", "Nastet"],
+                     "url": f"{site}/"}
 
           # The unfurl picture. Optional: a deploy without it just falls back
           # to the small "summary" card rather than failing.
@@ -286,10 +303,16 @@ jobs:
               import og_image
               og_image.draw(index).save("_site/og.png", optimize=True)
               card = "summary_large_image"
-              og_img = (f'<meta property="og:image" content="{site}/og.png" />\n'
+              # The version makes Discord, iMessage and co. fetch today's card
+              # instead of the one they cached at the first share.
+              ver = (max((c["generated_at"] or "" for c in index.values()), default="")[:13]
+                     .replace("-", "").replace("T", ""))
+              og_img = (f'<meta property="og:image" content="{site}/og.png?v={ver}" />\n'
                         '<meta property="og:image:width" content="1200" />\n'
                         '<meta property="og:image:height" content="630" />\n'
-                        f'<meta property="og:image:alt" content="{attr(desc)}" />\n')
+                        '<meta property="og:image:alt" content="Nästet: the number of '
+                        'student homes available now, on a meadow-coloured card with a '
+                        'bird in a leafy nest" />\n')
               print("og.png drawn")
           except Exception as e:
               print(f"::warning title=og image::not drawn ({e})")
@@ -302,13 +325,14 @@ jobs:
               '<meta property="og:title" content="Nästet: student housing in Sweden" />\n'
               f'<meta property="og:description" content="{attr(desc)}" />\n'
               f'<meta property="og:url" content="{site}/" />\n'
-              f'<link rel="alternate" hreflang="en" href="{site}/" />\n'
-              f'<link rel="alternate" hreflang="sv" href="{site}/?lang=sv" />\n'
-              f'<link rel="alternate" hreflang="x-default" href="{site}/" />\n'
+              '<meta property="og:locale" content="en_GB" />\n'
+              '<meta property="og:locale:alternate" content="sv_SE" />\n'
+              # No hreflang pair: ?lang=sv is the same document with a canonical
+              # pointing at /, and search engines ignore a pair like that.
               + og_img +
               f'<meta name="twitter:card" content="{card}" />\n'
               '<script type="application/ld+json">'
-              f'{json.dumps(ld, ensure_ascii=False)}</script>\n')
+              f'{json.dumps([ld, site_ld], ensure_ascii=False)}</script>\n')
 
           page = pathlib.Path("_site/index.html")
           src = page.read_text()
