@@ -6986,7 +6986,8 @@ function applyTheme(theme){
   const btn = document.getElementById('themeToggle');
   const next = light ? t('to_dark', 'Switch to dark mode') : t('to_light', 'Switch to light mode');
   btn.title = next;
-  btn.setAttribute('aria-label', next);
+  // Named by what it shows first ("Dark: switch to light mode").
+  btn.setAttribute('aria-label', `${light ? t('light', 'Light') : t('dark', 'Dark')}: ${next.charAt(0).toLowerCase()}${next.slice(1)}`);
   document.getElementById('themeToggleLabel').textContent = light ? t('light', 'Light') : t('dark', 'Dark');
   restyleGroceries();
 }

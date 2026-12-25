@@ -83,6 +83,20 @@ THEME = {
         "  currentTheme = hmTheme.cycle(currentTheme);\n  applyTheme(currentTheme);\n",
 }
 
+# The old look preloads its own typefaces; this one uses Fraunces and Figtree
+# (Caveat only for small notes, left to load as it's needed). The old look
+# keeps its preloads at /old.html, which is built from index.html as it is.
+PRELOADS = {
+    '<link rel="preload" href="vendor/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>':
+        '<link rel="preload" href="vendor/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>',
+    '<link rel="preload" href="vendor/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>':
+        '<link rel="preload" href="vendor/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>',
+}
+
+# The phone's browser bar in the page's colour; theme.js keeps it in step.
+VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1" />'
+THEME_COLOR = '<meta name="theme-color" content="#F4EFE3" />'
+
 # Multiplies the map tiles by the cream of the page, so white paper turns
 # cream while water stays blue and parks stay green (a CSS filter can't do
 # that: sepia yellows everything). Used by handmade.css in light mode.
@@ -174,6 +188,11 @@ def build(src: str, front: bool = False) -> str:
     for old, new in [*TILES.items(), *THEME.items()]:
         if out.count(old) != 1:
             raise SystemExit(f"index.html changed where the map tiles or the theme are set up: {old[:60]}…")
+        out = out.replace(old, new, 1)
+
+    for old, new in [*PRELOADS.items(), (VIEWPORT, VIEWPORT + "\n" + THEME_COLOR)]:
+        if out.count(old) != 1:
+            raise SystemExit(f"index.html changed where the fonts are preloaded or the viewport is set: {old[:60]}…")
         out = out.replace(old, new, 1)
 
     for old, new in RECASE.items():
