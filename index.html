@@ -6359,40 +6359,58 @@ const NOISE_LABEL = () => ({ quiet: t('nz_quiet', 'quiet'), moderate: t('nz_mode
                              noisy: t('nz_noisy', 'noisy'), very_noisy: t('nz_very', 'very noisy') });
 function noiseText(n){
   if (!n || !n.band) return null;
-  const db = n.db == null ? '< 45 dB' : n.hi != null ? `${Math.round(n.db)}–${Math.round(n.hi)} dB` : `${Math.round(n.db)}+ dB`;
+  // Non-breaking spaces: a figure never wraps away from its unit.
+  const db = n.db == null ? '<\u00A045\u00A0dB' : n.hi != null ? `${Math.round(n.db)}–${Math.round(n.hi)}\u00A0dB` : `${Math.round(n.db)}+\u00A0dB`;
   return `${NOISE_LABEL()[n.band] || n.band} · ${db}`;
 }
 const NOISE_TITLE = () => t('nz_title', 'Modelled road and rail traffic noise at the building (24 h average, Stockholm noise map 2022). Indicative: it can’t tell which side of the building a room faces.');
 
+// A tiny drawn floor plan, marking the listings in a list that have one.
+const planIcon = () => `<svg class="hc-fp" viewBox="0 0 12 12" width="11" height="11" role="img" aria-label="${t('fp_icon', 'floor plan')}"><title>${t('fp_icon', 'floor plan')}</title><path d="M1.5 1.5h9v9h-9zM6.5 1.5v4h4M4.5 6v4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+// The age band as the row says it: "only for 23-year-olds" where the band is
+// one age, "youth 18–25" otherwise.
+function hcAgeBand(l){
+  if (l.audience !== 'youth' || l.age_min == null) return null;
+  if (l.age_max == null || l.age_min === l.age_max) return `${t('youth_only_age', 'only for')} ${l.age_min}${t('yrs_old', '-year-olds')}`;
+  return `${t('youth_ages', 'youth')} ${l.age_min}–${l.age_max}`;
+}
+// Facts in a line, each kept whole: the breaks fall between them, never
+// between a figure and its unit or inside a date. The dot stays with the fact
+// before it.
+const factLine = (items, wrapFirst) => items.filter(Boolean)
+  .map((f, i) => i === 0 && wrapFirst ? esc(f) : `<span class="nowrap">${esc(f)}</span>`).join('\u00A0· ');
 function hoverCardHtml(rows, heading){
   const l = rows[0];
+  const NB = '\u00A0';
   if (rows.length > 1) {
     const sorted = sortListings(rows);
     const plans = rows.filter(r => r.floorplan).length;
     return `<div class="hc-title">${esc(heading || l.address || l.area)}</div>
-      <div class="hc-sub">${rows.length} ${t('n_available', 'available')}${plans ? ` · ${plans} ${t('fp_with', 'with floor plan')}` : ''}</div>
-      <ul class="hc-list">${sorted.slice(0, 6).map(r => `<li>${esc(r.address && heading ? r.address + ' · ' : '')}${esc(r.type || '')}${r.size_sqm ? ' · ' + r.size_sqm + ' m²' : ''}${r.rent_sek ? ' · <b>' + num(rentShown(r)) + ' kr</b>' : ''}${r.queue_days != null ? ' · ' + num(r.queue_days) + ' d' : ''}${r.floorplan ? ' ▦' : ''}</li>`).join('')}</ul>
+      <div class="hc-sub">${rows.length}${NB}${freeWord(rows.length)}${plans ? `${NB}· ${plans} ${t('fp_with', 'with floor plan')} ${planIcon()}` : ''}</div>
+      <ul class="hc-list">${sorted.slice(0, 6).map(r => `<li>${factLine([
+        r.address && heading ? r.address : null, r.type, r.size_sqm ? r.size_sqm + NB + 'm²' : null,
+      ], true)}${r.rent_sek ? `${NB}· <b class="nowrap">${num(rentShown(r))}${NB}kr</b>` : ''}${r.queue_days != null ? `${NB}· <span class="nowrap">${num(r.queue_days)}${NB}d</span>` : ''}${r.floorplan ? ` ${planIcon()}` : ''}</li>`).join('')}</ul>
       ${rows.length > 6 ? `<div class="hc-sub">+${rows.length - 6} ${t('more', 'more')}</div>` : ''}
       <div class="hc-sub">${t('hc_click', 'Click to see them all')}</div>`;
   }
-  const facts = [
-    l.type, l.size_sqm ? l.size_sqm + ' m²' : null,
+  const facts = factLine([
+    l.type, l.size_sqm ? l.size_sqm + NB + 'm²' : null,
     l.floor != null ? (Number(l.floor) === 0 ? t('ground_floor', 'ground floor') : t('floor', 'floor ') + l.floor) : null,
     l.move_in ? `${t('w_movein', 'move-in')} ${String(l.move_in).slice(0, 10)}` : null,
-    l.audience === 'youth' && l.age_min != null ? `${t('youth_ages', 'youth')} ${l.age_min}–${l.age_max}` : null,
-  ].filter(Boolean).map(esc).join(' · ');
-  const lead = typeof l.queue_days === 'number' ? `${num(l.queue_days)} ${t('queue_days_f', 'queue days')}`
-    : l.deadline ? `${t('apply_by', 'apply by ')}${String(l.deadline).slice(0, 10)}` : '';
+    hcAgeBand(l),
+  ], true);
+  const lead = typeof l.queue_days === 'number' ? `${num(l.queue_days)}${NB}${t('queue_days_f', 'queue days')}`
+    : l.deadline ? `${t('apply_by', 'apply by ')}<span class="nowrap">${String(l.deadline).slice(0, 10)}</span>` : '';
   const nz = noiseText(l.noise);
   const mine = profileDaysNow();
   const you = mine != null && typeof l.queue_days === 'number'
-    ? (mine >= l.queue_days ? `<span class="fact you lead">${t('you_lead', 'You’d lead today')}</span>` : `<span class="fact you">${num(l.queue_days - mine)} ${t('days_short', 'days short')}</span>`)
+    ? (mine >= l.queue_days ? `<span class="fact you lead">${t('you_lead', 'You’d lead today')}</span>` : `<span class="fact you">${num(l.queue_days - mine)}${NB}${t('days_short', 'days short')}</span>`)
     : bfStandingChip(l);
   return `<div class="hc-head"><div><div class="hc-title">${esc(l.address || l.area)}</div>
       <div class="hc-sub">${esc(l.area || '')}${l.landlord && l.landlord !== l.provider ? ' · ' + esc(l.landlord) : ''}</div></div>
       ${l.rent_sek ? `<div class="hc-rent">${num(rentShown(l))}<span>${allInMode ? t('per_month_allin', 'kr / month all-in') : t('per_month_unit', 'kr / month')}</span></div>` : ''}</div>
     <div class="hc-facts">${facts}</div>
-    ${lead ? `<div class="hc-lead">${lead}${l.applicants != null ? ` · ${l.applicants} ${t('applied', 'applied')}` : ''}</div>` : ''}
+    ${lead ? `<div class="hc-lead">${lead}${l.applicants != null ? `${NB}· <span class="nowrap">${l.applicants} ${t('applied', 'applied')}</span>` : ''}</div>` : ''}
     <div class="hc-chips">${l.audience === 'youth' && (l.queue_resets || l.keeps_queue === false) ? `<span class="fact you warn">⚠ ${t('youth_resets', 'resets your queue time')}</span>` : ''}${you}${nz ? `<span class="fact nz nz-${l.noise.band}" title="${esc(NOISE_TITLE())}">${esc(nz)}</span>` : ''}</div>
     ${l.floorplan ? `<figure class="hc-plan"><img src="${esc(l.floorplan)}" alt="${t('fp_alt', 'Floor plan')}" loading="lazy" width="320">
       ${l.floorplan_src ? `<figcaption><a href="${esc(l.floorplan_src)}" target="_blank" rel="noopener">${t('fp_open', 'Original floor plan ↗')}</a></figcaption>` : ''}</figure>`
