@@ -19,8 +19,8 @@ def test_builds_from_the_real_page():
     assert "let currentTheme = hmTheme.resolve();" in out and "hmTheme.cycle(currentTheme)" in out
     assert "hmTheme.decorate(btn, light)" in out
     assert "localStorage.setItem('nastet-theme', currentTheme)" not in out   # theme.js saves the mode
-    assert 'id="hm-cream"' in out and 'id="hm-wobble"' in out and 'id="hm-dusk"' in out
-    assert "rastertiles/{style}/" in out and "hmBaseTiles.redraw()" in out
+    assert 'id="hm-wobble"' in out and 'id="hm-cream"' not in out   # the tiles' tints are blend layers now
+    assert "rastertiles/{style}/" in out and "dark_only_labels" in out and "hmBaseTiles.redraw()" in out
     assert '<meta name="robots" content="noindex">' in out
     style = re.search(r"<style>(.*?)</style>", out, re.S).group(1)
     assert "text-transform:uppercase" not in style

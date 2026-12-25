@@ -474,11 +474,11 @@
     filter:saturate(1.25) contrast(1.05) sepia(0.12);
   }
   .leaflet-container{background:var(--bg);font-family:var(--mono);}
-  /* On phones (device pixel ratio like 2.625) tile edges land between device
-     pixels and show as a faint grid; half a pixel of overlap hides the seams. */
-  @media (min-resolution:1.5dppx){
-    .leaflet-tile-container img.leaflet-tile{ width:256.5px !important; height:256.5px !important; }
-  }
+  /* Tile edges that land between device pixels (any ratio, depending on where
+     the map sits) show as a faint grid; half a pixel of overlap hides them.
+     The overlap only drew lines of its own because Leaflet blends tiles with
+     plus-lighter, which adds the doubled half pixel up; a normal blend doesn't. */
+  .leaflet-container img.leaflet-tile{ mix-blend-mode:normal; width:256.5px !important; height:256.5px !important; }
   /* Attribution is an obligation, so it stays — but small, muted and out of the
      way. The tile filter doesn't touch it: it lives in the control pane, not the
      tile pane. */
