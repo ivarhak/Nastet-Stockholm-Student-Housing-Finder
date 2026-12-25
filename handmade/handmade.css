@@ -625,4 +625,14 @@ input[type=range].parked::-moz-range-thumb{ background:var(--leaf); border-color
   .row-toggle, .strip-fold{ min-height:32px; }
 }
 
-/* (end of header rules)
+/* After merging: the subtitle repeats the city button and the filters, and at
+   tablet widths it only squeezed into "Stockhol…" against the update line. */
+@media (min-width:761px) and (max-width:1100px){ .brand .sub{ display:none; } }
+/* Narrow maps: the key's toggle sat on the map's credits line. */
+@media (max-width:900px){ .leaflet-bottom.leaflet-left .map-key{ margin-bottom:22px; } }
+/* Touch: a listing's name and its rent are buttons too, and at text height
+   (21 px) they fell under the 24 px minimum for something you tap. */
+@media (pointer:coarse){
+  .listing-row .row-open, .listing-row button.rent{ min-height:28px; }
+}
+/* (end of header rules) */
