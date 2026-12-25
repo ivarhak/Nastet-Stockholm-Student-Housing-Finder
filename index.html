@@ -6569,6 +6569,7 @@ async function openCampus(){
   if (!campusData) return;
   campusMode = true;
   document.body.classList.add('campus-mode');
+  pauseHousing(true);
   // Entrances appear and disappear with zoom (see drawCampus); registered on
   // first use because the map doesn't exist yet when this file is parsed.
   if (!campusZoomHooked) {
@@ -6578,10 +6579,12 @@ async function openCampus(){
   drawCampus();
   const panel = document.getElementById('campusPanel');
   panel.hidden = false;
-  // Over the map itself, not the filter bar above it in the same column.
+  // Over the map itself, not the filter bar above it in the same column. (On
+  // a phone it sits under the map instead, in the page's flow.)
   const mapEl = document.getElementById('map');
-  panel.style.top = (mapEl.offsetTop + 12) + 'px';
-  panel.style.maxHeight = (mapEl.offsetHeight - 24) + 'px';
+  const over = getComputedStyle(panel).position === 'absolute';
+  panel.style.top = over ? (mapEl.offsetTop + 12) + 'px' : '';
+  panel.style.maxHeight = over ? (mapEl.offsetHeight - 24) + 'px' : '';
   document.getElementById('campusTitle').textContent = `${(schools()[selectedSchool] || {}).name || selectedSchool}`;
   document.getElementById('campusQ').value = '';
   document.getElementById('campusQ').placeholder = campusFor === 'SU'
@@ -6589,16 +6592,40 @@ async function openCampus(){
     : t('cm_ph', 'Room or building, e.g. D2, Q31, Bibliotek');
   renderCampusResults('');
   document.getElementById('campusQ').focus();
-  leafletMap.flyToBounds(campusData.bbox, { padding: [20, 20], duration: 0.6 });
+  flyMapBounds(campusData.bbox, { padding: [20, 20], duration: 0.6 });
+}
+// While the campus map is up, the housing filters and list don't apply to
+// what's on the map: they're dimmed and out of reach, and the list says why.
+function pauseHousing(on){
+  ['filterBar', 'filterSummary', 'advFilters', 'listingsView'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.inert = on;
+  });
+  let note = document.getElementById('campusNotice');
+  if (on && !note) {
+    note = document.createElement('div');
+    note.id = 'campusNotice';
+    note.setAttribute('role', 'status');
+    const view = document.getElementById('listingsView');
+    view.parentNode.insertBefore(note, view);
+  }
+  if (!note) return;
+  note.hidden = !on;
+  if (on) {
+    note.innerHTML = `${t('cm_paused', 'The campus map is open, so the housing filters and listings are paused.')}<button type="button">${t('cm_back', 'Back to housing')}</button>`;
+    note.querySelector('button').addEventListener('click', exitCampus);
+  }
+  syncResultPill();
 }
 function exitCampus(){
   campusMode = false;
   document.body.classList.remove('campus-mode');
+  pauseHousing(false);
   if (campusLayer) { leafletMap.removeLayer(campusLayer); campusLayer = null; }
   campusActive = null;
   const panel = document.getElementById('campusPanel');
   if (panel) panel.hidden = true;
-  if (leafletMap && currentData) leafletMap.flyTo(centre(), 13, { duration: 0.6 });
+  if (leafletMap && currentData) flyMap(centre(), 13, { duration: 0.6 });
 }
 function bldgLabel(b){
   const n = bareName(b.name);
@@ -6644,9 +6671,10 @@ function focusBuilding(i, room, note){
   drawCampus();
   const b = campusData.buildings[i];
   // On a narrow map the panel spans its width, so frame the building below it.
+  // On a phone the panel is under the map, not over it, and covers nothing.
   const panel = document.getElementById('campusPanel'), mapEl = document.getElementById('map');
-  const wide = panel.offsetWidth > mapEl.offsetWidth * 0.6;
-  leafletMap.flyToBounds(b.poly, wide
+  const wide = getComputedStyle(panel).position === 'absolute' && panel.offsetWidth > mapEl.offsetWidth * 0.6;
+  flyMapBounds(b.poly, wide
     ? { paddingTopLeft: [30, panel.offsetHeight + 40], paddingBottomRight: [30, 30], maxZoom: 18, duration: 0.5 }
     : { padding: [60, 60], maxZoom: 18, duration: 0.5 });
   const box = document.getElementById('campusNote');
