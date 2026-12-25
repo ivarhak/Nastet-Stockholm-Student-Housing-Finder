@@ -8249,6 +8249,8 @@
  ],
  "SBS Student:apt:Nekvägen 27 lgh 1203": [
   {
+   "closed_at": "2026-12-25T16:18:41.748653+00:00",
+   "final_days": null,
    "first_seen": "2026-12-14T15:18:30.961766+00:00",
    "id": "sbs-27991"
   }
