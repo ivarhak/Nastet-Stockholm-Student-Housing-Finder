@@ -523,8 +523,9 @@ input[type=range].parked::-moz-range-thumb{ background:var(--leaf); border-color
 /* ── Touch screens: room for a finger, and no zoom on focus ── */
 @media (pointer:coarse){
   /* iOS zooms into any field under 16px and leaves the page zoomed. */
-  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea{ font-size:16px; }
-  input[type=range]{ height:30px; background-position:0 14px, 0 14px, 0 8px; }
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea,
+  #schoolSelect, .list-tools select{ font-size:16px; }
+  input[type=range], .slider-row input[type=range]{ height:30px; background-position:0 14px, 0 14px, 0 8px; }
   input[type=range]::-webkit-slider-thumb{ width:20px; height:24px; }
   input[type=range]::-moz-range-thumb{ width:20px; height:24px; }
   .slider-row .editable{ display:inline-flex; align-items:center; justify-content:flex-end; min-height:32px; padding:4px 2px; }
