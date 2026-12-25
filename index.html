@@ -440,6 +440,7 @@
   #refreshNote b{color:var(--accent-ink);font-weight:600;}
   #refreshNote .elapsed{font-variant-numeric:tabular-nums;}
 
+  /* One line: when the data is from, how much there is, and the terms. */
   #meta{
     font-family:var(--mono);
     font-size:10.5px;
@@ -447,13 +448,12 @@
     text-align:right;
     line-height:1.5;
   }
-  /* Shown only on the static build, in place of the Refresh button. */
+  #autoStatus:empty{display:none;}
+  /* Shown only on the static build, in place of the Refresh button: the first
+     thing in Privacy & terms, so the header stays one line. */
   #sourceNote{
-    max-width:340px;
-    margin-top:2px;
-    font-size:9.5px;
-    line-height:1.45;
-    color:var(--dim);
+    margin:10px 0 2px;
+    color:var(--ink);
   }
   #sourceNote[hidden]{display:none;}
   #sourceNote a{color:var(--teal);}
@@ -1983,6 +1983,7 @@
   <div class="legal-card" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
     <button id="legalClose" type="button" aria-label="Close">✕</button>
     <h2 id="legalTitle" data-i18n="lg_h">Privacy &amp; terms</h2>
+    <p id="sourceNote" hidden></p>
 
     <h3 data-i18n="lg_who_h">Who runs this</h3>
     <p data-i18n="lg_who">Nästet is a personal, non-commercial project by Ivar Håkansson, a student in Stockholm. It is free, carries no advertising, and nothing on it is for sale. To get in touch, <a href="https://github.com/ivarhak/Nastet-Stockholm-Student-Housing-Finder/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
@@ -2052,7 +2053,7 @@
     </svg>
     <div>
       <h1 id="brandTitle">Nästet</h1>
-      <div class="sub" id="brandSub">Stockholm · SSSB + Bostadsförmedlingen · commutes to KTH</div>
+      <div class="sub" id="brandSub">Stockholm · SSSB + Bostadsförmedlingen + SBS Student · commutes to KTH</div>
     </div>
   </div>
 
@@ -2072,17 +2073,29 @@
 
   <div class="links">
     <a id="siteLink" href="https://ivarhak.github.io/#work" target="_blank" rel="noopener noreferrer"
-       title="Ivar Håkansson's portfolio" aria-label="Ivar Håkansson's portfolio">
-      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+       title="Made by Ivar Håkansson: portfolio" aria-label="Made by Ivar Håkansson: portfolio" data-i18n-title="site_link">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8.2" r="3.7"/>
+        <path d="M4.6 20.2c.9-4 3.8-6.3 7.4-6.3s6.5 2.3 7.4 6.3"/>
+      </svg>
     </a>
     <a id="kofiLink" href="https://ko-fi.com/ivarhaakansson" target="_blank" rel="noopener noreferrer"
-       title="Buy me a coffee on Ko-fi" aria-label="Buy me a coffee on Ko-fi">
+       title="Buy me a coffee on Ko-fi" aria-label="Buy me a coffee on Ko-fi" data-i18n-title="kofi_t">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3.5 5h12.5v7.5a5.5 5.5 0 0 1-5.5 5.5H9a5.5 5.5 0 0 1-5.5-5.5z"/>
         <path d="M16 7.5h1.7a2.9 2.9 0 0 1 0 5.8H16"/>
       </svg>
     </a>
+  </div>
+
+  <!-- One line: when the data is from, how much there is, and the terms (which
+       open with what this is a copy of). Before the toggles, so filling it in
+       grows into the free space on its left rather than pushing them along. -->
+  <div id="meta">
+    <span id="lastUpdated">…</span><span class="meta-sep" aria-hidden="true"> · </span><span id="listingCount">…</span><span class="meta-sep" aria-hidden="true"> · </span><span id="legalLine"><button id="legalLink" type="button" data-i18n="legal_link">Privacy &amp; terms</button></span>
+    <div id="autoStatus" style="color:var(--teal);"></div>
   </div>
 
   <button id="themeToggle" title="Switch to light mode" aria-label="Switch to light mode">
@@ -2097,16 +2110,6 @@
     <span id="langToggleLabel">EN</span><span class="sr-title" id="langToggleAction" lang="sv">, byt till svenska</span>
   </button>
 
-  <div id="meta">
-    <div id="lastUpdated">…</div>
-    <div id="listingCount">…</div>
-    <div id="autoStatus" style="color:var(--teal);"></div>
-    <div id="sourceNote" hidden></div>
-    <div id="legalLine">
-      <button id="legalLink" type="button" data-i18n="legal_link">Privacy &amp; terms</button>
-    </div>
-  </div>
-
   <button id="browseAllBtn">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
       <circle cx="11" cy="11" r="7" stroke-linecap="round"/>
@@ -2118,7 +2121,7 @@
   <!-- The note hangs below the button while a scrape is running. Anchored to a
        wrapper rather than dropped in the header flow so it can't reflow the row
        (which wraps at laptop widths) every time it appears. -->
-  <div class="refresh-wrap">
+  <div class="refresh-wrap" hidden>
     <button id="refreshBtn">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
         <path d="M21 12a9 9 0 1 1-2.64-6.36" stroke-linecap="round"/>
@@ -2777,6 +2780,8 @@ const I18N = { sv: {
   skip_list: 'Hoppa till bostäderna', skip_filters: 'Hoppa till filtren', sb_region: 'Bostäder',
   city_intro: 'Nästet visar studentrum och studentlägenheter du kan köa till på en karta, med restiden till ditt campus.',
   city_none: 'Inget utlagt just nu',
+  site_link: 'Gjord av Ivar Håkansson: portfolio', kofi_t: 'Bjud mig på en kaffe på Ko-fi',
+  stale_t: 'Bostäderna är {h} tim gamla: ingen uppdatering har blivit klar sedan dess.',
 
   // (end of header strings)
 
@@ -3981,12 +3986,17 @@ function renderMeta(){
   const stale = !d.demo && !!d.generated_at && ageMin > Math.max(180, every * 60 * 2.5);
   updated.style.color = stale ? 'var(--accent-ink)' : '';
   updated.title = stale
-    ? `These listings are ${Math.round(ageMin / 60)}h old. No scrape has finished since. Hit "Refresh listings".`
+    ? t('stale_t', 'These listings are {h} h old: no update has finished since.').replace('{h}', Math.round(ageMin / 60))
     : (d.generated_at ? stamp(d.generated_at) : '');
+  // One figure in the line, the split by landlord (full names, no "BF") on hover.
   const bySrc = {};
   d.listings.forEach(l => bySrc[l.provider] = (bySrc[l.provider]||0)+1);
-  document.getElementById('listingCount').textContent =
-    Object.entries(bySrc).map(([p,n]) => `${n} ${(providerInfo[p] || {}).abbr || p}`).join(' · ') || t('no_listings', '0 listings');
+  const count = document.getElementById('listingCount');
+  const n = d.listings.length;
+  count.textContent = n
+    ? `${num(n)} ${n === 1 ? t('listings_one', 'listing') : t('listings_many', 'listings')}`
+    : t('no_listings', '0 listings');
+  count.title = Object.entries(bySrc).map(([p, k]) => `${num(k)} ${p}`).join(' · ');
   document.getElementById('autoStatus').textContent = d.demo
     ? ''
     : (d.poll_interval_min

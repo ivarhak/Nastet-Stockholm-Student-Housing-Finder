@@ -376,4 +376,164 @@ input[type=range]::-moz-range-thumb{ border-radius:55% 55% 55% 55% / 65% 65% 40%
 
 /* ── Header, filters, first visit and theme ──────────────────────── */
 
-/* (end of header rules) */
+/* Native controls (checkboxes, date pickers, select menus) drawn in the
+   theme's own scheme, and a field colour that can be seen: about 3:1 on the
+   paper in both themes, where --rule was 1.3:1. */
+:root{ color-scheme:dark; --field:#677A60; }
+:root[data-theme="light"]{ color-scheme:light; --field:#7E8A70; }
+
+/* A focus ring wherever nothing more particular draws one. */
+:where(a, button, select, input, textarea, summary, [role="button"], [tabindex]):focus-visible{
+  outline:2px solid var(--leaf); outline-offset:2px;
+}
+
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea,
+#schoolSelect, .list-tools select{ border-color:var(--field); }
+input:not([type=checkbox]):not([type=radio]):not([type=range]):focus, select:focus, textarea:focus{ border-color:var(--leaf); }
+
+/* Skip links: a note that slides into view for a keyboard. */
+.skip-link{
+  border:none; border-radius:var(--wobbly-sm); background:var(--card); color:var(--ink);
+  font:600 14px/1.2 var(--display); box-shadow:0 2px 3px var(--shadow), 4px 10px 22px -8px var(--shadow);
+}
+.skip-link:focus-visible{ outline:2px solid var(--leaf); outline-offset:2px; }
+
+/* ── The header: one row on anything wider than a phone. The brand line gives
+   way first (it ends in "…"), the controls and "All listings" stay put, and
+   nothing in it changes height when the data arrives. */
+#meta{ font-size:12.5px; line-height:1.45; }
+#legalLink{ white-space:nowrap; }
+@media (min-width:761px) and (min-height:431px), (min-width:901px){
+  header{ flex-wrap:nowrap; align-items:center; gap:10px 18px; padding:10px 22px 14px; }
+  .brand{ padding-bottom:0; flex:0 1 auto; min-width:0; }
+  .brand > div{ min-width:0; }
+  .brand h1{ font-size:27px; line-height:1.1; }
+  .brand .sub{ margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .links{ padding-bottom:0; flex:none; }
+  #themeToggle, #langToggle, #cityBtn{ align-self:center; margin-bottom:0; flex:none; white-space:nowrap; }
+  #meta{ padding-bottom:0; flex:0 1 auto; min-width:11em; }
+  #browseAllBtn, #refreshBtn{ margin-bottom:0; white-space:nowrap; }
+  #browseAllBtn, .refresh-wrap{ flex:none; }
+  /* The campus-map link and the reach toggle arrive with the data; their line
+     is kept from the start, so the map doesn't drop by it a second later. */
+  #campusBtn[hidden], #isoToggleWrap[hidden]{ display:flex; visibility:hidden; }
+}
+
+/* ── The filter strip ── */
+/* The two chip rows share one line where they fit, under one drawn rule. */
+#filterBar .chip-rows{
+  grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:4px 34px;
+  padding:9px 15px 8px; background:var(--scribble) repeat-x left top;
+}
+#filterBar .chip-rows > .control-wide{ flex:0 1 auto; padding:0; gap:10px; border:none; background:none; }
+.row-toggle{
+  font-size:13px; color:var(--dim); padding:4px 6px 4px 2px; border-radius:var(--wobbly-sm);
+}
+.row-toggle:hover{ color:var(--ink); background:var(--chip); }
+.row-toggle .rt-note{ font-size:12.5px; color:var(--accent-ink); }
+.strip-fold{ font-size:12.5px; padding:3px 6px; border-radius:var(--wobbly-sm); }
+.strip-fold:hover{ background:var(--chip); }
+/* "Show reach on map" stays put on transit and walk, greyed, and says why. */
+.allin-toggle.disabled{ opacity:0.7; }
+
+/* Sliders: a track and a knob you can see; "No limit" is a setting, not a
+   switched-off control, so it keeps the solid track and the full knob. */
+input[type=range]{
+  background:
+    linear-gradient(var(--leaf),var(--leaf)) 0 6px / var(--fill,0%) 2px no-repeat,
+    linear-gradient(var(--field),var(--field)) 0 6px / 100% 2px no-repeat,
+    repeating-linear-gradient(to right, var(--field) 0 1px, transparent 1px 12.5%) 0 0 / 100% 4px no-repeat;
+}
+input[type=range].parked{
+  background:
+    linear-gradient(transparent,transparent) 0 6px / 0 2px no-repeat,
+    linear-gradient(var(--field),var(--field)) 0 6px / 100% 2px no-repeat,
+    repeating-linear-gradient(to right, var(--field) 0 1px, transparent 1px 12.5%) 0 0 / 100% 4px no-repeat;
+}
+input[type=range].parked::-webkit-slider-thumb{ background:var(--leaf); border-color:var(--leaf); }
+input[type=range].parked::-moz-range-thumb{ background:var(--leaf); border-color:var(--leaf); }
+.slider-row span.any{ color:var(--ink); }
+.slider-row .editable[hidden]{ display:none; }
+
+/* ── The city picker: what this is, then the cities, each line starting at
+   the same edge. A city with nothing up right now says so. */
+.city-card .city-intro{ font-size:15px; line-height:1.5; color:var(--ink); }
+.city-option .city-none{ color:var(--ink); font-weight:600; }
+#sourceNote{ padding:10px 13px; background:var(--card); border-radius:var(--wobbly-sm); line-height:1.55; }
+
+/* ── Phones and short landscape screens ── */
+@media (max-width: 760px), (max-height: 430px) and (max-width: 900px){
+  /* The page's own phone sizes, which the rules above had undone. */
+  .brand h1{ font-size:22px; line-height:1.1; }
+  .brand .sub{ display:none; }
+  #sidebar{ border-left:none; }
+  header{ padding:10px 14px 13px; }
+  #meta{ font-size:12px; padding:0; }
+  #browseAllBtn{ font-size:13px; padding:6px 12px; }
+
+  /* The cog's cell is a row of its own: no third column beside "Walk", and
+     no gap under the campus. */
+  #filterBar .control:has(#advToggle){
+    grid-column:1 / -1; grid-row:auto; flex-direction:row; align-items:center; justify-content:flex-start;
+    gap:8px; padding:0;
+  }
+  #filterBar .control:has(#advToggle) label{ display:block; order:1; font-size:13px; }
+  #filterBar .control:has(#advToggle) #advToggle{ order:0; }
+  #filterBar .control:has(#advToggle) .row-toggles{ order:2; width:auto; margin:0 0 0 auto; }
+  .strip-fold .rt-more{ position:static; width:auto; height:auto; overflow:visible; clip-path:none; white-space:nowrap; }
+  .strip-fold{ gap:.3em; }
+  .strip-fold .rt-chev{ margin-left:4px; }
+  /* Cells are spaced by the grid; hairlines under each read as underlines. */
+  #filterBar .control{ border-bottom:none; }
+  /* The chip rows stack, the drawn rule above them rather than through
+     the first one's name. */
+  #filterBar .chip-rows{ flex-direction:column; align-items:flex-start; gap:6px; padding:14px 0 0; }
+  #filterBar .chip-rows > .control-wide{ gap:2px; }
+}
+/* Portrait phones: the brand with the theme and language beside it, the city,
+   links and "All listings" under it, then the one line of small print. */
+@media (max-width:760px) and (min-height:431px){
+  header{
+    display:grid; grid-template-columns:auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"brand brand brand theme lang" "city links . all all" "meta meta meta meta refresh";
+    align-items:center; gap:6px 8px;
+  }
+  .brand{ grid-area:brand; flex-basis:auto; min-width:0; padding:0; }
+  #themeToggle, #langToggle, #cityBtn{ margin:0; align-self:center; }
+  #themeToggle{ grid-area:theme; justify-self:end; }
+  #langToggle{ grid-area:lang; }
+  #cityBtn{ grid-area:city; }
+  .links{ grid-area:links; padding:0; margin:0; }
+  #browseAllBtn{ grid-area:all; justify-self:end; margin:0; }
+  .refresh-wrap{ grid-area:refresh; }
+  #refreshBtn{ margin:0; }
+  #meta{ grid-area:meta; text-align:left; }
+}
+/* A phone on its side: one row like a laptop, and a map that leaves some page
+   to scroll by. */
+@media (max-height:430px) and (max-width:900px){
+  header{ flex-wrap:nowrap; align-items:center; gap:8px 14px; }
+  .brand{ flex:0 1 auto; padding:0; }
+  #themeToggle, #langToggle, #cityBtn, #browseAllBtn, #refreshBtn{ margin:0; align-self:center; flex:none; }
+  .links{ padding:0; flex:none; }
+  #meta{ flex:0 1 auto; min-width:0; text-align:right; }
+  #map{ height:60vh; min-height:0; }
+}
+
+/* ── Touch screens: room for a finger, and no zoom on focus ── */
+@media (pointer:coarse){
+  /* iOS zooms into any field under 16px and leaves the page zoomed. */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea{ font-size:16px; }
+  input[type=range]{ height:30px; background-position:0 14px, 0 14px, 0 8px; }
+  input[type=range]::-webkit-slider-thumb{ width:20px; height:24px; }
+  input[type=range]::-moz-range-thumb{ width:20px; height:24px; }
+  .slider-row .editable{ display:inline-flex; align-items:center; justify-content:flex-end; min-height:32px; padding:4px 2px; }
+  .allin-toggle{ min-height:32px; }
+  /* inline-flex (from the touch rule above) ate the spaces between text and
+     bold runs: "shortest queue0d". A button centres its own content, so
+     inline-block keeps the height and the spaces. */
+  .today-line button, #legalLink{ display:inline-block; }
+  .row-toggle, .strip-fold{ min-height:32px; }
+}
+
+/* (end of header rules)
