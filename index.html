@@ -7880,24 +7880,33 @@ const firstLoad = (async () => {
 // the full ~100 KB payload and re-renders when that timestamp actually moves.
 // Neither triggers a scrape.
 let serverScraping = false;
+let lastPollAt = Date.now();
 
 async function pollForChanges(){
   // Static build: there's no /api/status to ask, so watch the data file itself.
   // The scheduled scrape rewrites it roughly hourly, and a page left open
   // should pick that up without anyone reloading.
   if (dataSource === 'static') {
+    // A tab in the background doesn't need fresh listings; the visibility
+    // handler below checks as soon as it's looked at again.
+    if (document.hidden) return;
+    lastPollAt = Date.now();
     try {
-      const res = await fetch(staticDataUrl(currentCity || cityIndex.default),
-                              { cache: 'no-store' });
+      // no-cache, not no-store: the browser still asks every time, but with the
+      // file's ETag, so an unchanged file costs a 304 instead of the whole payload.
+      const city = currentCity || cityIndex.default;
+      const res = await fetch(staticDataUrl(city), { cache: 'no-cache' });
       if (!res.ok) return;
       const data = await res.json();
+      if (city !== (currentCity || cityIndex.default)) return;   // switched city meanwhile
       if (data.generated_at && data.generated_at !== lastGeneratedAt) {
         currentData = data;
         lastGeneratedAt = data.generated_at;
         noteVisit();
-        loadHistory(currentCity || cityIndex.default).then(() => render());
+        await loadHistory(city).catch(() => {});
         // A scheduled scrape can change which providers have listings, so the
-        // chips have to be rebuilt here too — not only on first load.
+        // chips have to be rebuilt here too, not only on first load. One render,
+        // once the history that goes with the new listings is in.
         applyProviderChrome();
         applyDataSourceChrome();
         render();
@@ -7948,6 +7957,11 @@ function nextPollDelay(){
   if (dataSource === 'static') return 15 * 60 * 1000;
   return 60000;
 }
+// Coming back to a tab that sat hidden past a poll: check straight away rather
+// than showing listings that may be an hour old until the next timer.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && dataSource === 'static' && Date.now() - lastPollAt > nextPollDelay()) pollForChanges();
+});
 // Run one immediately so a page loaded mid-scrape shows the right button state
 // straight away instead of up to a minute later.
 firstLoad
