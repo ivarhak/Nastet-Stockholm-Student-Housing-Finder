@@ -2250,7 +2250,7 @@
     <p data-i18n="lg_collect">There are no accounts, no sign-up and no tracking cookies. Visits are counted with <b>Cloudflare Web Analytics</b>, which sets no cookies and stores nothing on your device. When the page opens, your browser sends Cloudflare a short report: the page's address with everything after ? and # removed (so not the listing or shortlist a link pointed to), the site that linked you here, your browser and operating system, and how quickly the page loaded and responded to clicks. Those timings name the part of the page involved, such as a button or the map image that loaded first (a few kilometres of map), but not which listing or anything you typed. Cloudflare works out your country from your IP address and says it does not use the address to recognise or follow you. I see only totals (visits, which sites they came from, countries and browsers), never a single visitor. I do not record what you search for or which listings you look at. The one exception is the optional Discord bot, described below, and only if you start it yourself.</p>
 
     <h3 data-i18n="lg_device_h">What is stored on your device</h3>
-    <p data-i18n="lg_device">Everything you set up on this site is kept in your own browser and never sent anywhere: <code>nastet-theme</code> (light or dark), <code>nastet-profile</code> (the queue days, dates, budget and move-in window you entered), <code>nastet-marks</code> (listings you saved, applied to or hid), <code>nastet-compare</code> (your compare list), <code>nastet-seen</code> (which listings were up on your last visit and their queue days, for "since your last visit"), and display choices: <code>nastet-allin</code>, <code>nastet-iso</code>, <code>nastet-sort</code>, <code>nastet-mode</code>, <code>nastet-sidebar-off</code>, <code>nastet-rows-folded</code> and <code>nastet-dismissed</code> (tips you put away). "Forget this device" under Queues to join deletes all of them. A profile link or a shared shortlist carries its contents inside the link itself: anyone you send it to can read them, and nobody else. Calendar reminders are built in your browser and downloaded straight to you.</p>
+    <p data-i18n="lg_device">Everything you set up on this site is kept in your own browser and never sent anywhere: <code>nastet-theme</code> (light or dark), <code>nastet-profile</code> (the queue days, dates, budget and move-in window you entered), <code>nastet-marks</code> (listings you saved, applied to or hid), <code>nastet-compare</code> (your compare list), <code>nastet-seen</code> (which listings were up on your last visit and their queue days, for "since your last visit"), and display choices: <code>nastet-allin</code>, <code>nastet-iso</code>, <code>nastet-sort</code>, <code>nastet-mode</code>, <code>nastet-sidebar-off</code>, <code>nastet-rows-folded</code>, <code>nastet-youth</code> (whether youth housing shows), <code>nastet-city</code> (the city you last picked) and <code>nastet-dismissed</code> (tips you put away). "Forget this device" under Queues to join deletes all of them. A profile link or a shared shortlist carries its contents inside the link itself: anyone you send it to can read them, and nobody else. Calendar reminders are built in your browser and downloaded straight to you.</p>
 
     <h3 data-i18n="lg_third_h">Who your browser talks to</h3>
     <p data-i18n="lg_third">Loading any web page reveals your IP address to whoever serves it. This page is hosted on <b>GitHub Pages</b>, its map tiles come from <b>CARTO</b>, and visits are counted by <b>Cloudflare</b> (see above); everything else, the typefaces and the map library included, is served from this site itself. Those three companies see your IP address in their own logs, under their own privacy policies. From GitHub and CARTO I get nothing back: no report, no counts, no identities. From Cloudflare I get only the totals described above.</p>
@@ -2818,7 +2818,7 @@ const I18N = { sv: {
   lg_device_h: 'Vad som sparas på din enhet',
   lg_discord_h: 'Discord-boten (valfri)',
   lg_discord: 'Om du använder <code>/watch set</code> sparar boten, under ditt Discord-användar-id: stad, dina ködagar och datumet du angav dem, maxhyra, områden, om du vill ha varje ny bostad, id:t för din DM-kanal med boten och vilka bostäder den redan berättat om. Inget mer: inget namn, inga meddelanden. Det lagras hos <b>Cloudflare</b> (Workers KV), som kör boten, och Discord hanterar förstås meddelandena enligt sin egen policy. <code>/watch stop</code> raderar det direkt; en bevakning som ingen rört på sex månader raderas automatiskt.',
-  lg_device: 'Allt du ställer in här sparas i din egen webbläsare och skickas ingenstans: <code>nastet-theme</code> (ljust eller mörkt), <code>nastet-profile</code> (ködagar, datum, budget och inflyttningsfönster du fyllt i), <code>nastet-marks</code> (bostäder du sparat, sökt eller dolt), <code>nastet-compare</code> (din jämförelselista), <code>nastet-seen</code> (vilka bostäder som fanns vid ditt senaste besök och deras ködagar) samt visningsval: <code>nastet-allin</code>, <code>nastet-iso</code>, <code>nastet-sort</code>, <code>nastet-mode</code>, <code>nastet-sidebar-off</code>, <code>nastet-rows-folded</code> och <code>nastet-dismissed</code> (tips du stängt). "Glöm den här enheten" under Köer att gå med i raderar allt. En profillänk eller en delad lista bär sitt innehåll i själva länken: den du skickar den till kan läsa det, ingen annan. Kalenderpåminnelser skapas i din webbläsare och laddas ner direkt till dig.',
+  lg_device: 'Allt du ställer in här sparas i din egen webbläsare och skickas ingenstans: <code>nastet-theme</code> (ljust eller mörkt), <code>nastet-profile</code> (ködagar, datum, budget och inflyttningsfönster du fyllt i), <code>nastet-marks</code> (bostäder du sparat, sökt eller dolt), <code>nastet-compare</code> (din jämförelselista), <code>nastet-seen</code> (vilka bostäder som fanns vid ditt senaste besök och deras ködagar) samt visningsval: <code>nastet-allin</code>, <code>nastet-iso</code>, <code>nastet-sort</code>, <code>nastet-mode</code>, <code>nastet-sidebar-off</code>, <code>nastet-rows-folded</code>, <code>nastet-youth</code> (om ungdomsbostäder visas), <code>nastet-city</code> (staden du senast valde) och <code>nastet-dismissed</code> (tips du stängt). "Glöm den här enheten" under Köer att gå med i raderar allt. En profillänk eller en delad lista bär sitt innehåll i själva länken: den du skickar den till kan läsa det, ingen annan. Kalenderpåminnelser skapas i din webbläsare och laddas ner direkt till dig.',
   lg_third_h: 'Vem din webbläsare pratar med',
   lg_third: 'Att ladda vilken webbsida som helst avslöjar din IP-adress för den som levererar den. Den här sidan ligger på <b>GitHub Pages</b>, kartrutorna kommer från <b>CARTO</b> och besök räknas av <b>Cloudflare</b> (se ovan); allt annat, typsnitten och kartbiblioteket också, levereras från sidan själv. De tre företagen ser din IP-adress i sina egna loggar, under sina egna integritetspolicyer. Från GitHub och CARTO får jag ingenting tillbaka: ingen rapport, inga siffror, inga identiteter. Från Cloudflare får jag bara summorna som beskrivs ovan.',
   lg_rights_h: 'Dina rättigheter',
@@ -3669,6 +3669,10 @@ async function loadData(triggerRefresh){
     setRefreshing(true, true);
   }
   const city = currentCity || cityIndex.default;
+  // The history file (the trend lines and "usually goes for") is asked for
+  // alongside the listings rather than after them: it used to start only once
+  // the listings were in, and then render the page a second time.
+  const hist = loadHistory(city);
   // Another city picked while this one was on its way (the default city loads
   // behind the picker on a first visit): its answer is dropped, or the larger,
   // slower payload would land last and win.
@@ -3713,7 +3717,6 @@ async function loadData(triggerRefresh){
     }
   }
   lastGeneratedAt = currentData.generated_at;
-  loadHistory(city).then(() => render());
   pruneMarks();
   noteVisit();
   applyProviderChrome();
@@ -3723,7 +3726,13 @@ async function loadData(triggerRefresh){
     setRefreshing(false);
   }
   applyDataSourceChrome();
+  // One render with both files, unless the history is slow: then the listings
+  // go up first and the trends follow when it lands.
+  let late = false;
+  await Promise.race([hist, new Promise(r => setTimeout(() => { late = true; r(); }, 1500))]);
+  if (city !== (currentCity || cityIndex.default)) return;
   render();
+  if (late) hist.then(() => { if (city === (currentCity || cityIndex.default)) render(); });
 }
 
 // Header label, document title and the sliders whose sensible defaults differ
@@ -3765,8 +3774,12 @@ function applyCityChrome(){
   if (preferred && !commuteTouched) {
     const slider = document.getElementById('maxCommute');
     if (slider && Number(slider.value) !== preferred) {
+      // Set directly rather than by sending the slider an input event, which
+      // rendered the whole page once more in the middle of loading a city.
+      // loadData renders once, after this.
       slider.value = preferred;
-      slider.dispatchEvent(new Event('input'));
+      commuteExact = null;
+      applyCommute();
     }
   }
 }
@@ -3850,7 +3863,8 @@ function sortNote(){
   // below and be described as sorted "by rent" — a sort order for rows that
   // aren't there, and a wrong one.
   const parts = Object.entries(providerInfo).filter(([, info]) => info.count).map(([name, info]) => {
-    const abbr = info.abbr || name;
+    // Full names: a first-time visitor has no way to know what "BF" stands for.
+    const abbr = name;
     if (info.statesQueue) return `${abbr} ${t('sorted_queue', 'sorted by queue days')}`;
     if (info.statesApplicants) return `${abbr} ${t('sorted_applicants', 'by fewest applicants')}`;
     if (info.statesDeadline) return `${abbr} ${t('sorted_deadline', 'by deadline')}`;
@@ -5080,10 +5094,7 @@ function renderMap(){
           // sidebar is already showing them all and a click would have to pick.
           // Selects rather than opening the site directly — same reasoning as
           // the pin-based marker below.
-          if (!many) marker.on('click', () => {
-            if (rows[0].url && selectedListingId === rows[0].id) window.open(rows[0].url, '_blank');
-            else selectListing(rows[0].id);
-          });
+          if (!many) marker.on('click', () => selectListing(rows[0].id));
           attachHoverCard(marker, rows);
           pressable(marker);
           dressMarker(marker, `b:${name}:${address}`, rows, pinKeys);
@@ -5138,25 +5149,14 @@ function renderMap(){
     nameMarker(marker, `${l.address || l.area}${l.rent_sek ? ', ' + num(l.rent_sek) + ' kr' : ''}`);
     const who = l.landlord || (providerInfo[l.provider] || {}).abbr || l.provider;
     bindTip(marker, esc([l.address || l.area, l.rent_sek ? num(l.rent_sek) + '\u00A0kr' : null].filter(Boolean).join(' · ') + (who ? ` (${who})` : '')), { direction:'top' }, true);
-    // Selects the listing instead of leaving the page immediately — a pin
-    // gives no preview otherwise, unlike an SSSB area roundel which always
-    // opens into the sidebar list first. The card shown is the same row every
-    // other list uses, and clicking THAT still opens the site (handleRowClick
-    // already does that for any row with a url) — so this adds one look
-    // before the click that leaves the dashboard, it doesn't remove the
-    // one-click-through that every other row already offers.
-    // Two presses, deliberately: the first selects the ad and opens its card in
-    // the listings panel, the second leaves for the landlord's site. Going
-    // straight out on one click meant you could never just *look* at a pin.
+    // Selects the listing and shows its card in the listings panel, never
+    // leaves the page: the card's own "Apply at …" link is the way out, the
+    // same as on every row. (A second press used to open the landlord's site,
+    // which made a pin behave differently from the row it stands for.)
     //
-    // The handler is bound whether or not the ad carries a URL — it used to be
-    // `if (l.url)`, which meant an ad with no link (every ad in the example
-    // data, and any real one whose link didn't resolve) was simply unclickable:
-    // the pin was there, and pressing it did nothing at all.
-    marker.on('click', () => {
-      if (l.url && selectedListingId === l.id) window.open(l.url, '_blank');
-      else selectListing(l.id);
-    });
+    // The handler is bound whether or not the ad carries a URL: an ad with no
+    // link must still be selectable.
+    marker.on('click', () => selectListing(l.id));
     attachHoverCard(marker, [l]);
     dressMarker(marker, `p:${l.id}`, [l], pinKeys);
     markers.push(marker);
@@ -5432,7 +5432,7 @@ function badgeFor(l){
     return l.queue_days != null ? num(l.queue_days) + t('days', ' days') : t('days_unknown', 'not stated');
   }
   if (info.statesApplicants) {
-    return l.applicants != null ? `${l.applicants} ${t('applied', 'applied')}` : t('open_now', 'open now');
+    return l.applicants != null ? `${l.applicants} ${l.applicants === 1 ? t('applicant_1', 'applicant') : t('applicants_n', 'applicants')}` : t('open_now', 'open now');
   }
   if (info.statesDeadline) {
     return l.deadline ? t('apply_by', 'apply by ') + String(l.deadline).slice(0,10) : t('open_now', 'open now');
@@ -7096,7 +7096,7 @@ function hoverCardHtml(rows, heading){
       <div class="hc-sub">${esc(l.area || '')}${l.landlord && l.landlord !== l.provider ? ' · ' + esc(l.landlord) : ''}</div></div>
       ${l.rent_sek ? `<div class="hc-rent">${num(rentShown(l))}<span>${allInMode ? t('per_month_allin', 'kr / month all-in') : t('per_month_unit', 'kr / month')}</span></div>` : ''}</div>
     <div class="hc-facts">${facts}</div>
-    ${lead ? `<div class="hc-lead">${lead}${l.applicants != null ? `${NB}· <span class="nowrap">${l.applicants} ${t('applied', 'applied')}</span>` : ''}</div>` : ''}
+    ${lead ? `<div class="hc-lead">${lead}${l.applicants != null ? `${NB}· <span class="nowrap">${l.applicants} ${l.applicants === 1 ? t('applicant_1', 'applicant') : t('applicants_n', 'applicants')}</span>` : ''}</div>` : ''}
     <div class="hc-chips">${l.audience === 'youth' && (l.queue_resets || l.keeps_queue === false) ? `<span class="fact you warn">⚠ ${t('youth_resets', 'resets your queue time')}</span>` : ''}${you}${nz ? `<span class="fact nz nz-${l.noise.band}" title="${esc(NOISE_TITLE())}">${esc(nz)}</span>` : ''}</div>
     ${l.floorplan ? `<figure class="hc-plan"><img src="${esc(l.floorplan)}" alt="${t('fp_alt', 'Floor plan')}" loading="lazy" width="320">
       ${l.floorplan_src ? `<figcaption><a href="${esc(l.floorplan_src)}" target="_blank" rel="noopener">${t('fp_open', 'Original floor plan ↗')}</a></figcaption>` : ''}</figure>`
@@ -8085,7 +8085,7 @@ makeEditable(commuteInput, document.getElementById('maxCommuteLabel'), (want) =>
 });
 paintTrack(commuteInput, false);
 // A real pointer/keyboard interaction, as opposed to the synthetic `input`
-// event applyCityChrome() dispatches when it applies a city's own default.
+// change applyCityChrome() makes when it applies a city's own default.
 ['pointerdown', 'keydown'].forEach(ev =>
   document.getElementById('maxCommute').addEventListener(ev, () => { commuteTouched = true; }));
 
