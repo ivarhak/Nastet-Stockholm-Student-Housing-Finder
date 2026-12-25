@@ -371,6 +371,52 @@ input[type=range]::-moz-range-thumb{ border-radius:55% 55% 55% 55% / 65% 65% 40%
 /* (end of map rules) */
 
 /* ── Listings, rows and dialogs ──────────────────────────────────── */
+/* The row's marked actions, the hide-panel button and Clear selection: soft
+   corners like every other control, not square boxes. */
+.row-acts .mark, .row-go .mark, #sidebarHide, .clear-sel{ border-radius:var(--wobbly-sm); }
+#sidebarHide{ border:none; background:var(--chip); }
+.clear-sel{ border:none; background:var(--card); box-shadow:0 1px 1px var(--shadow), 2px 7px 14px -6px var(--shadow); }
+/* "Apply at SSSB ↗": the one action that leaves, drawn as a small button. */
+.go-link{ border-radius:var(--wobbly-sm); border-width:1.5px; font-size:12.5px; padding:5px 8px 6px; }
+.row-go{ column-gap:3px; }
+.row-go .mark{ padding-left:3px; padding-right:3px; }
+.go-link:hover{ background:color-mix(in srgb, var(--leaf) 12%, transparent); }
+.row-go .mark, .row-acts .mark{ font-size:13px; }
+/* The reason a card is featured, handwritten on its tape. */
+.listing-row.featured.has-why::before{ display:none; }
+.listing-row.featured .feat-why{
+  position:absolute; top:-12px; left:26px; margin:0; padding:2px 14px 3px; z-index:2;
+  background:var(--tape); clip-path:polygon(2% 8%, 98% 0, 100% 92%, 0 100%); transform:rotate(-2.5deg);
+  font-family:var(--hand); font-size:19px; font-weight:600; line-height:1.1; color:var(--ink);
+  letter-spacing:0; text-transform:none; white-space:nowrap; max-width:calc(100% - 40px); overflow:hidden; text-overflow:ellipsis;
+}
+.listing-row.featured.has-why{ padding-top:26px; }
+.q-usual{ font-size:12.5px; }
+.rent-why{ font-size:12.5px; }
+/* The row you just hid, keeping its place. */
+.undo-row{ border-top:none; background:var(--scribble) repeat-x left top; font-size:13.5px; }
+/* Your queue days, asked for in a pencilled note. */
+.qd-prompt{ border-radius:var(--wobbly); border-width:1.5px; font-size:13px; }
+.qd-prompt label{ font-family:var(--hand); font-size:20px; font-weight:600; color:var(--leaf); line-height:1; }
+.qd-prompt input{ font-size:14px; border-radius:var(--wobbly-sm); border-color:var(--border); }
+.qd-prompt button[type=submit]{ border-radius:var(--wobbly-sm); border-width:1.5px; font-size:13px; }
+#watchToggle .bell{ color:var(--leaf); }
+/* Pop-ups: the vine starts at the top-left corner, so the title starts past it;
+   and in Granskog a fine edge, since the card is the backdrop's colour. */
+.compare-head h3{ padding-left:22px; }
+@media (max-width:520px){ .compare-head h3{ padding-left:14px; } }
+:root:not([data-theme="light"]) .compare-box, :root:not([data-theme="light"]) .legal-card{
+  box-shadow:0 0 0 1px var(--border), 0 2px 3px var(--shadow), 4px 14px 30px -10px var(--shadow);
+}
+#legalClose{ border-radius:var(--wobbly-sm); background:var(--panel); }
+.legal-done{ border-radius:var(--wobbly); border-width:1.5px; font-size:13px; }
+.compare-table tbody th, .compare-table thead td{ background:var(--panel); }
+details.compare-foot summary{ font-size:12.5px; }
+@media (pointer:coarse){
+  .row-go .mark, .go-link, #watchDismiss, .qd-prompt button, .dc-back .link-btn{ min-height:32px; display:inline-flex; align-items:center; }
+  .row-acts{ gap:2px 6px; }
+  .qd-prompt input{ font-size:16px; }
+}
 
 /* (end of listing rules) */
 
