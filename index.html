@@ -794,6 +794,7 @@
   #cityBtn:hover{border-color:var(--leaf);}
   #cityBtn:focus-visible{outline:2px solid var(--leaf);outline-offset:2px;}
   #cityBtn[hidden]{display:none;}
+  #cityBtn.pending{visibility:hidden;}
 
   #cityPicker{
     position:fixed;inset:0;
@@ -1347,24 +1348,25 @@
   }
   .city-card p{ font-family:var(--display); font-size:13.5px; line-height:1.6; }
   #cityOptions{ gap:0; border-top:1px solid var(--rule); }
+  /* Name on top, what's there under it, so every city's line starts at the
+     same edge; the arrow sits to the right of both. */
   .city-option{
-    flex-direction:row; align-items:center; justify-content:space-between; gap:16px;
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:16px; row-gap:0;
     background:transparent; border:none; border-bottom:1px solid var(--rule);
     border-radius:0; padding:15px 4px;
   }
   .city-option:hover{ background:var(--card); border-color:var(--rule); }
   .city-option::after{
     content:'→'; font-family:var(--mono); font-size:14px; color:var(--accent-ink);
+    grid-column:2; grid-row:1 / span 2;
   }
-  .city-option .city-name{ font-family:var(--figure); font-stretch:118%; font-weight:800; font-size:21px; }
-  .city-option .city-meta{ font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; margin-top:5px; }
-  /* Narrow phones: the meta line ("126 listings · SSSB + Bostadsförmedlingen")
-     ran off a 320px screen beside the name; it gets its own line there. */
+  .city-option .city-name{ font-family:var(--figure); font-stretch:118%; font-weight:800; font-size:21px; grid-column:1; }
+  .city-option .city-meta{ font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; margin-top:5px; grid-column:1; }
+  .city-option .city-none{ color:var(--accent-ink); font-weight:600; }
+  .city-card .city-intro{ color:var(--ink); margin-bottom:8px; }
   @media (max-width:480px){
     #cityPicker{ padding:12px; }
     .city-card{ padding:22px 18px 18px; }
-    .city-option{ flex-wrap:wrap; row-gap:0; }
-    .city-option .city-meta{ order:3; flex-basis:100%; }
   }
   .wip-tag{ border-radius:0; background:transparent; border:1px solid var(--ochre); color:var(--accent-ink); }
 
@@ -1986,8 +1988,9 @@
 </div>
 
 <div id="cityPicker" hidden>
-  <div class="city-card">
-    <h2 data-i18n="city_q">Which city?</h2>
+  <div class="city-card" role="dialog" aria-modal="true" aria-labelledby="cityTitle" aria-describedby="cityIntro">
+    <h2 id="cityTitle" data-i18n="city_q">Which city?</h2>
+    <p id="cityIntro" class="city-intro" data-i18n="city_intro">Nästet shows the student rooms and flats you can queue for on one map, with your commute to campus.</p>
     <p data-i18n="city_help">Pick where you're studying. You can change it any time from the header.</p>
     <div id="cityOptions"></div>
   </div>
@@ -2024,8 +2027,10 @@
 
   <!-- Reopens the city picker. Hidden whenever there's only one city to pick,
        same idiom as the Shops chip: a control that can't change anything is
-       worse than no control. It appears by itself once a second city ships. -->
-  <button id="cityBtn" hidden title="Change city" data-i18n-title="change_city">
+       worse than no control. It appears by itself once a second city ships.
+       Until the city list has loaded it keeps its place but isn't shown
+       (.pending), so the header doesn't shift when it arrives. -->
+  <button id="cityBtn" class="pending" title="Change city" data-i18n-title="change_city">
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/>
@@ -2736,6 +2741,8 @@ const I18N = { sv: {
   // (end of listing strings)
 
   // ── Header, filters, first visit and theme ──
+  city_intro: 'Nästet visar studentrum och studentlägenheter du kan köa till på en karta, med restiden till ditt campus.',
+  city_none: 'Inget utlagt just nu',
 
   // (end of header strings)
 
@@ -3251,13 +3258,23 @@ async function loadData(triggerRefresh){
     setRefreshing(true, true);
   }
   const city = currentCity || cityIndex.default;
+  // Another city picked while this one was on its way (the default city loads
+  // behind the picker on a first visit): its answer is dropped, or the larger,
+  // slower payload would land last and win.
+  const stale = () => {
+    if (city === (currentCity || cityIndex.default)) return false;
+    if (triggerRefresh) { myRefreshInFlight = false; setRefreshing(false); }
+    return true;
+  };
   try {
     if (!HAS_API) throw new Error('static host');
     const url = triggerRefresh
       ? `/api/refresh?city=${encodeURIComponent(city)}` : apiListingsUrl(city);
     const res = await fetch(url, { method: triggerRefresh ? 'POST' : 'GET' });
     if (!res.ok) throw new Error('bad response');
-    currentData = await res.json();
+    const data = await res.json();
+    if (stale()) return;
+    currentData = data;
     dataSource = 'server';
   } catch (e) {
     try {
@@ -3265,9 +3282,12 @@ async function loadData(triggerRefresh){
       // rather than whatever the CDN cached for this URL.
       const res = await fetch(staticDataUrl(city), { cache: 'no-store' });
       if (!res.ok) throw new Error('no static data');
-      currentData = await res.json();
+      const data = await res.json();
+      if (stale()) return;
+      currentData = data;
       dataSource = 'static';
     } catch (e2) {
+      if (stale()) return;
       if (HAS_API) {
         currentData = DEMO_DATA;
         dataSource = 'demo';
@@ -3303,6 +3323,7 @@ function applyCityChrome(){
   const many = ids.length > 1;
   const btn = document.getElementById('cityBtn');
   btn.hidden = !many;
+  btn.classList.remove('pending');
   const name = (currentData && currentData.city_name)
     || (cityIndex.cities[currentCity] || {}).name || '';
   if (many && name) document.getElementById('cityBtnLabel').textContent = name;
@@ -3583,45 +3604,89 @@ function applyProviderChrome(){
 // for Ivar to discover after picking. Hand-remove an id here once it's caught up.
 const WIP_CITIES = new Set(['goteborg', 'lund']);
 
+// The last city picked, so a return visit to the bare address goes straight
+// there; the picker stays one click away on the city button.
+const CITY_KEY = 'nastet-city';
+function rememberCity(id){
+  try { if (id) localStorage.setItem(CITY_KEY, id); } catch (e) { /* private window: ask again next time */ }
+}
+function rememberedCity(){
+  try { const id = localStorage.getItem(CITY_KEY); return id && cityIndex.cities[id] ? id : null; }
+  catch (e) { return null; }
+}
+
+// A dialog: the page behind it is inert while it's open, Tab stays inside, and
+// closing hands focus back to whatever opened it.
+let pickerOpener = null;
+function setPageInert(on){
+  document.querySelectorAll('body > header, body > main, body > .skip-link').forEach(el => { el.inert = on; });
+}
+
 function openCityPicker(){
   const box = document.getElementById('cityOptions');
   box.innerHTML = '';
-  Object.entries(cityIndex.cities).forEach(([id, c]) => {
+  // A city with nothing listed right now still gets its line (it's seasonal),
+  // after the ones that have something.
+  Object.entries(cityIndex.cities)
+    .sort(([, a], [, b]) => (a.listings === 0) - (b.listings === 0))
+    .forEach(([id, c]) => {
     const b = document.createElement('button');
     b.className = 'city-option';
     b.type = 'button';
-    const bits = [];
-    if (c.listings != null) bits.push(`${c.listings} ${c.listings === 1
-      ? t('listings_one', 'listing') : t('listings_many', 'listings')}`);
-    if (c.providers && c.providers.length) bits.push(c.providers.join(' + '));
+    const none = c.listings === 0;
+    b.classList.toggle('empty', none);
     b.innerHTML = `<span class="city-name"></span><span class="city-meta"></span>`;
     b.querySelector('.city-name').textContent = c.name;
     if (WIP_CITIES.has(id)) {
-      // Appended *inside* .city-name, not as a sibling: .city-option is a
-      // column flex container, so a sibling span becomes its own flex item
-      // and stretches into a full-width row instead of sitting next to the
-      // name (caught in a real-browser screenshot before this fix).
+      // Appended *inside* .city-name, not as a sibling, so it sits next to
+      // the name rather than taking a grid cell of its own.
       const tag = document.createElement('span');
       tag.className = 'wip-tag';
       tag.textContent = t('wip', 'Work in progress');
       b.querySelector('.city-name').appendChild(tag);
     }
-    b.querySelector('.city-meta').textContent = bits.join(' · ');
+    const meta = b.querySelector('.city-meta');
+    if (none) {
+      const n = document.createElement('span');
+      n.className = 'city-none';
+      n.textContent = t('city_none', 'Nothing listed right now');
+      meta.appendChild(n);
+    } else if (c.listings != null) {
+      meta.appendChild(document.createTextNode(`${num(c.listings)} ${c.listings === 1
+        ? t('listings_one', 'listing') : t('listings_many', 'listings')}`));
+    }
+    if (c.providers && c.providers.length) {
+      meta.appendChild(document.createTextNode((meta.textContent ? ' · ' : '') + c.providers.join(' + ')));
+    }
     b.addEventListener('click', () => selectCity(id));
     box.appendChild(b);
   });
-  document.getElementById('cityPicker').hidden = false;
+  const picker = document.getElementById('cityPicker');
+  if (picker.hidden) pickerOpener = document.activeElement;
+  picker.hidden = false;
+  setPageInert(true);
   const first = box.querySelector('button');
   if (first) first.focus();
+}
+
+function hidePicker(restoreFocus){
+  const picker = document.getElementById('cityPicker');
+  if (picker.hidden) return;
+  picker.hidden = true;
+  setPageInert(false);
+  if (restoreFocus) {
+    const back = pickerOpener && pickerOpener.isConnected && pickerOpener !== document.body
+      ? pickerOpener : document.getElementById('cityBtn');
+    if (back && !back.hidden) back.focus();
+  }
+  pickerOpener = null;
 }
 
 // Escape or a click outside the card closes the picker — but only once a city
 // is showing behind it; on a first visit it's the way in.
 function closeCityPicker(){
   if (!currentData) return;
-  document.getElementById('cityPicker').hidden = true;
-  const btn = document.getElementById('cityBtn');
-  if (btn && !btn.hidden) btn.focus();
+  hidePicker(true);
 }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !document.getElementById('cityPicker').hidden) closeCityPicker();
@@ -3629,18 +3694,37 @@ document.addEventListener('keydown', e => {
 document.getElementById('cityPicker').addEventListener('click', e => {
   if (e.target.id === 'cityPicker') closeCityPicker();
 });
+document.getElementById('cityPicker').addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const stops = [...document.querySelectorAll('#cityOptions button')];
+  if (!stops.length) return;
+  const at = stops.indexOf(document.activeElement);
+  if (e.shiftKey && at <= 0) { e.preventDefault(); stops[stops.length - 1].focus(); }
+  else if (!e.shiftKey && (at === -1 || at === stops.length - 1)) { e.preventDefault(); stops[0].focus(); }
+});
 
 function selectCity(id){
-  document.getElementById('cityPicker').hidden = true;
-  if (id === currentCity) return;
+  hidePicker(true);
+  rememberCity(id);
+  // Already the city loaded (or loading) behind the picker: nothing to fetch,
+  // but the address should say so, or a reload asks again.
+  const shown = currentData && (currentData.city || cityIndex.default);
+  if (id === currentCity && (!currentData || shown === id)) {
+    if (cityFromHash() !== id) history.replaceState(null, '', '#' + id);
+    return;
+  }
   // Deliberately does NOT set currentCity here. Writing the fragment fires
   // hashchange, and that handler is the single place a city change is applied —
   // setting it first made the handler's `id !== currentCity` guard false, so
   // the URL changed and the payload never reloaded. The one case with no event
-  // to wait for is a hash that already reads this city (a bogus-hash reload),
-  // which is why that branch loads directly.
-  if (cityFromHash() === id) { currentCity = id; loadData(false); }
-  else location.hash = id;
+  // to wait for is a hash that already reads this city (a bogus-hash reload,
+  // or a page left showing another city), which is why that branch loads
+  // directly.
+  if (cityFromHash() === id || id === currentCity) {
+    if (cityFromHash() !== id) history.replaceState(null, '', '#' + id);
+    currentCity = id;
+    loadData(false);
+  } else location.hash = id;
 }
 
 // Static builds have no server to ask for a re-scrape, so the Refresh button
@@ -5528,11 +5612,14 @@ function hiddenFooter(n){
 // collected yet. Missing file (first deploys, local --serve) = all gates shut.
 let historyData = null;
 async function loadHistory(city){
+  let data = null;
   try {
     const res = await fetch(`./history-${city}.json`, { cache: 'no-store' });
-    historyData = res.ok ? await res.json() : null;
-  } catch (e) { historyData = null; }
-  if (historyData && historyData.city && historyData.city !== city) historyData = null;
+    data = res.ok ? await res.json() : null;
+  } catch (e) { data = null; }
+  // Same guard as loadData: a city switched away from keeps its history to itself.
+  if (city !== (currentCity || cityIndex.default)) return;
+  historyData = data && data.city && data.city !== city ? null : data;
 }
 function gate(name){
   return (historyData && historyData.gates && historyData.gates[name]) || null;
@@ -7107,9 +7194,10 @@ document.getElementById('cityBtn').addEventListener('click', openCityPicker);
 // city change rather than two that can disagree.
 window.addEventListener('hashchange', () => {
   const id = cityFromHash();
+  if (id) rememberCity(id);
   if (id && id !== currentCity) {
     currentCity = id;
-    document.getElementById('cityPicker').hidden = true;
+    hidePicker(false);
     // Ids and area names belong to one city's payload.
     selectedArea = null;
     selectedListingId = null;
@@ -7128,14 +7216,22 @@ const firstLoad = (async () => {
   profileFromUrl();
   await loadCityIndex();
   const ids = Object.keys(cityIndex.cities);
+  STORE_KEYS.push(CITY_KEY);   // "Forget this device" forgets it too
   currentCity = cityFromHash() || (ids.length === 1 ? ids[0] : null);
-  if (!currentCity) {
+  if (currentCity) rememberCity(cityFromHash());
+  else if ((currentCity = rememberedCity())) {
+    // Been here before: straight to that city, and say so in the address.
+    if (!location.hash) history.replaceState(null, '', '#' + currentCity);
+  } else {
     openCityPicker();
     // Show the default city behind the picker rather than an empty shell, so
     // dismissing it or picking the default costs no extra load.
     currentCity = cityIndex.default;
   }
   await loadData(false);
+  // Another city picked while the default was loading: its own load is still
+  // on the way, and everything below needs a payload.
+  while (!currentData) await new Promise(r => setTimeout(r, 50));
   renderProfile();
   renderCompareBar();
   selectionFromUrl();
