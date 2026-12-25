@@ -4,7 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Nästet: student housing in Sweden</title>
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM5NjY5NEEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTYuNSAyOS41QzcgNDIuNSAxNi41IDUxLjUgMzIgNTEuNVM1NyA0Mi41IDU3LjUgMjkuNSIgc3Ryb2tlLXdpZHRoPSIzLjQiLz48cGF0aCBkPSJNMTAgMjYuNUMxMiAzNy41IDIwIDQ1LjUgMzEuNSA0NyIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNNTQgMjYuNUM1MiAzNy41IDQ0IDQ1LjUgMzIuNSA0NyIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48L2c+PHBhdGggZD0iTTEzLjggMjMuNGM0LjQtMSA2LjUtMiA5LTQuNSA0LTQgOS40LTcuNCAxNS02LjEgNS4yIDEuMiA4LjYgNS4yIDguNyAxMCAuMSA1LjgtMy4yIDExLTguNyAxMy02IDIuMi0xMy42LjgtMTguMS0yLjgtMi44LTIuMi00LjktNS45LTUuOS05LjZ6IiBmaWxsPSIjNUM4QUI4Ii8+PHBhdGggZD0iTTQ2LjQgMTkuOSA1My42IDIzIDQ2LjcgMjYuMVoiIGZpbGw9IiNGNEIyM0MiLz48cGF0aCBkPSJNMzQuOCAyMS40YzEtMS45IDMuNy0xLjkgNC44IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIzMUYyMCIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMC44IDI5LjljNC4zIDQuNCAxMS43IDUuMSAxNy42IDEuNC0zLjIgNi0xMi41IDYuNC0xNy42LTEuNHoiIGZpbGw9IiNmZmYiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM5NjY5NEEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTggMzIuNUMxNiA0MS41IDI0IDQ2IDM0LjUgNDYiIHN0cm9rZS13aWR0aD0iMi42Ii8+PHBhdGggZD0iTTU2IDMyLjVDNDggNDEuNSA0MCA0NiAyOS41IDQ2IiBzdHJva2Utd2lkdGg9IjIuNiIvPjxwYXRoIGQ9Ik0xMS41IDI5LjVDMTkgMzUuNSAyNi41IDM4LjggMzUgMzkuMyIgc3Ryb2tlLXdpZHRoPSIyLjIiLz48cGF0aCBkPSJNNTIuNSAzMEM0NS41IDM2IDM4IDM5LjMgMjkuNSAzOS42IiBzdHJva2Utd2lkdGg9IjIuMiIvPjxwYXRoIGQ9Ik0xNCA0My41QzI0IDQ3LjUgMzQgNDguMyA0NiA0NS41IiBzdHJva2Utd2lkdGg9IjIiLz48L2c+PC9zdmc+" />
+<!-- Files rather than a data URI: search engines build result icons from a
+     crawlable URL, and plenty of clients ask for /favicon.ico regardless. -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.ico" sizes="48x48" />
 <!-- Lets the site be added to a phone's Home Screen as an app rather than a
      bookmark; the apple-touch-icon is what iOS puts there, or it screenshots
      the page. -->
@@ -16,6 +19,9 @@
      no longer waits on two more hosts. Same files, same OFL/BSD licences —
      see vendor/. -->
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+<!-- The map tiles are the largest thing on first paint. Plain images, not
+     CORS requests, so no crossorigin here or the warm connection goes unused. -->
+<link rel="preconnect" href="https://basemaps.cartocdn.com" />
 <link rel="preload" href="vendor/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -451,6 +457,20 @@
   }
   #sourceNote[hidden]{display:none;}
   #sourceNote a{color:var(--teal);}
+
+  /* Skip links: out of sight until a keyboard reaches them. */
+  .skip-link{
+    position:fixed; left:12px; top:-60px; z-index:3000;
+    padding:8px 14px; background:var(--card); color:var(--ink);
+    border:2px solid var(--leaf); font:600 13px/1.2 var(--display); text-decoration:none;
+  }
+  .skip-link:focus{ top:12px; outline:none; }
+  /* With JavaScript off, say why the page is empty and where the listings are. */
+  .noscript-note{
+    position:relative; z-index:3000; padding:12px 18px; background:var(--card); color:var(--ink);
+    border-bottom:2px solid var(--ochre); font:14px/1.5 var(--display);
+  }
+  .noscript-note a{ color:var(--teal); }
 
   /* ── Main layout ─────────────────────────────────────── */
   main{
@@ -1938,6 +1958,17 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#sidebar" data-i18n="skip_list">Skip to listings</a>
+<a class="skip-link" href="#filters" data-i18n="skip_filters">Skip to filters</a>
+<noscript>
+  <div class="noscript-note">
+    The map and the list need JavaScript, which is turned off or blocked here.
+    The listings themselves are on the landlords' own sites:
+    <a href="https://sssb.se">sssb.se</a>, <a href="https://bostad.stockholm.se">bostad.stockholm.se</a>,
+    <a href="https://www.sbsstudent.se">sbsstudent.se</a>, <a href="https://www.afbostader.se">afbostader.se</a>
+    and <a href="https://www.sgs.se">sgs.se</a>.
+  </div>
+</noscript>
 
 <div id="banner"></div>
 
@@ -2062,8 +2093,8 @@
        current state, the tooltip is the action. The choice lives in ?lang=sv
        rather than storage — same reasoning as the city fragment, and it makes
        the Swedish page a real URL that can be linked and indexed. -->
-  <button id="langToggle" title="Byt till svenska" aria-label="Byt till svenska">
-    <span id="langToggleLabel">EN</span>
+  <button id="langToggle" title="Byt till svenska">
+    <span id="langToggleLabel">EN</span><span class="sr-title" id="langToggleAction" lang="sv">, byt till svenska</span>
   </button>
 
   <div id="meta">
@@ -2104,6 +2135,7 @@
   <!-- Filter strip lives in the map column, not the full-width bar, so the
        sidebar's tabs and listings start directly under the header. -->
   <div class="map-col">
+    <section id="filters" aria-label="Filters" data-i18n-label="fs_label">
     <!-- The whole filter strip folded to one line: what's set, and a way back. -->
     <button type="button" id="filterSummary" hidden aria-expanded="false" aria-controls="filterBar">
       <span class="fs-label" data-i18n="fs_label">Filters</span>
@@ -2112,7 +2144,7 @@
     </button>
     <div id="filterBar">
     <div class="control">
-      <label data-i18n="campus">Campus</label>
+      <label for="schoolSelect" data-i18n="campus">Campus</label>
       <select id="schoolSelect" title="Centre the map and measure commutes from here"></select>
       <button type="button" id="campusBtn" class="allin-toggle campus-btn" hidden data-i18n="cm_open">Campus map &amp; room finder</button>
     </div>
@@ -2246,6 +2278,7 @@
       <div class="adv-hint" data-i18n="adv_hint">Floor 0 is <em>bottenvåning</em>. "Min contract" only excludes
         listings that state a <em>Max N år</em> cap below it. A listing with no stated cap always passes.</div>
     </div>
+    </section>
 
     <div id="map"></div>
     <div id="campusPanel" hidden role="region" aria-labelledby="campusTitle">
@@ -2261,7 +2294,7 @@
 
   </div>
 
-  <div id="sidebar">
+  <div id="sidebar" role="region" aria-label="Listings" data-i18n-label="sb_region">
     <div class="tabs">
       <button id="tabListings" class="active" onclick="switchTab('listings')" data-i18n="tab_listings">LISTINGS</button>
       <button id="tabQueues" onclick="switchTab('queues')" data-i18n="tab_queues">QUEUES TO JOIN</button>
@@ -2741,6 +2774,7 @@ const I18N = { sv: {
   // (end of listing strings)
 
   // ── Header, filters, first visit and theme ──
+  skip_list: 'Hoppa till bostäderna', skip_filters: 'Hoppa till filtren', sb_region: 'Bostäder',
   city_intro: 'Nästet visar studentrum och studentlägenheter du kan köa till på en karta, med restiden till ditt campus.',
   city_none: 'Inget utlagt just nu',
 
@@ -2817,10 +2851,20 @@ function applyLang(next, rerender){
     el.setAttribute('title', v);
     if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', v);
   });
+  // Names for landmarks, which have no visible text of their own.
+  document.querySelectorAll('[data-i18n-label]').forEach(el => {
+    if (el.dataset.i18nLabelEn === undefined) el.dataset.i18nLabelEn = el.getAttribute('aria-label') || '';
+    el.setAttribute('aria-label', t(el.dataset.i18nLabel, el.dataset.i18nLabelEn));
+  });
   const btn = document.getElementById('langToggle');
   document.getElementById('langToggleLabel').textContent = lang === 'sv' ? 'SV' : 'EN';
+  // Named "EN, byt till svenska": what's on the button first, so a voice
+  // command can use it, then the action, read in the language it's written in.
   const action = lang === 'sv' ? 'Switch to English' : 'Byt till svenska';
-  btn.title = action; btn.setAttribute('aria-label', action);
+  btn.title = action;
+  const say = document.getElementById('langToggleAction');
+  say.textContent = ', ' + action.charAt(0).toLowerCase() + action.slice(1);
+  say.lang = lang === 'sv' ? 'en' : 'sv';
   // Everything above is markup the HTML owns. These are the parts JS writes,
   // so they only change language when their renderer runs again — and both of
   // these are written during startup, before this function first runs, so they
@@ -7190,6 +7234,22 @@ document.addEventListener('keydown', (e) => {
 });
 
 document.getElementById('cityBtn').addEventListener('click', openCityPicker);
+
+// Skip links move focus themselves rather than following the href: writing
+// #sidebar into the address would replace the city there.
+document.querySelectorAll('.skip-link').forEach(a => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  let target;
+  if (a.getAttribute('href') === '#filters') {
+    target = document.querySelector('.map-col.strip-folded') ? document.getElementById('filterSummary')
+                                                              : document.getElementById('schoolSelect');
+  } else {
+    if (sidebarOff) setSidebar(false);
+    target = document.getElementById('tabListings');
+  }
+  target.focus();
+  target.scrollIntoView({ block: 'nearest' });
+}));
 // Back/forward and our own writes both land here, so there is one path into a
 // city change rather than two that can disagree.
 window.addEventListener('hashchange', () => {

@@ -191,7 +191,7 @@ jobs:
           # Home Screen. sw.js is only used by classic.html now (its in-page
           # watch shows notifications through it); the main page has the
           # Discord bot instead and registers no worker.
-          cp sw.js manifest.webmanifest icon-180.png icon-192.png icon-512.png _site/
+          cp sw.js manifest.webmanifest icon-180.png icon-192.png icon-512.png favicon.svg favicon.ico _site/
           # Fonts, Leaflet and the QR encoder are served from the site itself
           # rather than Google Fonts and cdnjs — see the comment in index.html.
           cp -r vendor _site/
