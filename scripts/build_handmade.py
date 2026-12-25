@@ -9,7 +9,7 @@ feature added to index.html shows up in both without being written twice:
   * handmade/handmade.css goes in after it, with the palettes (Äng, light, and
     Granskog, dark), the typefaces and the reshaped pieces;
   * the logo gets a few leaves in its nest, and the theme follows daylight
-    where the map is until you pick one (handmade/theme.js).
+    where the visitor is until they pick one (handmade/theme.js).
 
 The handmade look is the site's front page. The publish workflow runs:
 
