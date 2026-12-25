@@ -6,8 +6,12 @@
 //           time. In a Stockholm December that's dark from about half past
 //           three, much like outside. The default.
 //   light, dark — fixed, until changed.
-// The toggle goes auto → the opposite of what auto shows → the same as auto
-// (now fixed) → auto, so the first click always changes what you see.
+// Every click changes what you see. From auto it goes to the opposite of what
+// auto shows; from that, back to auto. A fixed choice that matches what auto
+// shows right now goes to the other one, since auto would look the same.
+//
+// It also keeps <meta name="theme-color"> in step, so a phone's browser bar
+// matches the page.
 //
 // Loaded in <head>, before the page's own script, which calls hmTheme.resolve()
 // for the theme to start with; setting data-theme here as well means the page
@@ -17,8 +21,11 @@
   const PLACES = { stockholm: [59.33, 18.07, 'Stockholm'], goteborg: [57.71, 11.97, 'Göteborg'], lund: [55.70, 13.19, 'Lund'] };
   const DAWN = -6;   // civil twilight, in degrees of sun altitude
 
+  // The city in the address, or the one picked last time (the page goes
+  // straight there when the address names none).
   function place() {
-    const id = (location.hash || '').replace(/^#/, '').toLowerCase();
+    let id = (location.hash || '').replace(/^#/, '').toLowerCase();
+    if (!PLACES[id]) { try { id = localStorage.getItem('nastet-city') || ''; } catch (e) { id = ''; } }
     return PLACES[id] || PLACES.stockholm;
   }
 
@@ -60,7 +67,24 @@
   }
 
   let mode = savedMode();
-  const resolve = () => (mode === 'auto' ? (daylight() ? 'light' : 'dark') : mode);
+  const autoNow = () => (daylight() ? 'light' : 'dark');
+  const resolve = () => (mode === 'auto' ? autoNow() : mode);
+  // The mode a click goes to: never one that looks the same as now.
+  const nextMode = () => {
+    const a = autoNow(), other = a === 'light' ? 'dark' : 'light';
+    return mode === 'auto' || mode === a ? other : 'auto';
+  };
+
+  const CHROME = { light: '#F4EFE3', dark: '#151C15' };
+  function paintChrome(theme) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.appendChild(meta);
+    }
+    meta.content = CHROME[theme] || CHROME.light;
+  }
 
   const sv = () => typeof lang !== 'undefined' && lang === 'sv';
   const hhmm = d => d.toLocaleTimeString(sv() ? 'sv-SE' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
@@ -71,38 +95,44 @@
     resolve,
     // One click: the new theme to show, with the mode saved.
     cycle(current) {
-      const autoNow = daylight() ? 'light' : 'dark';
-      const other = autoNow === 'light' ? 'dark' : 'light';
-      mode = mode === 'auto' ? other : mode === other ? autoNow : 'auto';
+      mode = nextMode();
       try { localStorage.setItem(KEY, mode); } catch (e) { /* not saved, still applied */ }
       return resolve();
     },
     // The toggle's label and tooltip, after the page has written its own.
+    // The tooltip, and the button's name, start with what the button shows.
     decorate(btn, light) {
       const label = document.getElementById('themeToggleLabel');
       const city = place()[2];
       const at = mode === 'auto' && nextSwitch();
-      let tip;
-      if (mode === 'auto') {
-        tip = sv()
-          ? `Auto: följer dagsljuset i ${city}${at ? `, ${light ? 'mörkt' : 'ljust'} från ${hhmm(at)}` : ''}. Klicka för ${light ? 'mörkt' : 'ljust'}.`
-          : `Auto: follows daylight in ${city}${at ? `, ${light ? 'dark' : 'light'} from ${hhmm(at)}` : ''}. Click for ${light ? 'dark' : 'light'}.`;
-      } else {
-        const back = (light ? 'light' : 'dark') === (daylight() ? 'light' : 'dark');
-        tip = sv()
-          ? `${light ? 'Alltid ljust' : 'Alltid mörkt'}. Klicka för ${back ? 'auto, efter dagsljuset' : (light ? 'mörkt' : 'ljust')}.`
-          : `${light ? 'Always light' : 'Always dark'}. Click for ${back ? 'auto, by daylight' : (light ? 'dark' : 'light')}.`;
-      }
+      const next = nextMode();
+      const word = sv() ? (light ? 'Ljust' : 'Mörkt') : (light ? 'Light' : 'Dark');
+      const shown = mode === 'auto' ? 'Auto' : word;
+      const click = sv()
+        ? (next === 'auto' ? `Klicka för auto, som följer dagsljuset (${autoNow() === 'light' ? 'ljust' : 'mörkt'} nu).` : `Klicka för ${next === 'light' ? 'ljust' : 'mörkt'}.`)
+        : (next === 'auto' ? `Click for auto, which follows daylight (${autoNow()} now).` : `Click for ${next}.`);
+      const tip = mode === 'auto'
+        ? (sv()
+          ? `Auto: följer dagsljuset i ${city}${at ? `, ${light ? 'mörkt' : 'ljust'} från ${hhmm(at)}` : ''}. ${click}`
+          : `Auto: follows daylight in ${city}${at ? `, ${light ? 'dark' : 'light'} from ${hhmm(at)}` : ''}. ${click}`)
+        : (sv() ? `${word}, alltid. ${click}` : `${word}, always. ${click}`);
       btn.title = tip;
       btn.setAttribute('aria-label', tip);
       btn.dataset.mode = mode;
-      if (label) label.textContent = mode === 'auto' ? 'Auto' : (sv() ? (light ? 'Ljust' : 'Mörkt') : (light ? 'Light' : 'Dark'));
+      if (label) label.textContent = shown;
+      paintChrome(light ? 'light' : 'dark');
     },
     // Calls back with the new theme when auto crosses dawn or dusk: checked
     // every few minutes, and straight away when the tab comes back or the
     // city changes.
     watch(apply) {
-      const check = () => { const t = resolve(); if (t !== document.documentElement.getAttribute('data-theme')) apply(t); };
+      const check = () => {
+        const t = resolve();
+        if (t !== document.documentElement.getAttribute('data-theme')) { apply(t); return; }
+        // Same theme, but what the next click does may have changed at dusk.
+        const btn = document.getElementById('themeToggle');
+        if (btn) window.hmTheme.decorate(btn, t === 'light');
+      };
       setInterval(check, 5 * 60000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
       window.addEventListener('hashchange', check);
@@ -110,4 +140,5 @@
   };
 
   document.documentElement.setAttribute('data-theme', resolve());
+  paintChrome(resolve());
 })();

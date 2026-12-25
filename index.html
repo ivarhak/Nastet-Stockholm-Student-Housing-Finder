@@ -4,7 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Nästet: student housing in Sweden</title>
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM5NjY5NEEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTYuNSAyOS41QzcgNDIuNSAxNi41IDUxLjUgMzIgNTEuNVM1NyA0Mi41IDU3LjUgMjkuNSIgc3Ryb2tlLXdpZHRoPSIzLjQiLz48cGF0aCBkPSJNMTAgMjYuNUMxMiAzNy41IDIwIDQ1LjUgMzEuNSA0NyIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNNTQgMjYuNUM1MiAzNy41IDQ0IDQ1LjUgMzIuNSA0NyIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48L2c+PHBhdGggZD0iTTEzLjggMjMuNGM0LjQtMSA2LjUtMiA5LTQuNSA0LTQgOS40LTcuNCAxNS02LjEgNS4yIDEuMiA4LjYgNS4yIDguNyAxMCAuMSA1LjgtMy4yIDExLTguNyAxMy02IDIuMi0xMy42LjgtMTguMS0yLjgtMi44LTIuMi00LjktNS45LTUuOS05LjZ6IiBmaWxsPSIjNUM4QUI4Ii8+PHBhdGggZD0iTTQ2LjQgMTkuOSA1My42IDIzIDQ2LjcgMjYuMVoiIGZpbGw9IiNGNEIyM0MiLz48cGF0aCBkPSJNMzQuOCAyMS40YzEtMS45IDMuNy0xLjkgNC44IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIzMUYyMCIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMC44IDI5LjljNC4zIDQuNCAxMS43IDUuMSAxNy42IDEuNC0zLjIgNi0xMi41IDYuNC0xNy42LTEuNHoiIGZpbGw9IiNmZmYiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM5NjY5NEEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTggMzIuNUMxNiA0MS41IDI0IDQ2IDM0LjUgNDYiIHN0cm9rZS13aWR0aD0iMi42Ii8+PHBhdGggZD0iTTU2IDMyLjVDNDggNDEuNSA0MCA0NiAyOS41IDQ2IiBzdHJva2Utd2lkdGg9IjIuNiIvPjxwYXRoIGQ9Ik0xMS41IDI5LjVDMTkgMzUuNSAyNi41IDM4LjggMzUgMzkuMyIgc3Ryb2tlLXdpZHRoPSIyLjIiLz48cGF0aCBkPSJNNTIuNSAzMEM0NS41IDM2IDM4IDM5LjMgMjkuNSAzOS42IiBzdHJva2Utd2lkdGg9IjIuMiIvPjxwYXRoIGQ9Ik0xNCA0My41QzI0IDQ3LjUgMzQgNDguMyA0NiA0NS41IiBzdHJva2Utd2lkdGg9IjIiLz48L2c+PC9zdmc+" />
+<!-- Files rather than a data URI: search engines build result icons from a
+     crawlable URL, and plenty of clients ask for /favicon.ico regardless. -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.ico" sizes="48x48" />
 <!-- Lets the site be added to a phone's Home Screen as an app rather than a
      bookmark; the apple-touch-icon is what iOS puts there, or it screenshots
      the page. -->
@@ -16,6 +19,9 @@
      no longer waits on two more hosts. Same files, same OFL/BSD licences —
      see vendor/. -->
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+<!-- The map tiles are the largest thing on first paint. Plain images, not
+     CORS requests, so no crossorigin here or the warm connection goes unused. -->
+<link rel="preconnect" href="https://basemaps.cartocdn.com" />
 <link rel="preload" href="vendor/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -433,6 +439,7 @@
   #refreshNote b{color:var(--accent-ink);font-weight:600;}
   #refreshNote .elapsed{font-variant-numeric:tabular-nums;}
 
+  /* One line: when the data is from, how much there is, and the terms. */
   #meta{
     font-family:var(--mono);
     font-size:10.5px;
@@ -440,16 +447,29 @@
     text-align:right;
     line-height:1.5;
   }
-  /* Shown only on the static build, in place of the Refresh button. */
+  #autoStatus:empty{display:none;}
+  /* Shown only on the static build, in place of the Refresh button: the first
+     thing in Privacy & terms, so the header stays one line. */
   #sourceNote{
-    max-width:340px;
-    margin-top:2px;
-    font-size:9.5px;
-    line-height:1.45;
-    color:var(--dim);
+    margin:10px 0 2px;
+    color:var(--ink);
   }
   #sourceNote[hidden]{display:none;}
   #sourceNote a{color:var(--teal);}
+
+  /* Skip links: out of sight until a keyboard reaches them. */
+  .skip-link{
+    position:fixed; left:12px; top:-60px; z-index:3000;
+    padding:8px 14px; background:var(--card); color:var(--ink);
+    border:2px solid var(--leaf); font:600 13px/1.2 var(--display); text-decoration:none;
+  }
+  .skip-link:focus{ top:12px; outline:none; }
+  /* With JavaScript off, say why the page is empty and where the listings are. */
+  .noscript-note{
+    position:relative; z-index:3000; padding:12px 18px; background:var(--card); color:var(--ink);
+    border-bottom:2px solid var(--ochre); font:14px/1.5 var(--display);
+  }
+  .noscript-note a{ color:var(--teal); }
 
   /* ── Main layout ─────────────────────────────────────── */
   main{
@@ -897,6 +917,7 @@
   #cityBtn:hover{border-color:var(--leaf);}
   #cityBtn:focus-visible{outline:2px solid var(--leaf);outline-offset:2px;}
   #cityBtn[hidden]{display:none;}
+  #cityBtn.pending{visibility:hidden;}
 
   #cityPicker{
     position:fixed;inset:0;
@@ -1015,31 +1036,41 @@
     grid-column:1 / -1; border-right:none; border-top:1px solid var(--rule);
     flex-direction:row; align-items:center; gap:14px; padding:10px 15px;
   }
-  #filterBar .control-wide label{ min-width:52px; }
   /* `.control{display:flex}` beats the user agent's [hidden], same as the chips. */
-  #filterBar .control[hidden], #filterBar .control.collapsed{ display:none; }
-  /* Row folders, under the cog. A dot marks a folded row that is filtering
-     something out, so a hidden chip can't silently narrow the map. */
-  .row-toggles{ display:flex; flex-direction:column; gap:2px; margin-top:5px; width:100%; align-items:stretch; }
+  #filterBar .control[hidden]{ display:none; }
+  /* The two chip rows. A wrapper only, so each row is still a cell of the
+     strip here; the handmade look lays them out side by side. */
+  .chip-rows{ display:contents; }
+  /* Each chip row's name is also its fold: click "Provider" and the chips go,
+     the name stays, and says what is still switched off. */
   .row-toggle{
-    position:relative; display:flex; align-items:center; justify-content:center; gap:4px;
-    padding:3px 2px; cursor:pointer; background:transparent; color:var(--dim);
-    border:1px solid var(--rule); border-radius:0;
-    font:400 8px/1 var(--mono); letter-spacing:0.08em; text-transform:uppercase;
-    transition:color .15s, border-color .15s, background .15s;
+    display:inline-flex; align-items:center; gap:6px; flex:none; min-width:52px;
+    padding:2px 0; cursor:pointer; background:none; border:0; color:var(--dim);
+    font:400 9px/1.2 var(--mono); letter-spacing:0.16em; text-transform:uppercase; white-space:nowrap;
   }
   .row-toggle[hidden]{ display:none; }
-  .row-toggle:hover{ color:var(--ink); border-color:var(--border); background:var(--card); }
-  .row-toggle:focus-visible{ outline:2px solid var(--ochre); outline-offset:1px; }
-  .row-toggle .rt-chev{
-    width:5px; height:5px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
-    transform:translateY(1px) rotate(-135deg); transition:transform .2s ease;
+  .row-toggle:hover{ color:var(--ink); }
+  .row-toggle:focus-visible, .strip-fold:focus-visible{ outline:2px solid var(--ochre); outline-offset:2px; }
+  .row-toggle .rt-chev, .strip-fold .rt-chev{
+    width:5px; height:5px; flex:none; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+    transform:translateY(-2px) rotate(45deg); transition:transform .2s ease;
   }
-  .row-toggle[aria-expanded="false"]{ color:var(--accent-ink); border-color:var(--accent-ink); }
-  .row-toggle[aria-expanded="false"] .rt-chev{ transform:translateY(-2px) rotate(45deg); }
-  .row-toggle .rt-dot{ position:absolute; top:-3px; right:-3px; width:7px; height:7px; border-radius:50%; background:var(--accent-ink); }
-  .row-toggle .rt-dot[hidden]{ display:none; }
-  @media (prefers-reduced-motion: reduce){ .row-toggle .rt-chev{ transition:none; } }
+  .row-toggle[aria-expanded="false"] .rt-chev{ transform:rotate(-45deg); }
+  .row-toggle .rt-note{ color:var(--accent-ink); letter-spacing:0.06em; }
+  .row-toggle .rt-note[hidden]{ display:none; }
+  #filterBar .control-wide.collapsed .legend{ display:none; }
+  /* Folds the whole strip into one line, under the cog. */
+  .row-toggles{ display:flex; flex-direction:column; align-items:center; margin-top:5px; width:100%; }
+  .strip-fold{
+    display:inline-flex; align-items:center; gap:5px; padding:3px 2px; cursor:pointer;
+    background:none; border:0; color:var(--dim);
+    font:400 9px/1.2 var(--mono); letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap;
+  }
+  .strip-fold:hover{ color:var(--ink); }
+  .strip-fold .rt-chev{ transform:translateY(1px) rotate(-135deg); }
+  /* "Hide" on screen in the narrow cog column, "Hide filters" to a screen reader. */
+  .strip-fold .rt-more{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  @media (prefers-reduced-motion: reduce){ .row-toggle .rt-chev, .strip-fold .rt-chev{ transition:none; } }
 
   /* The whole strip folded to one line that says what's set. */
   #filterSummary{
@@ -1450,24 +1481,25 @@
   }
   .city-card p{ font-family:var(--display); font-size:13.5px; line-height:1.6; }
   #cityOptions{ gap:0; border-top:1px solid var(--rule); }
+  /* Name on top, what's there under it, so every city's line starts at the
+     same edge; the arrow sits to the right of both. */
   .city-option{
-    flex-direction:row; align-items:center; justify-content:space-between; gap:16px;
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:16px; row-gap:0;
     background:transparent; border:none; border-bottom:1px solid var(--rule);
     border-radius:0; padding:15px 4px;
   }
   .city-option:hover{ background:var(--card); border-color:var(--rule); }
   .city-option::after{
     content:'→'; font-family:var(--mono); font-size:14px; color:var(--accent-ink);
+    grid-column:2; grid-row:1 / span 2;
   }
-  .city-option .city-name{ font-family:var(--figure); font-stretch:118%; font-weight:800; font-size:21px; }
-  .city-option .city-meta{ font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; margin-top:5px; }
-  /* Narrow phones: the meta line ("126 listings · SSSB + Bostadsförmedlingen")
-     ran off a 320px screen beside the name; it gets its own line there. */
+  .city-option .city-name{ font-family:var(--figure); font-stretch:118%; font-weight:800; font-size:21px; grid-column:1; }
+  .city-option .city-meta{ font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; margin-top:5px; grid-column:1; }
+  .city-option .city-none{ color:var(--accent-ink); font-weight:600; }
+  .city-card .city-intro{ color:var(--ink); margin-bottom:8px; }
   @media (max-width:480px){
     #cityPicker{ padding:12px; }
     .city-card{ padding:22px 18px 18px; }
-    .city-option{ flex-wrap:wrap; row-gap:0; }
-    .city-option .city-meta{ order:3; flex-basis:100%; }
   }
   .wip-tag{ border-radius:0; background:transparent; border:1px solid var(--ochre); color:var(--accent-ink); }
 
@@ -1712,6 +1744,7 @@
   .allin-toggle input{ accent-color:var(--ochre); margin:0; }
   /* display:flex above beats the user agent's [hidden] rule. */
   .allin-toggle[hidden]{ display:none; }
+  .allin-toggle.disabled{ opacity:0.6; cursor:default; }
   .date-filter{
     font:12px/1 var(--mono); color:var(--ink); background:var(--bg);
     border:1px solid var(--rule); border-radius:2px; padding:5px 6px; width:100%;
@@ -2165,13 +2198,13 @@
     /* Comfortable touch targets. The desktop sizes are mouse-sized. */
     .legend button{padding:7px 12px;}
     #advToggle{width:36px;height:36px;}
-    .row-toggle{ padding:7px 2px; }
+    .row-toggle, .strip-fold{ padding:7px 2px; }
 
     /* The desk's hairline cells only make sense as a single row; stacked in two
        columns they draw rules to nowhere. */
     #filterBar .control{border-right:none;padding:0;}
     #filterBar .control-wide{flex-direction:column;align-items:flex-start;gap:7px;border-top:none;padding:0;}
-    #filterBar .control-wide label{min-width:0;}
+    #filterBar .control-wide .row-toggle{min-width:0;}
     header{padding:12px 14px 0;}
     .brand h1{font-size:21px;}
     #meta{padding-bottom:10px;}
@@ -2183,6 +2216,17 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#sidebar" data-i18n="skip_list">Skip to listings</a>
+<a class="skip-link" href="#filters" data-i18n="skip_filters">Skip to filters</a>
+<noscript>
+  <div class="noscript-note">
+    The map and the list need JavaScript, which is turned off or blocked here.
+    The listings themselves are on the landlords' own sites:
+    <a href="https://sssb.se">sssb.se</a>, <a href="https://bostad.stockholm.se">bostad.stockholm.se</a>,
+    <a href="https://www.sbsstudent.se">sbsstudent.se</a>, <a href="https://www.afbostader.se">afbostader.se</a>
+    and <a href="https://www.sgs.se">sgs.se</a>.
+  </div>
+</noscript>
 
 <div id="banner"></div>
 
@@ -2197,6 +2241,7 @@
   <div class="legal-card" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
     <button id="legalClose" type="button" aria-label="Close" title="Close" data-i18n-title="close">✕</button>
     <h2 id="legalTitle" data-i18n="lg_h">Privacy &amp; terms</h2>
+    <p id="sourceNote" hidden></p>
 
     <h3 data-i18n="lg_who_h">Who runs this</h3>
     <p data-i18n="lg_who">Nästet is a personal, non-commercial project by Ivar Håkansson, a student in Stockholm. It is free, carries no advertising, and nothing on it is for sale. To get in touch, <a href="https://github.com/ivarhak/Nastet-Stockholm-Student-Housing-Finder/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
@@ -2235,8 +2280,9 @@
 </div>
 
 <div id="cityPicker" hidden>
-  <div class="city-card">
-    <h2 data-i18n="city_q">Which city?</h2>
+  <div class="city-card" role="dialog" aria-modal="true" aria-labelledby="cityTitle" aria-describedby="cityIntro">
+    <h2 id="cityTitle" data-i18n="city_q">Which city?</h2>
+    <p id="cityIntro" class="city-intro" data-i18n="city_intro">Nästet shows the student rooms and flats you can queue for on one map, with your commute to campus.</p>
     <p data-i18n="city_help">Pick where you're studying. You can change it any time from the header.</p>
     <div id="cityOptions"></div>
   </div>
@@ -2267,14 +2313,16 @@
     </svg>
     <div>
       <h1 id="brandTitle">Nästet</h1>
-      <div class="sub" id="brandSub">Stockholm · SSSB + Bostadsförmedlingen · commutes to KTH</div>
+      <div class="sub" id="brandSub">Stockholm · SSSB + Bostadsförmedlingen + SBS Student · commutes to KTH</div>
     </div>
   </div>
 
   <!-- Reopens the city picker. Hidden whenever there's only one city to pick,
        same idiom as the Shops chip: a control that can't change anything is
-       worse than no control. It appears by itself once a second city ships. -->
-  <button id="cityBtn" hidden title="Change city" data-i18n-title="change_city">
+       worse than no control. It appears by itself once a second city ships.
+       Until the city list has loaded it keeps its place but isn't shown
+       (.pending), so the header doesn't shift when it arrives. -->
+  <button id="cityBtn" class="pending" title="Change city" data-i18n-title="change_city">
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/>
@@ -2285,17 +2333,29 @@
 
   <div class="links">
     <a id="siteLink" href="https://ivarhak.github.io/#work" target="_blank" rel="noopener noreferrer"
-       title="Ivar Håkansson's portfolio" aria-label="Ivar Håkansson's portfolio">
-      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+       title="Made by Ivar Håkansson: portfolio" aria-label="Made by Ivar Håkansson: portfolio" data-i18n-title="site_link">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8.2" r="3.7"/>
+        <path d="M4.6 20.2c.9-4 3.8-6.3 7.4-6.3s6.5 2.3 7.4 6.3"/>
+      </svg>
     </a>
     <a id="kofiLink" href="https://ko-fi.com/ivarhaakansson" target="_blank" rel="noopener noreferrer"
-       title="Buy me a coffee on Ko-fi" aria-label="Buy me a coffee on Ko-fi">
+       title="Buy me a coffee on Ko-fi" aria-label="Buy me a coffee on Ko-fi" data-i18n-title="kofi_t">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3.5 5h12.5v7.5a5.5 5.5 0 0 1-5.5 5.5H9a5.5 5.5 0 0 1-5.5-5.5z"/>
         <path d="M16 7.5h1.7a2.9 2.9 0 0 1 0 5.8H16"/>
       </svg>
     </a>
+  </div>
+
+  <!-- One line: when the data is from, how much there is, and the terms (which
+       open with what this is a copy of). Before the toggles, so filling it in
+       grows into the free space on its left rather than pushing them along. -->
+  <div id="meta">
+    <span id="lastUpdated">…</span><span class="meta-sep" aria-hidden="true"> · </span><span id="listingCount">…</span><span class="meta-sep" aria-hidden="true"> · </span><span id="legalLine"><button id="legalLink" type="button" data-i18n="legal_link">Privacy &amp; terms</button></span>
+    <div id="autoStatus" style="color:var(--teal);"></div>
   </div>
 
   <button id="themeToggle" title="Switch to light mode" aria-label="Switch to light mode">
@@ -2306,19 +2366,9 @@
        current state, the tooltip is the action. The choice lives in ?lang=sv
        rather than storage — same reasoning as the city fragment, and it makes
        the Swedish page a real URL that can be linked and indexed. -->
-  <button id="langToggle" title="Byt till svenska" aria-label="Byt till svenska">
-    <span id="langToggleLabel">EN</span>
+  <button id="langToggle" title="Byt till svenska">
+    <span id="langToggleLabel">EN</span><span class="sr-title" id="langToggleAction" lang="sv">, byt till svenska</span>
   </button>
-
-  <div id="meta">
-    <div id="lastUpdated">…</div>
-    <div id="listingCount">…</div>
-    <div id="autoStatus" style="color:var(--teal);"></div>
-    <div id="sourceNote" hidden></div>
-    <div id="legalLine">
-      <button id="legalLink" type="button" data-i18n="legal_link">Privacy &amp; terms</button>
-    </div>
-  </div>
 
   <button id="browseAllBtn">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -2331,7 +2381,7 @@
   <!-- The note hangs below the button while a scrape is running. Anchored to a
        wrapper rather than dropped in the header flow so it can't reflow the row
        (which wraps at laptop widths) every time it appears. -->
-  <div class="refresh-wrap">
+  <div class="refresh-wrap" hidden>
     <button id="refreshBtn">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
         <path d="M21 12a9 9 0 1 1-2.64-6.36" stroke-linecap="round"/>
@@ -2348,6 +2398,7 @@
   <!-- Filter strip lives in the map column, not the full-width bar, so the
        sidebar's tabs and listings start directly under the header. -->
   <div class="map-col">
+    <section id="filters" aria-label="Filters" data-i18n-label="fs_label">
     <!-- The whole filter strip folded to one line: what's set, and a way back. -->
     <button type="button" id="filterSummary" hidden aria-expanded="false" aria-controls="filterBar">
       <span class="fs-label" data-i18n="fs_label">Filters</span>
@@ -2356,7 +2407,7 @@
     </button>
     <div id="filterBar">
     <div class="control">
-      <label data-i18n="campus">Campus</label>
+      <label for="schoolSelect" data-i18n="campus">Campus</label>
       <select id="schoolSelect" title="Centre the map and measure commutes from here"></select>
       <button type="button" id="campusBtn" class="allin-toggle campus-btn" hidden data-i18n="cm_open">Campus map &amp; room finder</button>
     </div>
@@ -2381,7 +2432,7 @@
       <label for="maxQueue" data-i18n="max_queue">Max queue days</label>
       <div class="slider-row">
         <input type="range" id="maxQueue" min="0" max="2000" value="2000" step="50">
-        <span id="maxQueueLabel" class="any">Any</span>
+        <span id="maxQueueLabel" class="any">No limit</span>
       </div>
     </div>
 
@@ -2389,7 +2440,7 @@
       <label for="maxRent" data-i18n="max_rent">Max rent</label>
       <div class="slider-row">
         <input type="range" id="maxRent" min="3000" max="13000" value="13000" step="250">
-        <span id="maxRentLabel" class="any">Any</span>
+        <span id="maxRentLabel" class="any">No limit</span>
       </div>
       <label class="allin-toggle" title="Rent plus estimated electricity and home insurance. Tap or hover a rent figure for the workings." data-i18n-title="allin_t">
         <input type="checkbox" id="allInToggle"> <span data-i18n="allin_l">All-in cost</span>
@@ -2410,23 +2461,21 @@
         </svg>
         <span class="adv-count" id="advCount" hidden></span>
       </button>
-      <!-- Fold away the two chip rows below to give the map their height. They
-           sit here, under the cog, so they stay put when a row is gone. -->
+      <!-- Folds the whole strip into one line (the summary above), under the
+           cog so it stays put. -->
       <div class="row-toggles">
-        <button type="button" class="row-toggle" id="provRowToggle" data-row="providerRow"
-                aria-expanded="true" aria-controls="providerRow"><span class="rt-label"></span><span class="rt-chev" aria-hidden="true"></span><span class="rt-dot" hidden></span></button>
-        <button type="button" class="row-toggle" id="groupsRowToggle" data-row="groupsRow"
-                aria-expanded="true" aria-controls="groupsRow"><span class="rt-label"></span><span class="rt-chev" aria-hidden="true"></span><span class="rt-dot" hidden></span></button>
-        <button type="button" class="row-toggle" id="allRowToggle" data-row="__strip"
-                aria-expanded="true" aria-controls="filterBar"><span class="rt-label"></span><span class="rt-chev" aria-hidden="true"></span></button>
+        <button type="button" class="strip-fold" id="allRowToggle" data-row="__strip"
+                aria-expanded="true" aria-controls="filterBar"><span class="rt-label" data-i18n="fold_hide">Hide</span><span class="rt-more" data-i18n="fold_more"> filters</span><span class="rt-chev" aria-hidden="true"></span></button>
       </div>
     </div>
 
-    <!-- `control-wide` is inert on desktop and only used by the mobile media
-         query, where the filter strip becomes a two-column grid and these two
-         rows of chips need to span both columns. -->
+    <!-- The two chip rows. Each row's name is a button that folds its chips
+         away, so the map gets the height back. `control-wide` spans the strip;
+         the handmade look puts both rows on one line where they fit. -->
+    <div class="chip-rows">
     <div class="control control-wide" id="providerRow">
-      <label data-i18n="provider">Provider</label>
+      <button type="button" class="row-toggle" id="provRowToggle" data-row="providerRow"
+              aria-expanded="true" aria-controls="providerChips"><span class="rt-chev" aria-hidden="true"></span><span class="rt-label" data-i18n="provider">Provider</span><span class="rt-note" hidden></span></button>
       <div class="legend" id="providerChips">
         <!-- Provider chips are built from the payload by applyProviderChrome();
              the Shops chip is markup because it toggles a map layer, not a
@@ -2440,8 +2489,10 @@
     </div>
 
     <div class="control control-wide" id="groupsRow">
-      <label id="groupsLabel" data-i18n="areas">Areas</label>
+      <button type="button" class="row-toggle" id="groupsRowToggle" data-row="groupsRow"
+              aria-expanded="true" aria-controls="legend"><span class="rt-chev" aria-hidden="true"></span><span class="rt-label" id="groupsLabel">Areas</span><span class="rt-note" hidden></span></button>
       <div class="legend" id="legend"></div>
+    </div>
     </div>
     </div>
 
@@ -2450,7 +2501,7 @@
         <label for="minSize" data-i18n="min_size">Min size</label>
         <div class="slider-row">
           <input type="range" id="minSize" min="0" max="80" value="0" step="2">
-          <span id="minSizeLabel" class="any">Any</span>
+          <span id="minSizeLabel" class="any">No limit</span>
         </div>
       </div>
 
@@ -2458,7 +2509,7 @@
         <label for="minFloor" data-i18n="min_floor">Lowest floor</label>
         <div class="slider-row">
           <input type="range" id="minFloor" min="0" max="16" value="0" step="1">
-          <span id="minFloorLabel" class="any">Any</span>
+          <span id="minFloorLabel" class="any">No limit</span>
         </div>
       </div>
 
@@ -2466,7 +2517,7 @@
         <label for="maxFloor" data-i18n="max_floor">Highest floor</label>
         <div class="slider-row">
           <input type="range" id="maxFloor" min="0" max="16" value="16" step="1">
-          <span id="maxFloorLabel" class="any">Any</span>
+          <span id="maxFloorLabel" class="any">No limit</span>
         </div>
       </div>
 
@@ -2474,7 +2525,7 @@
         <label for="minYears" data-i18n="min_contract">Min contract</label>
         <div class="slider-row">
           <input type="range" id="minYears" min="0" max="10" value="0" step="1">
-          <span id="minYearsLabel" class="any">Any</span>
+          <span id="minYearsLabel" class="any">No limit</span>
         </div>
       </div>
 
@@ -2490,6 +2541,24 @@
       <div class="adv-hint" data-i18n="adv_hint">Floor 0 is <em>bottenvåning</em>. "Min contract" only excludes
         listings that state a <em>Max N år</em> cap below it. A listing with no stated cap always passes.</div>
     </div>
+    </section>
+    <!-- Folded or not before the first paint, so the map doesn't jump when the
+         main script gets there (syncRowToggles keeps it after that). On a
+         phone, or a screen under about 820px tall, the strip starts folded
+         until someone unfolds it. -->
+    <script>
+    (function () {
+      window.stripFoldDefault = matchMedia('(max-width: 760px), (max-height: 430px) and (max-width: 900px)').matches
+        || window.innerHeight < 820;
+      var f = {};
+      try { f = JSON.parse(localStorage.getItem('nastet-rows-folded') || '{}') || {}; } catch (e) {}
+      if (typeof f.__strip === 'boolean' ? f.__strip : window.stripFoldDefault) {
+        document.querySelector('.map-col').classList.add('strip-folded');
+        document.getElementById('filterSummary').hidden = false;
+      }
+      ['providerRow', 'groupsRow'].forEach(function (id) { if (f[id]) document.getElementById(id).classList.add('collapsed'); });
+    })();
+    </script>
 
     <div id="map"></div>
     <div id="campusPanel" hidden role="region" aria-labelledby="campusTitle">
@@ -2505,7 +2574,7 @@
 
   </div>
 
-  <div id="sidebar">
+  <div id="sidebar" role="region" aria-label="Listings" data-i18n-label="sb_region">
     <div class="tabs">
       <div class="tablist" role="tablist" aria-label="Panels">
       <button id="tabListings" class="active" role="tab" aria-selected="true" aria-controls="listingsView" onclick="switchTab('listings')" data-i18n="tab_listings">LISTINGS</button>
@@ -2724,7 +2793,6 @@ const I18N = { sv: {
   by_bike_s: 'med cykel',
   qbar_of: 'på den 0–2 000-dagarsskala som ködagsfiltret använder',
   qbar_cap: 'av 2 000 d',
-  by_transit_s: 'med kollektivtrafik',
   open_hint: 'Klicka på kortet, eller på nålen igen, för att öppna hos hyresvärden',
   map_legend_h: 'Så läser du kartan',
   legend_roundel: 'Ring = område, storlek = antal, färg = tunnelbanelinje',
@@ -2768,7 +2836,6 @@ const I18N = { sv: {
   ph_days: 't.ex. 900',
   ph_rent: 'kr / mån',
   ph_search: 'Sök område, hyra, storlek, ködagar…',
-  ground_floor: 'Botten',
   floor_f: 'våning',
   contract_f: 'års kontrakt',
   listings_one: 'bostad',
@@ -3056,6 +3123,16 @@ const I18N = { sv: {
   // (end of listing strings)
 
   // ── Header, filters, first visit and theme ──
+  skip_list: 'Hoppa till bostäderna', skip_filters: 'Hoppa till filtren', sb_region: 'Bostäder',
+  city_intro: 'Nästet visar studentrum och studentlägenheter du kan köa till på en karta, med restiden till ditt campus.',
+  city_none: 'Inget utlagt just nu',
+  site_link: 'Gjord av Ivar Håkansson: portfolio', kofi_t: 'Bjud mig på en kaffe på Ko-fi',
+  stale_t: 'Bostäderna är {h} tim gamla: ingen uppdatering har blivit klar sedan dess.',
+  fold_hide: 'Dölj', fold_more: ' filtren',
+  rt_chips_show: 'Visa knapparna', rt_chips_hide: 'Dölj knapparna',
+  owner_areas: '{owner}-områden', group_City: 'City',
+  no_limit: 'Ingen gräns', edit_num_aria: 'skriv in en exakt siffra',
+  iso_bike_only: '(bara cykel)',
 
   // (end of header strings)
 
@@ -3140,10 +3217,20 @@ function applyLang(next, rerender){
     el.setAttribute('title', v);
     if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', v);
   });
+  // Names for landmarks, which have no visible text of their own.
+  document.querySelectorAll('[data-i18n-label]').forEach(el => {
+    if (el.dataset.i18nLabelEn === undefined) el.dataset.i18nLabelEn = el.getAttribute('aria-label') || '';
+    el.setAttribute('aria-label', t(el.dataset.i18nLabel, el.dataset.i18nLabelEn));
+  });
   const btn = document.getElementById('langToggle');
   document.getElementById('langToggleLabel').textContent = lang === 'sv' ? 'SV' : 'EN';
+  // Named "EN, byt till svenska": what's on the button first, so a voice
+  // command can use it, then the action, read in the language it's written in.
   const action = lang === 'sv' ? 'Switch to English' : 'Byt till svenska';
-  btn.title = action; btn.setAttribute('aria-label', action);
+  btn.title = action;
+  const say = document.getElementById('langToggleAction');
+  say.textContent = ', ' + action.charAt(0).toLowerCase() + action.slice(1);
+  say.lang = lang === 'sv' ? 'en' : 'sv';
   // Everything above is markup the HTML owns. These are the parts JS writes,
   // so they only change language when their renderer runs again — and both of
   // these are written during startup, before this function first runs, so they
@@ -3153,6 +3240,7 @@ function applyLang(next, rerender){
   // zone throws rather than returning 'undefined'.
   applyTheme(currentTheme);
   [maxQueueSlider, maxRentSlider, ...advSliders].forEach(s => s.apply());
+  applyCommute();
   if (!rerender) return;
   if (typeof currentData !== 'undefined' && currentData) {
     applyProviderChrome();
@@ -3344,7 +3432,7 @@ const METRO_LINES = [
 // say "412 days" while an SGS row, from a landlord that publishes no queue
 // figure at all, says "open now" instead of a misleading "— days".
 const PROVIDER_LABELS = {
-  'Bostadsförmedlingen': { chip: 'Bostadsförm.', abbr: 'BF' },
+  'Bostadsförmedlingen': { chip: 'Bostadsförmedlingen', abbr: 'BF' },
   'SBS Student': { chip: 'SBS', abbr: 'SBS' },
 };
 // Slot 0 and 1 reproduce the original SSSB teal and BF plum exactly; the rest
@@ -3581,13 +3669,23 @@ async function loadData(triggerRefresh){
     setRefreshing(true, true);
   }
   const city = currentCity || cityIndex.default;
+  // Another city picked while this one was on its way (the default city loads
+  // behind the picker on a first visit): its answer is dropped, or the larger,
+  // slower payload would land last and win.
+  const stale = () => {
+    if (city === (currentCity || cityIndex.default)) return false;
+    if (triggerRefresh) { myRefreshInFlight = false; setRefreshing(false); }
+    return true;
+  };
   try {
     if (!HAS_API) throw new Error('static host');
     const url = triggerRefresh
       ? `/api/refresh?city=${encodeURIComponent(city)}` : apiListingsUrl(city);
     const res = await fetch(url, { method: triggerRefresh ? 'POST' : 'GET' });
     if (!res.ok) throw new Error('bad response');
-    currentData = await res.json();
+    const data = await res.json();
+    if (stale()) return;
+    currentData = data;
     dataSource = 'server';
   } catch (e) {
     try {
@@ -3595,9 +3693,12 @@ async function loadData(triggerRefresh){
       // rather than whatever the CDN cached for this URL.
       const res = await fetch(staticDataUrl(city), { cache: 'no-store' });
       if (!res.ok) throw new Error('no static data');
-      currentData = await res.json();
+      const data = await res.json();
+      if (stale()) return;
+      currentData = data;
       dataSource = 'static';
     } catch (e2) {
+      if (stale()) return;
       if (HAS_API) {
         currentData = DEMO_DATA;
         dataSource = 'demo';
@@ -3633,6 +3734,7 @@ function applyCityChrome(){
   const many = ids.length > 1;
   const btn = document.getElementById('cityBtn');
   btn.hidden = !many;
+  btn.classList.remove('pending');
   const name = (currentData && currentData.city_name)
     || (cityIndex.cities[currentCity] || {}).name || '';
   if (many && name) document.getElementById('cityBtnLabel').textContent = name;
@@ -3731,11 +3833,14 @@ function applySourceAlert(){
 // Builds both chip rows from the payload and seeds the filters to "everything
 // on". Runs on every data load, so switching city swaps the providers and the
 // area groups rather than carrying Stockholm's over.
-const groupNoun = () => t('group_noun', (currentData && currentData.area_group_noun) || 'area');
+// "Area" rather than the payload's "line": the groups are named after metro
+// lines, but read as a metro filter when the chips say so.
+const groupNoun = () => t('group_noun', 'area');
 // North/South/City arrive as data, so they need a lookup rather than a key per
-// city. "City" is left alone on purpose — central Stockholm is called City in
-// Swedish too, so translating it would be inventing a name nobody uses.
-const groupLabel = (g) => t('group_' + g, g);
+// city. "City" stays in Swedish, where central Stockholm is called City; in
+// English it reads as "the whole city", so it says Central.
+const GROUP_EN = { City: 'Central' };
+const groupLabel = (g) => t('group_' + g, GROUP_EN[g] || g);
 
 // Describes the sort in the same terms the badges use, so the footer can't claim
 // an ordering the data doesn't support.
@@ -3883,16 +3988,19 @@ function applyProviderChrome(){
     sw.style.background = groupColor(g);
     b.appendChild(sw);
     b.appendChild(document.createTextNode(groupLabel(g)));
+    // Which areas the chip covers, since "North" alone doesn't say.
+    const names = Object.entries((currentData && currentData.areas) || {})
+      .filter(([, a]) => a.group === g).map(([n]) => n);
+    if (names.length) b.title = names.slice(0, 6).join(', ') + (names.length > 6 ? ', …' : '');
     legend.appendChild(b);
   });
   // One group is not a filter — the same reasoning that hides the Shops chip
   // when there are no shops, and the city button when there's one city.
   const groupsControl = legend.closest('.control');
   if (groupsControl) groupsControl.hidden = areaGroups.length < 2;
-  const noun = (currentData && currentData.area_group_noun) || 'area';
   const owner = areaProviderName();
   document.getElementById('groupsLabel').textContent = owner
-    ? (lang === 'sv' ? `${owner}-områden` : `${owner} ${noun}s`)
+    ? t('owner_areas', '{owner} areas').replace('{owner}', owner)
     : t('areas', 'Areas');
 
   // Everything starts on. Rebuilt per city rather than persisted, since a
@@ -3917,45 +4025,89 @@ function applyProviderChrome(){
 // for Ivar to discover after picking. Hand-remove an id here once it's caught up.
 const WIP_CITIES = new Set(['goteborg', 'lund']);
 
+// The last city picked, so a return visit to the bare address goes straight
+// there; the picker stays one click away on the city button.
+const CITY_KEY = 'nastet-city';
+function rememberCity(id){
+  try { if (id) localStorage.setItem(CITY_KEY, id); } catch (e) { /* private window: ask again next time */ }
+}
+function rememberedCity(){
+  try { const id = localStorage.getItem(CITY_KEY); return id && cityIndex.cities[id] ? id : null; }
+  catch (e) { return null; }
+}
+
+// A dialog: the page behind it is inert while it's open, Tab stays inside, and
+// closing hands focus back to whatever opened it.
+let pickerOpener = null;
+function setPageInert(on){
+  document.querySelectorAll('body > header, body > main, body > .skip-link').forEach(el => { el.inert = on; });
+}
+
 function openCityPicker(){
   const box = document.getElementById('cityOptions');
   box.innerHTML = '';
-  Object.entries(cityIndex.cities).forEach(([id, c]) => {
+  // A city with nothing listed right now still gets its line (it's seasonal),
+  // after the ones that have something.
+  Object.entries(cityIndex.cities)
+    .sort(([, a], [, b]) => (a.listings === 0) - (b.listings === 0))
+    .forEach(([id, c]) => {
     const b = document.createElement('button');
     b.className = 'city-option';
     b.type = 'button';
-    const bits = [];
-    if (c.listings != null) bits.push(`${c.listings} ${c.listings === 1
-      ? t('listings_one', 'listing') : t('listings_many', 'listings')}`);
-    if (c.providers && c.providers.length) bits.push(c.providers.join(' + '));
+    const none = c.listings === 0;
+    b.classList.toggle('empty', none);
     b.innerHTML = `<span class="city-name"></span><span class="city-meta"></span>`;
     b.querySelector('.city-name').textContent = c.name;
     if (WIP_CITIES.has(id)) {
-      // Appended *inside* .city-name, not as a sibling: .city-option is a
-      // column flex container, so a sibling span becomes its own flex item
-      // and stretches into a full-width row instead of sitting next to the
-      // name (caught in a real-browser screenshot before this fix).
+      // Appended *inside* .city-name, not as a sibling, so it sits next to
+      // the name rather than taking a grid cell of its own.
       const tag = document.createElement('span');
       tag.className = 'wip-tag';
       tag.textContent = t('wip', 'Work in progress');
       b.querySelector('.city-name').appendChild(tag);
     }
-    b.querySelector('.city-meta').textContent = bits.join(' · ');
+    const meta = b.querySelector('.city-meta');
+    if (none) {
+      const n = document.createElement('span');
+      n.className = 'city-none';
+      n.textContent = t('city_none', 'Nothing listed right now');
+      meta.appendChild(n);
+    } else if (c.listings != null) {
+      meta.appendChild(document.createTextNode(`${num(c.listings)} ${c.listings === 1
+        ? t('listings_one', 'listing') : t('listings_many', 'listings')}`));
+    }
+    if (c.providers && c.providers.length) {
+      meta.appendChild(document.createTextNode((meta.textContent ? ' · ' : '') + c.providers.join(' + ')));
+    }
     b.addEventListener('click', () => selectCity(id));
     box.appendChild(b);
   });
-  document.getElementById('cityPicker').hidden = false;
+  const picker = document.getElementById('cityPicker');
+  if (picker.hidden) pickerOpener = document.activeElement;
+  picker.hidden = false;
+  setPageInert(true);
   const first = box.querySelector('button');
   if (first) first.focus();
+}
+
+function hidePicker(restoreFocus){
+  const picker = document.getElementById('cityPicker');
+  if (picker.hidden) return;
+  picker.hidden = true;
+  setPageInert(false);
+  if (restoreFocus) {
+    const back = pickerOpener && pickerOpener.isConnected && pickerOpener !== document.body
+      ? pickerOpener : document.getElementById('cityBtn');
+    if (back && !back.hidden) back.focus();
+  }
+  pickerOpener = null;
 }
 
 // Escape or a click outside the card closes the picker — but only once a city
 // is showing behind it; on a first visit it's the way in.
 function closeCityPicker(){
   if (!currentData) return;
-  document.getElementById('cityPicker').hidden = true;
-  const btn = document.getElementById('cityBtn');
-  if (btn && !btn.hidden) btn.focus();
+  hidePicker(true);
 }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !document.getElementById('cityPicker').hidden) closeCityPicker();
@@ -3963,18 +4115,37 @@ document.addEventListener('keydown', e => {
 document.getElementById('cityPicker').addEventListener('click', e => {
   if (e.target.id === 'cityPicker') closeCityPicker();
 });
+document.getElementById('cityPicker').addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const stops = [...document.querySelectorAll('#cityOptions button')];
+  if (!stops.length) return;
+  const at = stops.indexOf(document.activeElement);
+  if (e.shiftKey && at <= 0) { e.preventDefault(); stops[stops.length - 1].focus(); }
+  else if (!e.shiftKey && (at === -1 || at === stops.length - 1)) { e.preventDefault(); stops[0].focus(); }
+});
 
 function selectCity(id){
-  document.getElementById('cityPicker').hidden = true;
-  if (id === currentCity) return;
+  hidePicker(true);
+  rememberCity(id);
+  // Already the city loaded (or loading) behind the picker: nothing to fetch,
+  // but the address should say so, or a reload asks again.
+  const shown = currentData && (currentData.city || cityIndex.default);
+  if (id === currentCity && (!currentData || shown === id)) {
+    if (cityFromHash() !== id) history.replaceState(null, '', '#' + id);
+    return;
+  }
   // Deliberately does NOT set currentCity here. Writing the fragment fires
   // hashchange, and that handler is the single place a city change is applied —
   // setting it first made the handler's `id !== currentCity` guard false, so
   // the URL changed and the payload never reloaded. The one case with no event
-  // to wait for is a hash that already reads this city (a bogus-hash reload),
-  // which is why that branch loads directly.
-  if (cityFromHash() === id) { currentCity = id; loadData(false); }
-  else location.hash = id;
+  // to wait for is a hash that already reads this city (a bogus-hash reload,
+  // or a page left showing another city), which is why that branch loads
+  // directly.
+  if (cityFromHash() === id || id === currentCity) {
+    if (cityFromHash() !== id) history.replaceState(null, '', '#' + id);
+    currentCity = id;
+    loadData(false);
+  } else location.hash = id;
 }
 
 // Static builds have no server to ask for a re-scrape, so the Refresh button
@@ -4187,12 +4358,17 @@ function renderMeta(){
   const stale = !d.demo && !!d.generated_at && ageMin > Math.max(180, every * 60 * 2.5);
   updated.style.color = stale ? 'var(--accent-ink)' : '';
   updated.title = stale
-    ? `These listings are ${Math.round(ageMin / 60)}h old. No scrape has finished since. Hit "Refresh listings".`
+    ? t('stale_t', 'These listings are {h} h old: no update has finished since.').replace('{h}', Math.round(ageMin / 60))
     : (d.generated_at ? stamp(d.generated_at) : '');
+  // One figure in the line, the split by landlord (full names, no "BF") on hover.
   const bySrc = {};
   d.listings.forEach(l => bySrc[l.provider] = (bySrc[l.provider]||0)+1);
-  document.getElementById('listingCount').textContent =
-    Object.entries(bySrc).map(([p,n]) => `${n} ${(providerInfo[p] || {}).abbr || p}`).join(' · ') || t('no_listings', '0 listings');
+  const count = document.getElementById('listingCount');
+  const n = d.listings.length;
+  count.textContent = n
+    ? `${num(n)} ${n === 1 ? t('listings_one', 'listing') : t('listings_many', 'listings')}`
+    : t('no_listings', '0 listings');
+  count.title = Object.entries(bySrc).map(([p, k]) => `${num(k)} ${p}`).join(' · ');
   document.getElementById('autoStatus').textContent = d.demo
     ? ''
     : (d.poll_interval_min
@@ -6518,11 +6694,14 @@ function hiddenFooter(n){
 // collected yet. Missing file (first deploys, local --serve) = all gates shut.
 let historyData = null;
 async function loadHistory(city){
+  let data = null;
   try {
     const res = await fetch(`./history-${city}.json`, { cache: 'no-store' });
-    historyData = res.ok ? await res.json() : null;
-  } catch (e) { historyData = null; }
-  if (historyData && historyData.city && historyData.city !== city) historyData = null;
+    data = res.ok ? await res.json() : null;
+  } catch (e) { data = null; }
+  // Same guard as loadData: a city switched away from keeps its history to itself.
+  if (city !== (currentCity || cityIndex.default)) return;
+  historyData = data && data.city && data.city !== city ? null : data;
 }
 function gate(name){
   return (historyData && historyData.gates && historyData.gates[name]) || null;
@@ -7028,8 +7207,18 @@ let isoSeq = 0;
 async function syncIsochrones(){
   const seq = ++isoSeq;
   const wrap = document.getElementById('isoToggleWrap');
-  const has = !!leafletMap && commuteMode === 'bike' && !!(currentData && currentData.isochrones && currentData.isochrones[selectedSchool]);
-  if (wrap) wrap.hidden = !has;
+  const hasIso = !!(currentData && currentData.isochrones && currentData.isochrones[selectedSchool]);
+  const has = !!leafletMap && commuteMode === 'bike' && hasIso;
+  // Only drawn for bike times. On transit or walk it stays in place, greyed,
+  // and says so, rather than vanishing and shifting the strip.
+  if (wrap) {
+    wrap.hidden = !hasIso;
+    wrap.classList.toggle('disabled', hasIso && !has);
+    document.getElementById('isoToggle').disabled = !has;
+    const lab = document.getElementById('isoLabel');
+    if (lab && (!has || !showIso)) lab.textContent = has ? t('iso_l', 'Show reach on map')
+      : `${t('iso_l', 'Show reach on map')} ${t('iso_bike_only', '(bike only)')}`;
+  }
   if (isoLayer) { leafletMap.removeLayer(isoLayer); isoLayer = null; }
   if (!showIso || !has) return;
   const data = await loadIsochrones();
@@ -7866,10 +8055,30 @@ const commuteInput = document.getElementById('maxCommute');
 let commuteExact = null;
 function applyCommute(){
   maxCommuteMin = commuteExact != null ? commuteExact : Number(commuteInput.value);
-  document.getElementById('maxCommuteLabel').textContent = maxCommuteMin + ' min';
+  const label = document.getElementById('maxCommuteLabel');
+  label.textContent = maxCommuteMin + ' min';
+  sayValue(commuteInput, label);
   paintTrack(commuteInput, false, maxCommuteMin);
 }
-commuteInput.addEventListener('input', () => { commuteExact = null; applyCommute(); render(); });
+
+// Dragging a slider: the readout follows the thumb at once, while the map and
+// the list (a full render, 100 ms and more) catch up when the drag pauses, or
+// every ~300 ms on a long one. Letting go renders straight away. Events a
+// script sends (a city's own default) render at once, as before.
+let dragTimer = null, dragSince = 0;
+function renderWhileDragging(e){
+  if (e && !e.isTrusted) { renderAfterDrag(); render(); return; }
+  if (dragTimer) clearTimeout(dragTimer); else dragSince = performance.now();
+  dragTimer = setTimeout(() => { dragTimer = null; render(); },
+                         performance.now() - dragSince > 300 ? 0 : 120);
+}
+function renderAfterDrag(){
+  if (!dragTimer) return false;
+  clearTimeout(dragTimer); dragTimer = null;
+  return true;
+}
+commuteInput.addEventListener('input', (e) => { commuteExact = null; applyCommute(); renderWhileDragging(e); });
+commuteInput.addEventListener('change', () => { if (renderAfterDrag()) render(); });
 makeEditable(commuteInput, document.getElementById('maxCommuteLabel'), (want) => {
   if (want != null) { commuteExact = want; commuteInput.value = String(want); }
   applyCommute(); render();
@@ -7908,6 +8117,20 @@ function paintTrack(input, parked, value){
 // clamped onto the open end therefore reads "Any", exactly as dragging there
 // does — the ends mean "no limit", and typing past them is a request for no
 // limit.
+// The slider's own name ("Max rent"), from its <label for>.
+function fieldName(input){
+  const l = document.querySelector(`label[for="${input.id}"]`);
+  return l ? l.textContent.trim() : '';
+}
+// What a screen reader hears matches what's shown: "No limit", "45 min",
+// "7 250 kr" rather than the raw position. The readout is a button, named by
+// its own text first ("45 min, Max commute: type an exact number").
+function sayValue(input, label){
+  const shown = label.textContent.trim();
+  input.setAttribute('aria-valuetext', shown);
+  label.setAttribute('aria-label', `${shown}, ${fieldName(input)}: ${t('edit_num_aria', 'type an exact number')}`);
+}
+
 function makeEditable(input, label, commit){
   label.classList.add('editable');
   label.tabIndex = 0;
@@ -7915,10 +8138,12 @@ function makeEditable(input, label, commit){
   label.setAttribute('data-i18n-title', 'edit_num');
   label.title = 'Click to type an exact number';
   const open = () => {
-    if (label.querySelector('input')) return;
+    if (label.hidden) return;
     const box = document.createElement('input');
     box.type = 'number';
     box.className = 'val-edit';
+    box.inputMode = 'numeric';
+    box.setAttribute('aria-label', fieldName(input));
     box.min = input.min; box.max = input.max;
     // step="any" on the editor, whatever the slider's own step is: the slider's
     // step exists so that *dragging* lands on round numbers, and a number typed
@@ -7926,32 +8151,33 @@ function makeEditable(input, label, commit){
     // 50.
     box.step = 'any';
     box.value = input.value;
-    label.textContent = '';
-    label.appendChild(box);
+    // Beside the readout, not inside it: a field inside a button is a control
+    // nested in a control, which a screen reader can't make sense of.
+    label.hidden = true;
+    label.after(box);
     box.focus();
     box.select();
     let done = false;
-    const close = (keep) => {
-      if (done) return;          // blur fires again as the commit rips the input out
+    const close = (keep, refocus) => {
+      if (done) return;          // blur can fire again as the input is removed
       done = true;
       let want = null;
       if (keep && box.value !== '') {
         const n = Number(box.value);
         if (Number.isFinite(n)) want = Math.min(Number(input.max), Math.max(Number(input.min), n));
       }
-      // null means abandoned — the caller re-renders the label either way, and
-      // that is what removes this input from the DOM.
+      box.remove();
+      label.hidden = false;
+      // null means abandoned: the caller re-renders the readout either way.
       commit(want);
+      if (refocus) label.focus();
     };
     box.addEventListener('keydown', (e) => {
-      // The box lives *inside* the label, so this keystroke bubbles to the
-      // label's own Enter/Space handler — which would re-open the editor that
-      // Enter has just closed, leaving the input stuck on screen forever.
       e.stopPropagation();
-      if (e.key === 'Enter') { e.preventDefault(); close(true); }
-      else if (e.key === 'Escape') { e.preventDefault(); close(false); }
+      if (e.key === 'Enter') { e.preventDefault(); close(true, true); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(false, true); }
     });
-    box.addEventListener('blur', () => close(true));
+    box.addEventListener('blur', () => close(true, false));
   };
   label.addEventListener('click', open);
   label.addEventListener('keydown', (e) => {
@@ -7974,11 +8200,13 @@ function bindLimitSlider(inputId, labelId, opts){
     const raw = exact != null ? exact : Number(input.value);
     const unlimited = raw === openEnd();
     set(unlimited ? null : raw);
-    label.textContent = unlimited ? t('any', 'Any') : format(raw);
+    label.textContent = unlimited ? t('no_limit', 'No limit') : format(raw);
     label.classList.toggle('any', unlimited);
+    sayValue(input, label);
     paintTrack(input, unlimited, raw);
   };
-  input.addEventListener('input', () => { exact = null; apply(); refreshAdvBadge(); render(); });
+  input.addEventListener('input', (e) => { exact = null; apply(); refreshAdvBadge(); renderWhileDragging(e); });
+  input.addEventListener('change', () => { if (renderAfterDrag()) render(); });
   makeEditable(input, label, (want) => {
     if (want != null) { exact = want; input.value = String(want); }
     apply(); refreshAdvBadge(); render();
@@ -8038,6 +8266,13 @@ function filterSummaryText(){
   if (!showYouth && currentData.listings.some(l => l.audience === 'youth')) bits.push(`${t('youth_chip', 'Youth')} ${t('fs_hidden', 'hidden')}`);
   return bits.join(' · ');
 }
+// Folded or not, until someone says: on a phone, or any screen under about
+// 820px tall, the strip starts as its one-line summary so the map and the list
+// get the room (decided once, at load, by the little script after the strip).
+// A fold or an unfold is then remembered.
+function stripFolded(){
+  return foldedRows && typeof foldedRows.__strip === 'boolean' ? foldedRows.__strip : !!window.stripFoldDefault;
+}
 function setStripFolded(on){
   foldedRows = foldedRows || {};
   foldedRows.__strip = !!on;
@@ -8047,41 +8282,39 @@ function setStripFolded(on){
 }
 
 function syncRowToggles(){
-  const stripFolded = !!(foldedRows && foldedRows.__strip);
-  document.querySelector('.map-col').classList.toggle('strip-folded', stripFolded);
+  const folded = stripFolded();
+  document.querySelector('.map-col').classList.toggle('strip-folded', folded);
   const summary = document.getElementById('filterSummary');
-  summary.hidden = !stripFolded;
-  summary.setAttribute('aria-expanded', String(!stripFolded));
+  summary.hidden = !folded;
+  summary.setAttribute('aria-expanded', String(!folded));
   summary.title = t('fs_title', 'Show the filters (F)');
-  if (stripFolded) document.getElementById('filterSummaryText').textContent = filterSummaryText();
+  if (folded) document.getElementById('filterSummaryText').textContent = filterSummaryText();
+  const all = document.getElementById('allRowToggle');
+  all.title = t('rt_all_t', 'Fold all the filters into one line (F)');
+  all.setAttribute('aria-expanded', String(!folded));
+  // Each chip row's name folds its chips. Folded, it says what's still off, so
+  // a hidden chip can't quietly narrow the map.
   document.querySelectorAll('.row-toggle').forEach(btn => {
-    if (btn.dataset.row === '__strip') {
-      btn.querySelector('.rt-label').textContent = t('rt_all', 'All');
-      const tip = t('rt_all_t', 'Fold all the filters into one line (F)');
-      btn.title = tip; btn.setAttribute('aria-label', tip);
-      return;
-    }
     const row = document.getElementById(btn.dataset.row);
     if (!row) return;
-    const groups = btn.dataset.row === 'groupsRow';
-    // A row the city doesn't have (one area group = no filter) has no folder.
-    btn.hidden = row.hidden;
-    const folded = !!(foldedRows && foldedRows[btn.dataset.row]);
-    row.classList.toggle('collapsed', folded);
-    btn.setAttribute('aria-expanded', String(!folded));
-    const name = groups ? document.getElementById('groupsLabel').textContent : t('provider', 'Provider');
-    btn.querySelector('.rt-label').textContent = groups ? t('rt_groups', 'Areas') : t('rt_prov', 'Prov.');
-    const filtering = folded && !!row.querySelector(groups ? '#legend button.off' : 'button[data-p].off');
-    btn.querySelector('.rt-dot').hidden = !filtering;
-    const tip = `${folded ? t('rt_show', 'Show the row') : t('rt_hide', 'Hide the row')}: ${name}`
-      + (filtering ? ` (${t('rt_filtering', 'filtering right now')})` : '');
-    btn.title = tip; btn.setAttribute('aria-label', tip);
+    const rowFolded = !!(foldedRows && foldedRows[btn.dataset.row]);
+    row.classList.toggle('collapsed', rowFolded);
+    btn.setAttribute('aria-expanded', String(!rowFolded));
+    const off = [...row.querySelectorAll(btn.dataset.row === 'groupsRow' ? '#legend button.off' : 'button[data-p].off')]
+      .map(b => b.textContent.trim());
+    const note = btn.querySelector('.rt-note');
+    note.hidden = !rowFolded || !off.length;
+    note.textContent = off.length ? `${off.join(', ')} ${t('fs_hidden', 'hidden')}` : '';
+    btn.title = rowFolded ? t('rt_chips_show', 'Show these chips') : t('rt_chips_hide', 'Hide these chips');
   });
 }
-document.querySelector('.row-toggles').addEventListener('click', (e) => {
+document.getElementById('allRowToggle').addEventListener('click', () => {
+  setStripFolded(true);
+  document.getElementById('filterSummary').focus();
+});
+document.querySelector('.chip-rows').addEventListener('click', (e) => {
   const btn = e.target.closest('.row-toggle');
   if (!btn) return;
-  if (btn.dataset.row === '__strip') { setStripFolded(true); document.getElementById('filterSummary').focus(); return; }
   foldedRows[btn.dataset.row] = !foldedRows[btn.dataset.row];
   try { localStorage.setItem(ROWS_KEY, JSON.stringify(foldedRows)); } catch (err) {}
   syncRowToggles();
@@ -8242,7 +8475,8 @@ function applyTheme(theme){
   const btn = document.getElementById('themeToggle');
   const next = light ? t('to_dark', 'Switch to dark mode') : t('to_light', 'Switch to light mode');
   btn.title = next;
-  btn.setAttribute('aria-label', next);
+  // Named by what it shows first ("Dark: switch to light mode").
+  btn.setAttribute('aria-label', `${light ? t('light', 'Light') : t('dark', 'Dark')}: ${next.charAt(0).toLowerCase()}${next.slice(1)}`);
   document.getElementById('themeToggleLabel').textContent = light ? t('light', 'Light') : t('dark', 'Dark');
   restyleGroceries();
 }
@@ -8347,7 +8581,7 @@ document.addEventListener('keydown', (e) => {
     else { const box = document.getElementById('searchInput'); if (box) box.focus(); }
   } else if (e.key === 'f' || e.key === 'F') {
     e.preventDefault();
-    setStripFolded(!(foldedRows && foldedRows.__strip));
+    setStripFolded(!stripFolded());
   } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     if (el && el.closest && el.closest('#map')) return;
     if (currentTab !== 'listings' || sidebarOff) return;
@@ -8364,13 +8598,30 @@ document.addEventListener('keydown', (e) => {
 });
 
 document.getElementById('cityBtn').addEventListener('click', openCityPicker);
+
+// Skip links move focus themselves rather than following the href: writing
+// #sidebar into the address would replace the city there.
+document.querySelectorAll('.skip-link').forEach(a => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  let target;
+  if (a.getAttribute('href') === '#filters') {
+    target = document.querySelector('.map-col.strip-folded') ? document.getElementById('filterSummary')
+                                                              : document.getElementById('schoolSelect');
+  } else {
+    if (sidebarOff) setSidebar(false);
+    target = document.getElementById('tabListings');
+  }
+  target.focus();
+  target.scrollIntoView({ block: 'nearest' });
+}));
 // Back/forward and our own writes both land here, so there is one path into a
 // city change rather than two that can disagree.
 window.addEventListener('hashchange', () => {
   const id = cityFromHash();
+  if (id) rememberCity(id);
   if (id && id !== currentCity) {
     currentCity = id;
-    document.getElementById('cityPicker').hidden = true;
+    hidePicker(false);
     // Ids and area names belong to one city's payload.
     selectedArea = null;
     selectedListingId = null;
@@ -8397,14 +8648,22 @@ const firstLoad = (async () => {
   profileFromUrl();
   await loadCityIndex();
   const ids = Object.keys(cityIndex.cities);
+  STORE_KEYS.push(CITY_KEY);   // "Forget this device" forgets it too
   currentCity = cityFromHash() || (ids.length === 1 ? ids[0] : null);
-  if (!currentCity) {
+  if (currentCity) rememberCity(cityFromHash());
+  else if ((currentCity = rememberedCity())) {
+    // Been here before: straight to that city, and say so in the address.
+    if (!location.hash) history.replaceState(null, '', '#' + currentCity);
+  } else {
     openCityPicker();
     // Show the default city behind the picker rather than an empty shell, so
     // dismissing it or picking the default costs no extra load.
     currentCity = cityIndex.default;
   }
   await loadData(false);
+  // Another city picked while the default was loading: its own load is still
+  // on the way, and everything below needs a payload.
+  while (!currentData) await new Promise(r => setTimeout(r, 50));
   renderProfile();
   renderCompareBar();
   selectionFromUrl();

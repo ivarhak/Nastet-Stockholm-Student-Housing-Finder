@@ -25,6 +25,10 @@ def test_builds_from_the_real_page():
     style = re.search(r"<style>(.*?)</style>", out, re.S).group(1)
     assert "text-transform:uppercase" not in style
     assert ">Listings<" in out and "'Bostäder'" in out
+    # Its own typefaces preloaded, not the old look's; and the browser bar tinted.
+    assert 'href="vendor/fonts/fraunces.woff2" as="font"' in out and 'href="vendor/fonts/figtree.woff2" as="font"' in out
+    assert 'jetbrains-mono.woff2" as="font"' not in out and 'familjen-grotesk.woff2" as="font"' not in out
+    assert out.count('<meta name="theme-color"') == 1
 
 
 def test_loosen_keeps_tight_figures_and_grows_small_labels():
@@ -54,4 +58,5 @@ def test_front_page_and_old_page():
     assert bh.NOINDEX in bh.build(page)                                       # /new.html is not
     old = bh.noindex(page)
     assert bh.NOINDEX in old and "handmade/handmade.css" not in old           # /old.html: the previous look, unchanged
+    assert 'jetbrains-mono.woff2" as="font"' in old                          # and still preloads its own fonts
     assert old.replace(bh.NOINDEX + "\n", "", 1) == page
