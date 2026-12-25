@@ -365,3 +365,15 @@ input[type=range]::-moz-range-thumb{ border-radius:55% 55% 55% 55% / 65% 65% 40%
 @media (prefers-reduced-motion: reduce){
   .listing-row.featured:hover, .leaflet-marker-icon:hover > div{ animation:none; }
 }
+
+/* ── Map, pins and keyboard on the map ─────────────────────────────── */
+
+/* (end of map rules) */
+
+/* ── Listings, rows and dialogs ──────────────────────────────────── */
+
+/* (end of listing rules) */
+
+/* ── Header, filters, first visit and theme ──────────────────────── */
+
+/* (end of header rules) */
