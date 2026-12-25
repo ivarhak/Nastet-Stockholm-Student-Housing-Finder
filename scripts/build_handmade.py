@@ -56,11 +56,28 @@ RECASE = {
     "fp_btn: '▦ Planritning'": "fp_btn: 'Planritning'",
 }
 
+# The map: CARTO's own dark tiles in dark mode, rather than inverted light
+# ones. Their place names are faint grey and sat under the metro lines, so in
+# dark the base comes without names and the names come as a layer of their own,
+# above the lines and below the pins, and out of the dusk tint. Light keeps
+# Voyager with its names, which read fine. The base layer is named (hm-base) so
+# handmade.css can tint it; Leaflet fills {style} from the function per tile.
 TILES = {
     "L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`, {\n    maxZoom: 18,":
-        "window.hmBaseTiles = L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/{style}/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`, {\n"
+        "const hmDark = () => document.documentElement.getAttribute('data-theme') !== 'light';\n"
+        "  leafletMap.createPane('hmLabels');\n"
+        "  const hmLabels = L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/dark_only_labels/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`, {\n"
+        "    maxZoom: 18, pane: 'hmLabels',\n"
+        "  });\n"
+        "  const hmSyncLabels = () => {\n"
+        "    if (hmDark() !== leafletMap.hasLayer(hmLabels)) hmDark() ? hmLabels.addTo(leafletMap) : leafletMap.removeLayer(hmLabels);\n"
+        "  };\n"
+        "  hmSyncLabels();\n"
+        "  new MutationObserver(hmSyncLabels).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });\n"
+        "  window.hmBaseTiles = L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/{style}/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`, {\n"
         "    maxZoom: 18,\n"
-        "    style: () => document.documentElement.getAttribute('data-theme') === 'light' ? 'voyager' : 'dark_all',",
+        "    className: 'hm-base',\n"
+        "    style: () => hmDark() ? 'dark_nolabels' : 'voyager',",
 }
 
 # The theme: by daylight unless you pick one (handmade/theme.js), and a theme
@@ -83,23 +100,10 @@ THEME = {
         "  currentTheme = hmTheme.cycle(currentTheme);\n  applyTheme(currentTheme);\n",
 }
 
-# Multiplies the map tiles by the cream of the page, so white paper turns
-# cream while water stays blue and parks stay green (a CSS filter can't do
-# that: sepia yellows everything). Used by handmade.css in light mode.
+# A slight tremble, so the metro lines look drawn by hand (handmade.css). The
+# tiles' tints are plain blend layers now, in handmade.css: an SVG filter over
+# the whole tile pane halved the frame rate of every pan and zoom.
 FILTERS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="hm-cream" color-interpolation-filters="sRGB">
-    <feColorMatrix type="matrix" values="0.968 0 0 0 0  0 0.948 0 0 0  0 0 0.9 0 0  0 0 0 1 0"/>
-  </filter>
-  <!-- CARTO's dark tiles at dusk: near-black land to spruce green, slate water
-       to dark lake teal, labels and roads left nearly neutral -->
-  <filter id="hm-dusk" color-interpolation-filters="sRGB">
-    <feComponentTransfer>
-      <feFuncR type="linear" slope="0.9" intercept="0.035"/>
-      <feFuncG type="linear" slope="0.9" intercept="0.059"/>
-      <feFuncB type="linear" slope="1.05" intercept="0.008"/>
-    </feComponentTransfer>
-  </filter>
-  <!-- a slight tremble, so the metro lines look drawn by hand -->
   <filter id="hm-wobble" x="-5%" y="-5%" width="110%" height="110%">
     <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/>
     <feDisplacementMap in="SourceGraphic" scale="3.2"/>
@@ -168,9 +172,7 @@ def build(src: str, front: bool = False) -> str:
              .replace(FRONT_STRANDS, f'<g class="nest-leaves">{NEST_LEAVES}</g>\n      ' + FRONT_STRANDS, 1))
     out = out[:logo.start()] + leafy + out[logo.end():]
 
-    # The map: CARTO's own dark tiles in dark mode (tinted green in
-    # handmade.css) rather than inverted light ones, whose edges show as a grid.
-    # Leaflet fills {style} from the function on every tile. Then the theme.
+    # The map's tiles (see TILES), then the theme.
     for old, new in [*TILES.items(), *THEME.items()]:
         if out.count(old) != 1:
             raise SystemExit(f"index.html changed where the map tiles or the theme are set up: {old[:60]}…")
