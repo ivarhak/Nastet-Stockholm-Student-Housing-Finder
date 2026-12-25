@@ -401,6 +401,17 @@ input[type=range]::-moz-range-thumb{ border-radius:55% 55% 55% 55% / 65% 65% 40%
 .qd-prompt input{ font-size:14px; border-radius:var(--wobbly-sm); border-color:var(--border); }
 .qd-prompt button[type=submit]{ border-radius:var(--wobbly-sm); border-width:1.5px; font-size:13px; }
 #watchToggle .bell{ color:var(--leaf); }
+/* Pop-ups: the vine starts at the top-left corner, so the title starts past it;
+   and in Granskog a fine edge, since the card is the backdrop's colour. */
+.compare-head h3{ padding-left:22px; }
+@media (max-width:520px){ .compare-head h3{ padding-left:14px; } }
+:root:not([data-theme="light"]) .compare-box, :root:not([data-theme="light"]) .legal-card{
+  box-shadow:0 0 0 1px var(--border), 0 2px 3px var(--shadow), 4px 14px 30px -10px var(--shadow);
+}
+#legalClose{ border-radius:var(--wobbly-sm); background:var(--panel); }
+.legal-done{ border-radius:var(--wobbly); border-width:1.5px; font-size:13px; }
+.compare-table tbody th, .compare-table thead td{ background:var(--panel); }
+details.compare-foot summary{ font-size:12.5px; }
 @media (pointer:coarse){
   .row-go .mark, .go-link, #watchDismiss, .qd-prompt button, .dc-back .link-btn{ min-height:32px; display:inline-flex; align-items:center; }
   .row-acts{ gap:2px 6px; }

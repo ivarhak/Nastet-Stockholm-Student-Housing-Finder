@@ -1883,6 +1883,21 @@
   #listingsView{ flex:1 0 auto; display:flex; flex-direction:column; }
   #listingsView > #listings{ flex:1 0 auto; padding-bottom:40px; }
   #compareBar button:disabled{ opacity:0.5; cursor:default; }
+  /* Compare: the best figure in a row in bold; on a phone the labels stay put
+     while the columns slide, and the dialog fits the visible screen. */
+  .compare-box{ max-height:calc(100dvh - 32px); overscroll-behavior:contain; }
+  .compare-scroll{ overscroll-behavior:contain; }
+  .compare-scroll:focus-visible{ outline:2px solid var(--ochre); outline-offset:-2px; }
+  .compare-table b{ font-weight:800; color:var(--ink); }
+  .compare-table tbody th, .compare-table thead td{ position:sticky; left:0; z-index:1; background:var(--panel); }
+  .cmp-swipe{ margin:0; padding:6px 16px 0; font:400 10px/1.4 var(--mono); color:var(--dim); text-align:right; }
+  .cmp-swipe[hidden]{ display:none; }
+  details.compare-foot summary{ cursor:pointer; color:var(--accent-ink); font:600 10px/1.6 var(--mono); }
+  details.compare-foot p{ margin:6px 0 0; }
+  @media (max-width:520px){
+    .compare-table tbody th{ white-space:normal; max-width:34vw; min-width:84px; }
+    .compare-table th, .compare-table td{ padding:7px 9px; }
+  }
   /* Phones, short windows and zoomed-in pages: only the tabs stay stuck, so
      the count block doesn't take a third of the screen and hide focused rows. */
   @media (max-width: 760px), (max-height: 620px){
@@ -1944,13 +1959,19 @@
     margin-top:22px !important; padding-top:14px; border-top:1px solid var(--rule);
     font-family:var(--mono) !important; font-size:10.5px !important; opacity:0.8;
   }
+  /* Sticky, so it stays in reach down a long card; and a second Close at the end. */
   #legalClose{
-    position:absolute; top:12px; right:12px;
+    position:sticky; top:10px; float:right; margin:-16px -18px 0 10px; z-index:4;
     font:14px/1 var(--mono); color:var(--dim);
     background:none; border:1px solid var(--rule); border-radius:2px;
     padding:6px 9px; cursor:pointer;
   }
   #legalClose:hover{ color:var(--ink); border-color:var(--ink); }
+  #legalOverlay{ overscroll-behavior:contain; }
+  .legal-done{
+    display:block; margin:18px 0 0; font:600 10.5px/1 var(--mono); letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--accent-ink); background:none; border:1px solid var(--accent-ink); padding:9px 14px; cursor:pointer;
+  }
   @media (max-width: 760px){
     .legal-card{ border-radius:0; padding:24px 20px 20px; }
     .legal-card h2{ font-size:22px; }
@@ -2071,7 +2092,7 @@
      pass translates it like every other block of copy. -->
 <div id="legalOverlay" hidden>
   <div class="legal-card" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
-    <button id="legalClose" type="button" aria-label="Close">✕</button>
+    <button id="legalClose" type="button" aria-label="Close" title="Close" data-i18n-title="close">✕</button>
     <h2 id="legalTitle" data-i18n="lg_h">Privacy &amp; terms</h2>
 
     <h3 data-i18n="lg_who_h">Who runs this</h3>
@@ -2105,6 +2126,8 @@
     <p data-i18n="lg_code">Nästet is open source under the MIT licence, and is provided as is, without warranty of any kind. Use it at your own risk.</p>
 
     <p class="legal-date" data-i18n="lg_updated">Last updated 2026-12-16.</p>
+    <!-- A second way out at the end: on a phone the card is several screens long. -->
+    <button type="button" id="legalDone" class="legal-done" data-i18n="close">Close</button>
   </div>
 </div>
 
@@ -5714,49 +5737,111 @@ function renderCompareBar(){
     <button type="button" class="ghost" onclick="clearCompare()">${t('compare_clear', 'Clear')}</button>`;
 }
 
-function openCompare(){
+// ── Dialogs: the page behind is out of reach while one is open ──
+// Everything but the dialog is made inert, so Tab and a screen reader stay
+// inside it, and closing hands focus back to whatever opened it.
+const dlgHeld = new Map();
+function dlgTrap(overlay, opener){
+  const held = [...document.body.children].filter(el =>
+    el !== overlay && !el.contains(overlay) && !el.inert && !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName));
+  held.forEach(el => { el.inert = true; });
+  dlgHeld.set(overlay, { held, opener: opener || document.activeElement });
+}
+function dlgRelease(overlay, fallback){
+  const st = dlgHeld.get(overlay);
+  if (!st) return;
+  dlgHeld.delete(overlay);
+  st.held.forEach(el => { el.inert = false; });
+  const back = st.opener && st.opener.isConnected && st.opener !== document.body ? st.opener : (fallback && fallback());
+  if (back && back.focus) back.focus();
+}
+// The compare dialog and the floor plan share #compareModal.
+function showModal(html, opener, fallback){
+  const modal = document.getElementById('compareModal');
+  if (!modal.hidden) dlgRelease(modal);
+  modal.innerHTML = html;
+  modal.hidden = false;
+  dlgTrap(modal, opener);
+  const close = () => {
+    modal.hidden = true;
+    document.removeEventListener('keydown', onKey);
+    dlgRelease(modal, fallback);
+  };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  modal.onclick = e => { if (e.target === modal) close(); };
+  modal.querySelectorAll('[data-close]').forEach(b => { b.onclick = close; });
+  document.getElementById('compareClose').focus();
+  return modal;
+}
+
+function openCompare(opener){
   const ls = compareListings();
-  if (!ls.length) return;
-  const cell = v => v == null || v === '' ? '<span class="na">–</span>' : esc(v);
+  if (ls.length < 2) return;
   const metric = l => schoolMetrics(currentData.areas[l.area] || l) || {};
+  const mine = profileDaysNow();
+  const mins = (l, mode) => { const v = modeMinutes(metric(l), mode); return v == null ? null : v; };
+  const minsText = (l, mode) => { const v = mins(l, mode); return v == null ? null : `${modeMeasured(metric(l), mode) ? '' : '~'}${v} min`; };
+  const usual = l => { const u = usualFor(l); return u ? u.med : null; };
+  const els = ls.map(l => { const a = allIn(l); return a ? a.el.note : null; });
+  const oneElNote = els.every(n => n && n === els[0]) ? els[0] : null;
+  // [label, cell text, value to rank by, which end is best]. The best value
+  // in a row is set in bold, and says so to a screen reader.
   const rows = [
     [t('c_provider', 'Provider'), l => l.provider],
     [t('c_area', 'Area'), l => l.area],
     [t('c_address', 'Address'), l => l.address],
-    [t('c_type', 'Type'), l => l.type],
-    [t('c_rent', 'Rent / month'), l => l.rent_sek != null ? num(l.rent_sek) + ' kr' : null],
-    [t('c_size', 'Size'), l => l.size_sqm ? l.size_sqm + ' m²' : null],
-    [t('c_sqm', 'kr per m²'), l => l.rent_sek && l.size_sqm ? num(Math.round(l.rent_sek / l.size_sqm)) : null],
-    [t('ai_el', 'Electricity'), l => { const a = allIn(l); return a ? `${num(a.el.kr)} kr (${a.el.note})` : null; }],
+    [t('c_type', 'Type'), l => typeName(l.type)],
+    [t('c_rent', 'Rent / month'), l => l.rent_sek != null ? num(l.rent_sek) + ' kr' : null, l => l.rent_sek, 'min'],
+    [t('c_size', 'Size'), l => l.size_sqm ? l.size_sqm + ' m²' : null, l => l.size_sqm, 'max'],
+    [t('c_sqm', 'kr per m²'), l => l.rent_sek && l.size_sqm ? num(Math.round(l.rent_sek / l.size_sqm)) : null, l => l.rent_sek && l.size_sqm ? l.rent_sek / l.size_sqm : null, 'min'],
+    // The same estimate in every column says it once, in the row's label.
+    [oneElNote ? `${t('ai_el', 'Electricity')} (${oneElNote})` : t('ai_el', 'Electricity'),
+      l => { const a = allIn(l); return a ? (oneElNote ? `${num(a.el.kr)} kr` : `${num(a.el.kr)} kr (${a.el.note})`) : null; }],
     [t('ai_ins', 'Home insurance'), l => l.rent_sek != null ? `~${num(ALLIN.insurance)} kr` : null],
-    [t('c_allin', 'All-in / month'), l => { const a = allIn(l); return a ? `${num(a.total)} kr · ${a.csnShare}% ${t('ai_csn', 'of a full CSN month')}` : null; }],
-    [t('c_queue', 'Queue days (leader)'), l => l.queue_days != null ? num(l.queue_days) : null],
-    [t('c_apps', 'Applicants'), l => l.applicants],
+    [t('c_allin', 'All-in / month'), l => { const a = allIn(l); return a ? `${num(a.total)} kr · ${a.csnShare}% ${t('ai_csn', 'of a full CSN month')}` : null; }, l => { const a = allIn(l); return a ? a.total : null; }, 'min'],
+    [t('c_topbid', 'Top bid now'), l => l.queue_days != null ? `${num(l.queue_days)} ${t('tl_d', 'd')}` : null, l => l.queue_days, 'min'],
+    [t('c_usual', 'Usually goes for'), l => usual(l) != null ? `~${num(usual(l))} ${t('tl_d', 'd')}` : null, usual, 'min'],
+    [t('c_you', 'You today'), l => mine != null && typeof l.queue_days === 'number'
+      ? (mine >= l.queue_days ? t('you_lead', 'You’d lead today') : `${num(l.queue_days - mine)} ${t('days_short', 'days short')}`) : null],
+    [t('c_apps', 'Applicants'), l => l.applicants, l => l.applicants, 'min'],
     [t('c_deadline', 'Apply by'), l => l.deadline],
     [t('c_movein', 'Move-in'), l => l.move_in],
-    [t('c_bike', 'Bike to campus'), l => commuteLabel(metric(l), 'bike').replace(modeUnit('bike'), ' min') || null],
-    [t('c_transit', 'Public transport to campus'), l => commuteLabel(metric(l), 'transit').replace(modeUnit('transit'), ' min') || null],
-    [t('c_walk', 'Walk to campus'), l => commuteLabel(metric(l), 'walk').replace(modeUnit('walk'), ' min') || null],
-    [t('c_floor', 'Floor'), l => l.floor],
+    [t('c_bike', 'Bike to campus'), l => minsText(l, 'bike'), l => mins(l, 'bike'), 'min'],
+    [t('c_transit', 'Public transport to campus'), l => minsText(l, 'transit'), l => mins(l, 'transit'), 'min'],
+    [t('c_walk', 'Walk to campus'), l => minsText(l, 'walk'), l => mins(l, 'walk'), 'min'],
+    [t('c_floor', 'Floor'), l => l.floor == null ? null : Number(l.floor) === 0 ? t('ground_floor', 'ground floor') : l.floor],
     [t('c_noise', 'Traffic noise'), l => noiseText(l.noise)],
-  ];
-  const modal = document.getElementById('compareModal');
-  modal.innerHTML = `<div class="compare-box" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+  ].filter(([, f]) => ls.some(l => { const v = f(l); return v != null && v !== ''; }));
+  const best = (rank, dir) => {
+    if (!rank) return null;
+    const vs = ls.map(l => { const v = rank(l); return typeof v === 'number' && Number.isFinite(v) ? v : null; });
+    const real = vs.filter(v => v != null);
+    if (real.length < 2 || real.every(v => v === real[0])) return null;
+    const b = dir === 'max' ? Math.max(...real) : Math.min(...real);
+    return vs.map(v => v === b);
+  };
+  const cell = (v, isBest) => v == null || v === '' ? `<span class="na">–</span>`
+    : isBest ? `<b>${esc(nbsp(v))}</b><span class="sr-title"> ${t('c_best', '(best)')}</span>` : esc(nbsp(v));
+  const newTab = `<span class="sr-title"> ${t('new_tab', '(opens in a new tab)')}</span>`;
+  const html = `<div class="compare-box" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
     <div class="compare-head"><h3 id="compareTitle">${t('compare_open', 'Compare side by side')}</h3>
-      <button type="button" class="back" id="compareClose">${t('close', 'Close')} ✕</button></div>
-    <div class="compare-scroll"><table class="compare-table">
-      <thead><tr><th scope="col"></th>${ls.map(l => `<th scope="col">${esc(l.address || l.area)}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(([label, f]) => `<tr><th scope="row">${label}</th>${ls.map(l => `<td>${cell(f(l))}</td>`).join('')}</tr>`).join('')}
-      <tr><th scope="row"></th>${ls.map(l => `<td>${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${t('c_open', 'Open listing ↗')}</a>` : ''}</td>`).join('')}</tr>
+      <button type="button" class="back" id="compareClose" data-close>${t('close', 'Close')} <span aria-hidden="true">✕</span></button></div>
+    <p class="cmp-swipe" hidden>${t('cmp_swipe', 'Swipe sideways to see them all')} <span aria-hidden="true">→</span></p>
+    <div class="compare-scroll" tabindex="0" role="region" aria-labelledby="compareTitle"><table class="compare-table">
+      <thead><tr><td></td>${ls.map(l => `<th scope="col">${esc(l.address || l.area)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([label, f, rank, dir]) => { const b = best(rank, dir); return `<tr><th scope="row">${label}</th>${ls.map((l, i) => `<td>${cell(f(l), b && b[i])}</td>`).join('')}</tr>`; }).join('')}
+      <tr><th scope="row">${t('c_landlord_page', 'At the landlord')}</th>${ls.map(l => `<td>${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t('apply_at', 'Apply at {p}').replace('{p}', l.provider || ''))} <span aria-hidden="true">↗</span>${newTab}</a>` : ''}</td>`).join('')}</tr>
       </tbody></table></div>
-    <p class="compare-foot">${t('ai_foot', 'All-in = rent + electricity + home insurance, estimated. Electricity ~150 kWh a month at ~1.6 kr/kWh with the grid fee; insurance ~118 kr for a student in Stockholm; CSN is the full-time grant and loan, 14 725 kr a month. Transit is left out, since it depends on how you commute. Checked')} ${ALLIN.checked}.</p></div>`;
-  modal.hidden = false;
-  const close = () => { modal.hidden = true; document.removeEventListener('keydown', onKey); };
-  const onKey = e => { if (e.key === 'Escape') close(); };
-  document.addEventListener('keydown', onKey);
-  modal.onclick = e => { if (e.target === modal) close(); };
-  document.getElementById('compareClose').onclick = close;
-  document.getElementById('compareClose').focus();
+    <details class="compare-foot"><summary>${t('ai_foot_h', 'How all-in is worked out')}</summary>
+      <p>${t('ai_foot', 'All-in = rent + electricity + home insurance, estimated. Electricity ~150 kWh a month at ~1.6 kr/kWh with the grid fee; insurance ~118 kr for a student in Stockholm; CSN is the full-time grant and loan, 14,725 kr a month. Transit is left out, since it depends on how you commute. Checked')} ${ALLIN.checked}.</p></details></div>`;
+  const modal = showModal(html, opener, () => document.getElementById('compareGo'));
+  // On a phone three columns don't fit; say there is more to the side.
+  const scroller = modal.querySelector('.compare-scroll');
+  const hint = modal.querySelector('.cmp-swipe');
+  const syncHint = () => { hint.hidden = scroller.scrollWidth <= scroller.clientWidth + 2 || scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2; };
+  syncHint();
+  scroller.addEventListener('scroll', syncHint, { passive: true });
 }
 
 // ── Since your last visit ──
@@ -5904,22 +5989,15 @@ function cmpLabel(on){
 }
 
 // The floor plan, large, in the same dialog the compare view uses.
-function openPlan(id){
+function openPlan(id, opener){
   const l = currentData && currentData.listings.find(x => x.id === id);
   if (!l || !l.floorplan) return;
-  const modal = document.getElementById('compareModal');
-  modal.innerHTML = `<div class="compare-box plan-box" role="dialog" aria-modal="true" aria-labelledby="planTitle">
+  showModal(`<div class="compare-box plan-box" role="dialog" aria-modal="true" aria-labelledby="planTitle">
     <div class="compare-head"><h3 id="planTitle">${esc(l.address || l.area)} · ${t('fp_alt', 'Floor plan')}</h3>
-      <button type="button" class="back" id="compareClose">${t('close', 'Close')} ✕</button></div>
+      <button type="button" class="back" id="compareClose" data-close>${t('close', 'Close')} <span aria-hidden="true">✕</span></button></div>
     <div class="compare-scroll"><img src="${esc(l.floorplan)}" alt="${t('fp_alt', 'Floor plan')}: ${esc(l.address || l.area)}"></div>
-    ${l.floorplan_src ? `<p class="compare-foot"><a href="${esc(l.floorplan_src)}" target="_blank" rel="noopener">${t('fp_open', 'Original floor plan ↗')}</a></p>` : ''}</div>`;
-  modal.hidden = false;
-  const close = () => { modal.hidden = true; document.removeEventListener('keydown', onKey); };
-  const onKey = e => { if (e.key === 'Escape') close(); };
-  document.addEventListener('keydown', onKey);
-  modal.onclick = e => { if (e.target === modal) close(); };
-  document.getElementById('compareClose').onclick = close;
-  document.getElementById('compareClose').focus();
+    ${l.floorplan_src ? `<p class="compare-foot"><a href="${esc(l.floorplan_src)}" target="_blank" rel="noopener">${t('fp_open', 'Original floor plan ↗')}</a></p>` : ''}</div>`,
+    opener, () => document.querySelector(`#listings .listing-row[data-lid="${CSS.escape(id)}"] [data-act="plan"]`));
 }
 
 // Hidden listings and the since-visit filter, applied to whatever list is
@@ -7671,7 +7749,12 @@ document.getElementById('watchToggle').addEventListener('click', (e) => {
 // cityFromHash() only answers for ids that exist in the city index, so an
 // unknown hash is ignored by the city router rather than fighting this one.
 function setLegal(open){
-  document.getElementById('legalOverlay').hidden = !open;
+  const ov = document.getElementById('legalOverlay');
+  if (open === !ov.hidden) return;
+  ov.hidden = !open;
+  // The page behind is out of reach while it's open; closing hands focus
+  // back to the link that opened it.
+  if (open) dlgTrap(ov); else dlgRelease(ov, () => document.getElementById('legalLink'));
   // A real address, so the page can be linked to — and cleared on close rather
   // than left behind, which would otherwise reopen it on the next reload.
   // replaceState rather than assigning location.hash: the query string carries
@@ -7682,6 +7765,7 @@ function setLegal(open){
 }
 document.getElementById('legalLink').addEventListener('click', () => setLegal(true));
 document.getElementById('legalClose').addEventListener('click', () => setLegal(false));
+document.getElementById('legalDone').addEventListener('click', () => setLegal(false));
 document.getElementById('legalOverlay').addEventListener('click', (e) => {
   // Backdrop only — a click that started inside the card shouldn't dismiss it.
   if (e.target.id === 'legalOverlay') setLegal(false);
