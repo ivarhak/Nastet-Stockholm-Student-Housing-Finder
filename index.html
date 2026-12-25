@@ -1210,7 +1210,7 @@
     background:transparent; border:none; border-top:1px solid var(--rule);
     border-radius:0; padding:10px 2px; margin:0; transition:none;
   }
-  .listing-row:last-child{ border-bottom:1px solid var(--rule); }
+  .rows > li:last-child > .listing-row{ border-bottom:1px solid var(--rule); }
   .listing-row:hover{ background:color-mix(in srgb, var(--card) 60%, var(--panel)); box-shadow:inset 2px 0 0 var(--ochre); }
   .listing-row.rail-0, .listing-row.rail-1, .listing-row.rail-2, .listing-row.rail-3{ border-left:none; }
   .listing-row .row-top{ align-items:flex-start; }
@@ -1772,6 +1772,129 @@
   #profileShareOut .search-input{ width:100%; margin:0 0 8px; }
   #profileQr{ width:150px; background:#fff; }
   #profileQr svg{ display:block; width:100%; height:auto; }
+  /* ── Rows: a list of cards, what each says, and what it lets you do ─────── */
+  .rows{ list-style:none; margin:0; padding:0; }
+  .row-title{ margin:0; font:inherit; }
+  /* Off-screen rows skip layout and paint until scrolled near: ~210 of them
+     were all laid out on every render. The size is a typical row's, and
+     "auto" remembers each row's real height once it has been seen. */
+  /* Skipping also clips each item to its box, and a card's "new!" stamp, its
+     tape and the focus ring reach past its edges: so each item gets a margin
+     of room to paint in, given back by a negative margin, and lets clicks in
+     that margin through to the row underneath. The first item, which may be
+     the featured card with its shadow, is never skipped. */
+  #listings .rows > li{
+    content-visibility:auto; contain-intrinsic-size:auto 190px;
+    padding:16px 8px 0; margin:-16px -8px 0; pointer-events:none;
+  }
+  #listings .rows > li > *{ pointer-events:auto; }
+  #listings .rows > li:first-child{ content-visibility:visible; }
+  .nw{ white-space:nowrap; }
+  /* The rent figure opens its all-in workings: tap or hover. */
+  button.rent{
+    font:inherit; color:inherit; background:none; border:0; padding:0; margin-left:auto;
+    cursor:pointer; text-align:right;
+  }
+  button.rent .rent-fig{ display:block; }
+  button.rent:hover .rent-fig, button.rent[aria-expanded="true"] .rent-fig{ text-decoration:underline dotted; text-underline-offset:4px; text-decoration-thickness:1px; }
+  button.rent:focus-visible{ outline:2px solid var(--ochre); outline-offset:3px; }
+  .rent-why{ margin:6px 0 0; font:400 10px/1.5 var(--mono); color:var(--dim); }
+  .rent-why[hidden]{ display:none; }
+  /* "usually goes for ~529 d" and whether you'd lead, right under the bid. */
+  .q-more{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px; margin-top:4px; }
+  .q-usual{ font:400 9.5px/1.4 var(--mono); color:var(--dim); }
+  .q-more .fact{ margin-left:auto; }
+  /* Why a card is featured. */
+  .feat-why{
+    display:block; margin:-6px 0 9px; font:600 9px/1.3 var(--mono); letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--accent-ink);
+  }
+  /* The way to the landlord, then the row's own marks: a line each. */
+  .row-go{ display:flex; flex-wrap:wrap; align-items:center; gap:2px 4px; margin-top:8px; }
+  .row-go + .row-acts{ margin-top:2px; }
+  .row-go .mark{
+    font:500 9px/1 var(--mono); letter-spacing:0.06em; text-transform:uppercase;
+    background:none; color:var(--faint); border:1px solid transparent; padding:4px 6px; cursor:pointer; text-decoration:none;
+  }
+  .row-go .mark:hover, .row-go .mark:focus-visible{ color:var(--ink); border-color:var(--rule); }
+  .row-go .plan-btn{ color:var(--accent-ink); }
+  .go-link{
+    font:700 9.5px/1 var(--mono); letter-spacing:0.06em; text-transform:uppercase; text-decoration:none;
+    color:var(--accent-ink); border:1px solid var(--accent-ink); padding:5px 7px; margin-right:2px;
+  }
+  .go-link:hover{ background:color-mix(in srgb, var(--accent-ink) 10%, transparent); }
+  .go-link:focus-visible{ outline:2px solid var(--ochre); outline-offset:2px; }
+  .row-acts{ gap:2px; }
+  /* A row you hid a moment ago, holding its place with an Undo. */
+  .undo-row{
+    display:flex; align-items:center; gap:10px; padding:10px 2px; border-top:1px dashed var(--rule);
+    font:400 11px/1.4 var(--mono); color:var(--dim);
+  }
+  .undo-row span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .undo-row .link-btn{ color:var(--accent-ink); text-decoration:underline; text-underline-offset:3px; flex:none; }
+  /* Your SSSB queue days, asked for in the list. */
+  .qd-prompt{
+    position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:0 0 12px; padding:9px 30px 11px 11px;
+    border:1px dashed var(--accent-ink); font:400 11px/1.4 var(--mono); color:var(--ink);
+  }
+  .qd-prompt label{ flex:1 1 100%; font-weight:600; }
+  .qd-prompt .qd-hint{ flex:1 1 100%; color:var(--dim); margin-top:-4px; }
+  .qd-prompt input{
+    width:6.5em; font:12px/1 var(--mono); color:var(--ink); background:var(--bg);
+    border:1px solid var(--border); border-radius:2px; padding:6px 7px;
+  }
+  .qd-prompt input:focus{ outline:none; border-color:var(--ochre); }
+  .qd-prompt button[type=submit]{
+    font:600 9.5px/1 var(--mono); letter-spacing:0.06em; text-transform:uppercase;
+    background:none; color:var(--accent-ink); border:1px solid var(--accent-ink); padding:7px 9px; cursor:pointer;
+  }
+  .qd-prompt .qd-x{ position:absolute; top:4px; right:4px; background:none; border:0; color:var(--dim); cursor:pointer; padding:4px 6px; font-size:12px; }
+  .qd-prompt .qd-x:hover{ color:var(--ink); }
+  .today-line button.lead b{ color:var(--teal); }
+  /* Distances folded to one line. */
+  .stats-toggle{ flex-wrap:wrap; text-align:left; line-height:1.5; gap:2px 6px; }
+  .stats-toggle .st-l{ color:var(--ink); }
+  .stats-toggle .st-sum{ text-transform:none; letter-spacing:0; }
+  .gauge .g-value small{ white-space:nowrap; }
+  /* The Discord bar: one short line, and a way to put it away. */
+  .watch-head{ display:flex; align-items:stretch; }
+  .watch-head #watchToggle{ flex:1; min-width:0; }
+  #watchToggle .bell{ flex:none; }
+  #watchDismiss{ flex:none; background:none; border:0; color:var(--dim); cursor:pointer; padding:0 12px; font-size:12px; }
+  #watchDismiss:hover{ color:var(--ink); }
+  .dc-back{ margin:14px 2px 0; }
+  .dc-back .link-btn{ display:inline-flex; align-items:center; gap:6px; color:var(--dim); }
+  .dc-back .link-btn:hover{ color:var(--accent-ink); }
+  /* "Add your SSSB queue days" in the Market cards: a way to the field. */
+  .link-btn.mk-go{
+    font:inherit; letter-spacing:0; text-transform:none; color:var(--accent-ink);
+    text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+  }
+  .empty-state .link-btn{ margin-top:10px; color:var(--accent-ink); text-decoration:underline; text-underline-offset:3px; }
+  .loading-state{ color:var(--faint); }
+  /* Tabs: the three are a tablist; the hide button sits beside it. */
+  .tablist{ display:flex; gap:inherit; align-items:stretch; }
+  .tabs button[role=tab]:focus-visible{ outline:2px solid var(--ochre); outline-offset:-4px; }
+  /* What's stuck to the top and bottom of the list, kept clear of a focused row. */
+  #sidebar{ scroll-padding-top:calc(var(--tabs-h, 40px) + var(--ph-h, 0px) + 8px); scroll-padding-bottom:calc(var(--cmp-h, 0px) + 8px); }
+  /* The compare bar sits on the sidebar's bottom edge, even under a short list. */
+  #sidebar{ display:flex; flex-direction:column; padding-bottom:0; }
+  #sidebar > .tabs{ flex:none; }
+  #listingsView{ flex:1 0 auto; display:flex; flex-direction:column; }
+  #listingsView > #listings{ flex:1 0 auto; padding-bottom:40px; }
+  #compareBar button:disabled{ opacity:0.5; cursor:default; }
+  /* Phones, short windows and zoomed-in pages: only the tabs stay stuck, so
+     the count block doesn't take a third of the screen and hide focused rows. */
+  @media (max-width: 760px), (max-height: 620px){
+    .panel-header{ position:static; }
+  }
+  @media (max-width: 760px), (max-height: 430px) and (max-width: 900px){
+    html{ scroll-padding-top:calc(var(--tabs-h, 40px) + 8px); scroll-padding-bottom:calc(var(--cmp-h, 0px) + 8px); }
+    #sidebar{ display:block; }
+    #listingsView{ display:block; }
+  }
+  .listing-row{ scroll-margin-top:calc(var(--tabs-h, 40px) + var(--ph-h, 0px) + 8px); scroll-margin-bottom:calc(var(--cmp-h, 0px) + 8px); }
+
   /* ── Privacy & terms ────────────────────────────────────────────────────── */
   /* Sits under the source note, which is where the takedown link already lives —
      the two are addressed to overlapping readers. */
@@ -1958,7 +2081,7 @@
     <p data-i18n="lg_collect">There are no accounts, no sign-up and no tracking cookies. Visits are counted with <b>Cloudflare Web Analytics</b>, which sets no cookies and stores nothing on your device. When the page opens, your browser sends Cloudflare a short report: the page's address with everything after ? and # removed (so not the listing or shortlist a link pointed to), the site that linked you here, your browser and operating system, and how quickly the page loaded and responded to clicks. Those timings name the part of the page involved, such as a button or the map image that loaded first (a few kilometres of map), but not which listing or anything you typed. Cloudflare works out your country from your IP address and says it does not use the address to recognise or follow you. I see only totals (visits, which sites they came from, countries and browsers), never a single visitor. I do not record what you search for or which listings you look at. The one exception is the optional Discord bot, described below, and only if you start it yourself.</p>
 
     <h3 data-i18n="lg_device_h">What is stored on your device</h3>
-    <p data-i18n="lg_device">Everything you set up on this site is kept in your own browser and never sent anywhere: <code>nastet-theme</code> (light or dark), <code>nastet-profile</code> (the queue days, dates, budget and move-in window you entered), <code>nastet-marks</code> (listings you saved, applied to or hid), <code>nastet-compare</code> (your compare list), <code>nastet-seen</code> (which listings were up on your last visit and their queue days, for "since your last visit"), and display choices: <code>nastet-allin</code>, <code>nastet-iso</code>, <code>nastet-sort</code>, <code>nastet-mode</code>, <code>nastet-sidebar-off</code> and <code>nastet-rows-folded</code>. "Forget this device" under Queues to join deletes all of them. A profile link or a shared shortlist carries its contents inside the link itself: anyone you send it to can read them, and nobody else. Calendar reminders are built in your browser and downloaded straight to you.</p>
+    <p data-i18n="lg_device">Everything you set up on this site is kept in your own browser and never sent anywhere: <code>nastet-theme</code> (light or dark), <code>nastet-profile</code> (the queue days, dates, budget and move-in window you entered), <code>nastet-marks</code> (listings you saved, applied to or hid), <code>nastet-compare</code> (your compare list), <code>nastet-seen</code> (which listings were up on your last visit and their queue days, for "since your last visit"), and display choices: <code>nastet-allin</code>, <code>nastet-iso</code>, <code>nastet-sort</code>, <code>nastet-mode</code>, <code>nastet-sidebar-off</code>, <code>nastet-rows-folded</code> and <code>nastet-dismissed</code> (tips you put away). "Forget this device" under Queues to join deletes all of them. A profile link or a shared shortlist carries its contents inside the link itself: anyone you send it to can read them, and nobody else. Calendar reminders are built in your browser and downloaded straight to you.</p>
 
     <h3 data-i18n="lg_third_h">Who your browser talks to</h3>
     <p data-i18n="lg_third">Loading any web page reveals your IP address to whoever serves it. This page is hosted on <b>GitHub Pages</b>, its map tiles come from <b>CARTO</b>, and visits are counted by <b>Cloudflare</b> (see above); everything else, the typefaces and the map library included, is served from this site itself. Those three companies see your IP address in their own logs, under their own privacy policies. From GitHub and CARTO I get nothing back: no report, no counts, no identities. From Cloudflare I get only the totals described above.</p>
@@ -2142,7 +2265,7 @@
         <input type="range" id="maxRent" min="3000" max="13000" value="13000" step="250">
         <span id="maxRentLabel" class="any">Any</span>
       </div>
-      <label class="allin-toggle" title="Rent plus estimated electricity and home insurance. Hover a rent figure for the workings." data-i18n-title="allin_t">
+      <label class="allin-toggle" title="Rent plus estimated electricity and home insurance. Tap or hover a rent figure for the workings." data-i18n-title="allin_t">
         <input type="checkbox" id="allInToggle"> <span data-i18n="allin_l">All-in cost</span>
       </label>
     </div>
@@ -2258,22 +2381,27 @@
 
   <div id="sidebar">
     <div class="tabs">
-      <button id="tabListings" class="active" onclick="switchTab('listings')" data-i18n="tab_listings">LISTINGS</button>
-      <button id="tabQueues" onclick="switchTab('queues')" data-i18n="tab_queues">QUEUES TO JOIN</button>
-      <button id="tabMarket" onclick="switchTab('market')" data-i18n="tab_market">MARKET</button>
+      <div class="tablist" role="tablist" aria-label="Panels">
+      <button id="tabListings" class="active" role="tab" aria-selected="true" aria-controls="listingsView" onclick="switchTab('listings')" data-i18n="tab_listings">LISTINGS</button>
+      <button id="tabQueues" role="tab" aria-selected="false" aria-controls="queues" tabindex="-1" onclick="switchTab('queues')" data-i18n="tab_queues">QUEUES TO JOIN</button>
+      <button id="tabMarket" role="tab" aria-selected="false" aria-controls="market" tabindex="-1" onclick="switchTab('market')" data-i18n="tab_market">MARKET</button>
+      </div>
       <button type="button" id="sidebarHide" title="Hide this panel so the map gets the full width" data-i18n-title="sb_hide"><span aria-hidden="true">»</span></button>
     </div>
-    <div id="listingsView">
+    <div id="listingsView" role="tabpanel" aria-labelledby="tabListings">
       <!-- Outside #panelHeader on purpose: renderSidebar() rewrites that on
            every slider tick, which would wipe this form while it was being
            filled in. Nothing in here is rebuilt except the area list and the
            status line. -->
       <div id="watchBox" hidden>
+        <div class="watch-head">
         <button id="watchToggle" type="button" aria-expanded="false" aria-controls="watchPanel">
-          <span class="bell" aria-hidden="true">🔔</span>
-          <span data-i18n="dc_cta">Get told on Discord when something turns up</span>
+          <svg class="bell" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 16.6c.9-1.2 1.1-2.6 1.1-4.4 0-3.1 1.7-5.6 4.6-5.8 3-.2 4.9 2.3 5 5.5.1 1.9.4 3.3 1.3 4.6.3.5 0 1-.6 1H6.8c-.6 0-.9-.5-.6-.9z"/><path d="M10.2 19.4c.4 1 1.1 1.5 1.9 1.5s1.5-.5 1.9-1.4"/><path d="M12 4.3v2"/></svg>
+          <span data-i18n="dc_cta2">Get alerts on Discord</span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
+        <button id="watchDismiss" type="button" onclick="dismissDiscord()" aria-label="Put the Discord tip away" title="Put the Discord tip away" data-i18n-title="dc_x"><span aria-hidden="true">✕</span></button>
+        </div>
         <div id="watchPanel" hidden>
           <p data-i18n="dc_p1">The Nästet bot sends you a direct message: what's new, what fits your filters, and what you'd get with your queue days. It writes every day, twice a day, weekly, or the moment something you could get appears. Nothing to keep open.</p>
           <ol class="dc-steps">
@@ -2289,11 +2417,12 @@
         <h2 id="panelTitle" data-i18n="all_available">All available listings</h2>
       </div>
       <div id="sourceAlert" hidden></div>
-      <div id="listings"></div>
+      <div id="listings" tabindex="-1"><div class="empty-state loading-state" role="status" data-i18n="loading_l">Loading listings…</div></div>
       <div id="compareBar" hidden></div>
     </div>
-    <div id="market" style="display:none"></div>
-    <div id="queues">
+    <div id="market" style="display:none" role="tabpanel" aria-labelledby="tabMarket"></div>
+    <div id="queues" role="tabpanel" aria-labelledby="tabQueues">
+      <h2 class="sr-title" data-i18n="q_panel_h">Queues to join</h2>
       <div id="coverageNote" hidden></div>
       <div class="queue-card profile-card" id="profileCard"></div>
       <div class="queue-card">
@@ -2326,6 +2455,8 @@
 </main>
 
 <div id="compareModal" hidden></div>
+<!-- Read out by screen readers: result counts, selections, saves and hides. -->
+<div id="srStatus" class="sr-title" role="status" aria-live="polite"></div>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
 // ── Språk / language ───────────────────────────────────────────────────────
@@ -2368,8 +2499,8 @@ const I18N = { sv: {
   sl_save_all: '★ Spara alla', sl_close: 'Visa allt', sl_cap_saved: 'sparade av dig', sl_cap_shared: 'i den delade listan',
   sl_share_title: 'Min lista på Nästet', sl_none: 'Inget sparat här ännu. Tryck ☆ Spara på en bostad.',
   empty_filters: 'Inget matchar dina filter.<br>Ta bort ett av filtren ovan, eller lätta på ett reglage.',
-  sort_l: 'Sortera', sort_best: 'Bäst läge', sort_rent: 'Hyra', sort_commute: 'Restid', sort_queue: 'Ködagar',
-  sort_newest: 'Nyast', sort_deadline: 'Sista dag', sort_best_t: 'Varje källa efter det den själv anger',
+  sort_l: 'Sortera', sort_best: 'Per hyresvärd', sort_rent: 'Hyra', sort_commute: 'Restid', sort_queue: 'Ködagar',
+  sort_newest: 'Nyast', sort_deadline: 'Sista dag', sort_best_t: 'Varje hyresvärd i tur och ordning, efter det den själv anger',
   sorted_by: 'sorterat efter', chip_remove: 'Ta bort filtret', chip_clear_all: 'Rensa alla', chip_move_by: 'inflytt senast',
   chip_only_new: 'bara nya sedan sist',
   kbd_hint: 'Tangenter: <kbd>/</kbd> sök · <kbd>F</kbd> filter · <kbd>↑</kbd><kbd>↓</kbd> stega i listan',
@@ -2493,7 +2624,7 @@ const I18N = { sv: {
   lg_device_h: 'Vad som sparas på din enhet',
   lg_discord_h: 'Discord-boten (valfri)',
   lg_discord: 'Om du använder <code>/watch set</code> sparar boten, under ditt Discord-användar-id: stad, dina ködagar och datumet du angav dem, maxhyra, områden, om du vill ha varje ny bostad, id:t för din DM-kanal med boten och vilka bostäder den redan berättat om. Inget mer: inget namn, inga meddelanden. Det lagras hos <b>Cloudflare</b> (Workers KV), som kör boten, och Discord hanterar förstås meddelandena enligt sin egen policy. <code>/watch stop</code> raderar det direkt; en bevakning som ingen rört på sex månader raderas automatiskt.',
-  lg_device: 'Allt du ställer in här sparas i din egen webbläsare och skickas ingenstans: <code>nastet-theme</code> (ljust eller mörkt), <code>nastet-profile</code> (ködagar, datum, budget och inflyttningsfönster du fyllt i), <code>nastet-marks</code> (bostäder du sparat, sökt eller dolt), <code>nastet-compare</code> (din jämförelselista), <code>nastet-seen</code> (vilka bostäder som fanns vid ditt senaste besök och deras ködagar) samt visningsval: <code>nastet-allin</code>, <code>nastet-iso</code>, <code>nastet-sort</code>, <code>nastet-mode</code>, <code>nastet-sidebar-off</code> och <code>nastet-rows-folded</code>. "Glöm den här enheten" under Köer att gå med i raderar allt. En profillänk eller en delad lista bär sitt innehåll i själva länken: den du skickar den till kan läsa det, ingen annan. Kalenderpåminnelser skapas i din webbläsare och laddas ner direkt till dig.',
+  lg_device: 'Allt du ställer in här sparas i din egen webbläsare och skickas ingenstans: <code>nastet-theme</code> (ljust eller mörkt), <code>nastet-profile</code> (ködagar, datum, budget och inflyttningsfönster du fyllt i), <code>nastet-marks</code> (bostäder du sparat, sökt eller dolt), <code>nastet-compare</code> (din jämförelselista), <code>nastet-seen</code> (vilka bostäder som fanns vid ditt senaste besök och deras ködagar) samt visningsval: <code>nastet-allin</code>, <code>nastet-iso</code>, <code>nastet-sort</code>, <code>nastet-mode</code>, <code>nastet-sidebar-off</code>, <code>nastet-rows-folded</code> och <code>nastet-dismissed</code> (tips du stängt). "Glöm den här enheten" under Köer att gå med i raderar allt. En profillänk eller en delad lista bär sitt innehåll i själva länken: den du skickar den till kan läsa det, ingen annan. Kalenderpåminnelser skapas i din webbläsare och laddas ner direkt till dig.',
   lg_third_h: 'Vem din webbläsare pratar med',
   lg_third: 'Att ladda vilken webbsida som helst avslöjar din IP-adress för den som levererar den. Den här sidan ligger på <b>GitHub Pages</b>, kartrutorna kommer från <b>CARTO</b> och besök räknas av <b>Cloudflare</b> (se ovan); allt annat, typsnitten och kartbiblioteket också, levereras från sidan själv. De tre företagen ser din IP-adress i sina egna loggar, under sina egna integritetspolicyer. Från GitHub och CARTO får jag ingenting tillbaka: ingen rapport, inga siffror, inga identiteter. Från Cloudflare får jag bara summorna som beskrivs ovan.',
   lg_rights_h: 'Dina rättigheter',
@@ -2633,7 +2764,7 @@ const I18N = { sv: {
   ai_foot: 'Allt inräknat = hyra + el + hemförsäkring, uppskattat. El ~150 kWh i månaden à ~1,6 kr/kWh med nätavgift; försäkring ~118 kr för en student i Stockholm; CSN är heltidsbidrag plus lån, 14 725 kr i månaden. Kollektivtrafik räknas inte, eftersom den beror på hur du tar dig fram. Kontrollerat',
   per_month_allin: 'kr / mån allt inräknat',
   allin_l: 'Allt inräknat',
-  allin_t: 'Hyra plus uppskattad el och hemförsäkring. Håll muspekaren över en hyra för uträkningen.',
+  allin_t: 'Hyra plus uppskattad el och hemförsäkring. Tryck på eller håll muspekaren över en hyra för uträkningen.',
   move_by: 'Inflytt senast',
   w_movein: 'inflytt',
   w_listed_today: 'upplagd i dag',
@@ -2732,6 +2863,42 @@ const I18N = { sv: {
   // (end of map strings)
 
   // ── Listings, rows and dialogs ──
+  q_usual: 'brukar gå för ~{n} d', top_bid: 'högsta bud nu', tl_lowest: 'lägsta toppbud nu', tl_lead_t: 'Visa bara dem',
+  trend_range: 'de senaste {n} av samma slag här gick för {lo}–{hi} d',
+  why_lead: 'Du skulle ligga först på den här i dag', why_rent: 'Billigast av de {n} som visas',
+  why_commute: 'Kortast restid av de {n} som visas', why_newest: 'Nyast av de {n} som visas',
+  why_deadline: 'Stänger först av de {n} som visas',
+  applicant_1: 'sökande', applicants_n: 'sökande', el_included_f: 'el ingår', max_years_f: 'max {n} år',
+  row_show_t: 'Visa den på kartan', rent_why_t: 'Visa vad den kostar allt inräknat',
+  ai_el_l: 'el', ai_ins_l: 'hemförsäkring', rl_went_last: 'gick senast för {n} d',
+  apply_at: 'Sök hos {p}', new_tab: '(öppnas i en ny flik)', street_view_w: 'Gatuvy',
+  m_save_w: 'Spara', m_saved_w: 'Sparad', m_applied_w: 'Sökt', m_compare_w: 'Jämför',
+  sr_saved: 'Sparad.', sr_unsaved: 'Borttagen ur sparade.', sr_applied: 'Markerad som sökt.',
+  sr_unapplied: 'Inte längre markerad som sökt.', sr_hidden: 'Dold. Ångra finns på dess plats i några sekunder.',
+  sr_hidden_dim: 'Dold.', sr_unhidden: 'Visas igen.', undo_hidden: 'Dold: {x}', undo: 'Ångra',
+  sr_cmp_full: 'Du jämför redan tre. Ta bort en först.', sr_cmp_out: 'Borttagen ur jämförelsen.',
+  sr_cmp_one: 'Tillagd i jämförelsen. Välj en till för att jämföra.', sr_cmp_in: 'Tillagd i jämförelsen: {n} av 3.',
+  sr_cmp_clear: 'Jämförelsen rensad.', compare_go: 'Jämför dem', compare_n2: '{n} av 3 valda', compare_one: '1 vald · välj en till',
+  c_topbid: 'Högsta bud nu', c_usual: 'Brukar gå för', c_you: 'Du i dag', c_best: '(bäst)',
+  c_landlord_page: 'Hos hyresvärden', cmp_swipe: 'Svep i sidled för att se alla', ai_foot_h: 'Så räknas allt inräknat',
+  sl_applied: 'sökta', sl_cap_applied: 'markerade som sökta',
+  ap_none: 'Inget markerat som sökt här än. Tryck Sökt? på en bostad när du har sökt den.',
+  qd_l: 'Dina SSSB-ködagar', qd_ph: 't.ex. 120', qd_hint: 'De står på Mina sidor på sssb.se. Sparas bara i den här webbläsaren.', qd_go: 'Se vad du skulle få', qd_x: 'Inte nu',
+  qd_saved: 'Sparat. Varje SSSB-bostad visar nu om du skulle ligga först i dag. Ändra under Köer att gå med i.',
+  add_days: 'Fyll i dina SSSB-ködagar', p3_need2: 'så föreslår den vilka tre du ska söka.', pw_need2: 'för att se det här.',
+  p3_about2: 'Tre är ett förslag, inte SSSB:s gräns: du kan söka upp till fem bostäder åt gången. Det här är de tre du har bäst chans på.',
+  p3_then: '{a} dagar nu, runt {b} vid stängning',
+  dc_cta2: 'Få besked på Discord', dc_x: 'Lägg undan Discord-tipset',
+  dc_gone: 'Discord-tipset är undanlagt. Det finns i slutet av listan om du vill ha tillbaka det.',
+  sr_listing: '{x}, visas på kartan. Tillbaka till listan finns ovanför.', sr_area: '{x}: {n} bostäder.',
+  sr_count: '{n} av {t} bostäder matchar.', tabs_l: 'Paneler', tab_market_h: 'Marknad', q_panel_h: 'Köer att gå med i',
+  loading_l: 'Hämtar bostäderna…', retry: 'Försök igen', fig_failed: 'bostäder hämtade', fig_none: 'bostäder just nu',
+  load_failed_s: 'Bostäderna kunde inte hämtas, så det finns inget att visa än. Det är ett problem med att hämta datan, inte en tom marknad.',
+  src_failed_s: 'Inget att visa. Se meddelandet ovan.<br>Det är ett problem med att hämta datan, inte en tom marknad.',
+  empty_city: '{p} har inget utlagt i {c} just nu. Det är hela marknaden här i dag, inte dina filter.<br>Nya bostäder hämtas varje timme.',
+  empty_none2: 'Inga lediga bostäder här just nu.<br>Nya hämtas varje timme.',
+  no_match_q: 'Inga bostäder matchar ”{q}”.', search_try: 'Prova ett områdesnamn som {a}, eller en hyra som 6000.',
+  search_clear: 'Rensa sökningen',
 
   // (end of listing strings)
 
@@ -2746,8 +2913,10 @@ let lang = 'en';
 // rather than to a bare key name on screen.
 function t(key, en){ return (lang === 'sv' && I18N.sv[key] !== undefined) ? I18N.sv[key] : en; }
 
-// Swedish groups thousands with a space (4 968), English with a comma.
-function num(n){ return Number(n).toLocaleString(lang === 'sv' ? 'sv-SE' : undefined); }
+// Swedish groups thousands with a space (4 968), English with a comma. Named
+// rather than the browser's own locale: an English page read in a German
+// browser wrote 7.402 in one place and 2 000 in the next.
+function num(n){ return Number(n).toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-GB'); }
 
 // ── Swedish dates, in both languages ───────────────────────────────────────
 // Everything dated here is Swedish — the scrape runs in Sweden, the deadlines
@@ -3423,8 +3592,11 @@ function sortNote(){
   });
   if (!parts.length) return '';
   // Said once rather than per provider: rent breaks ties for all of them, and
-  // repeating it turns a one-line summary into two on a phone.
-  return parts.join(', ') + t('then_rent', ', then by rent');
+  // repeating it turns a one-line summary into two on a phone. Not at all when
+  // the last landlord is already sorted by rent: "SBS by rent, then by rent".
+  const last = Object.values(providerInfo).filter(info => info.count).pop();
+  const lastByRent = last && !last.statesQueue && !last.statesApplicants && !last.statesDeadline;
+  return parts.join(', ') + (lastByRent ? '' : t('then_rent', ', then by rent'));
 }
 
 // A payload written before these fields existed is Stockholm's by definition —
@@ -4468,7 +4640,10 @@ async function copySelectionLink(btn){
 // is module-level so it survives a re-render (dragging a slider re-renders
 // constantly); it deliberately isn't in the URL or storage, being a view
 // preference rather than something worth sharing or persisting.
-let statsCollapsed = false;
+// Folded by default: selecting something should show it, and the open gauges
+// pushed a selected listing's own card below the fold on a laptop. Folded,
+// they are one line that already says the figures.
+let statsCollapsed = true;
 
 function toggleStats(){
   statsCollapsed = !statsCollapsed;
@@ -4478,10 +4653,25 @@ function toggleStats(){
 function statsBlock(obj){
   const body = fmtCommute(obj);
   if (!body) return '';
+  const sum = statsCollapsed ? commuteSummary(obj) : '';
   return `<button class="stats-toggle" onclick="toggleStats()" aria-expanded="${!statsCollapsed}">`
-       + `${t('distances', 'Distances')} <span class="chev" aria-hidden="true">${statsCollapsed ? '▸' : '▾'}</span></button>`
+       + `<span class="st-l">${t('distances', 'Distances')} <span class="chev" aria-hidden="true">${statsCollapsed ? '▸' : '▾'}</span></span>${sum ? ` <span class="st-sum">${sum}</span>` : ''}</button>`
        + (statsCollapsed ? '' : `<div class="stats-row">${body}</div>`
            + `<p class="stats-credit">${t('tr_credit', 'Public transport: door to door on an ordinary weekday morning, from <a href="https://transitous.org/sources/" target="_blank" rel="noopener noreferrer">Transitous</a>. ~ marks an estimate.')}</p>`);
+}
+
+// The Distances gauges as one line: "13 min bike · ~18 min transit · 41 min walk · Coop 114 m".
+function commuteSummary(obj){
+  const m = schoolMetrics(obj);
+  if (!m) return '';
+  const unit = { bike: t('min_bike', ' min bike'), transit: t('min_transit', ' min transit'), walk: t('min_walk', ' min walk') };
+  const bits = MODES.map(mode => {
+    const v = modeMinutes(m, mode);
+    return v == null ? null : `${modeMeasured(m, mode) ? '' : '~'}${v}${unit[mode]}`;
+  });
+  const g = obj && obj.nearest_grocery;
+  if (g) bits.push(`${g.chain} ${g.distance_m >= 1000 ? (g.distance_m / 1000).toFixed(1) + ' km' : g.distance_m + ' m'}`);
+  return bits.filter(Boolean).map(b => nw(esc(nbsp(b)))).join(' · ');
 }
 
 function fmtCommute(obj){
@@ -4493,7 +4683,7 @@ function fmtCommute(obj){
   // speed guess on top. Never present the guess as measured.
   parts.push(`<div class="gauge"><div class="g-label">${routed ? t('by_bike_route', 'By bike (route)') : t('straight_line', 'Straight-line')}</div>` +
     `<div class="g-value">${routed ? m.bike_km : m.distance_km}` +
-    `<small> km · ${bikeLabel(m)}</small></div></div>`);
+    `<small>\u00A0km · ${nw(nbsp(bikeLabel(m)))}</small></div></div>`);
   // Only shown when there is a real number to show. Transit times need a
   // Trafiklab key, which the published site deliberately doesn't carry — so
   // this gauge used to read "no API key set" to every visitor, which is a note
@@ -4508,10 +4698,10 @@ function fmtCommute(obj){
     const tip = real ? (mode === 'transit' ? t('tr_title', 'Door to door on an ordinary weekday morning, walking to and from the stop included') : '')
                      : t('est_title', 'Estimated from the distance, as no route is measured yet');
     parts.push(`<div class="gauge"${tip ? ` title="${esc(tip)}"` : ''}><div class="g-label">${label}</div>` +
-      `<div class="g-value">${real ? '' : '~'}${v}<small> min${extra || ''}</small></div></div>`);
+      `<div class="g-value">${real ? '' : '~'}${v}<small>\u00A0min${extra || ''}</small></div></div>`);
   };
   gauge('transit', t('g_transit', 'Public transport'));
-  gauge('walk', t('g_walk', 'On foot'), m.walk_km ? ` · ${m.walk_km} km` : '');
+  gauge('walk', t('g_walk', 'On foot'), m.walk_km ? ` · ${nw(m.walk_km + '\u00A0km')}` : '');
   // Straight-line, like the distance gauge above it — labelled so, since a
   // 300 m crow-flies shop can still be a 700 m walk.
   const g = obj && obj.nearest_grocery;
@@ -4519,7 +4709,7 @@ function fmtCommute(obj){
     const km = g.distance_m >= 1000;
     parts.push(`<div class="gauge"><div class="g-label">${t('nearest_shop', 'Nearest shop')}</div>` +
       `<div class="g-value">${km ? (g.distance_m / 1000).toFixed(1) : g.distance_m}` +
-      `<small> ${km ? 'km' : 'm'} · ${g.chain}</small></div></div>`);
+      `<small>\u00A0${km ? 'km' : 'm'} · ${esc(g.chain)}</small></div></div>`);
   }
   return parts.join('');
 }
@@ -4534,9 +4724,10 @@ function providerTag(l){
   const land = String(l.landlord || ''), prov = String(l.provider || '');
   const echoes = !land || land.toLowerCase().startsWith(prov.toLowerCase())
                        || prov.toLowerCase().startsWith(land.toLowerCase());
-  const lbl = echoes ? prov.toUpperCase()
-                     : `${info.abbr || prov} · ${land.toUpperCase()}`;
-  return `<span class="${cls}">${lbl}</span>`;
+  // As the landlords write their own names: capitals here were the old look's
+  // labels, and the handmade look can't lower-case what JavaScript wrote.
+  const lbl = echoes ? prov : `${info.abbr || prov} · ${land}`;
+  return `<span class="${cls}">${esc(lbl)}</span>`;
 }
 
 // What the badge on the right of a row says, decided by what the provider
@@ -4561,8 +4752,10 @@ function badgeFor(l){
 // them, else the application deadline, else rent — which every listing has.
 const SORTS = ['best', 'rent', 'commute', 'queue', 'newest', 'deadline'];
 let sortMode = 'best';
+// "best" is the stored name of the default order, which is each landlord in
+// turn (see sortListings), so it says that rather than promising a ranking.
 function sortLabel(m){
-  return { best: t('sort_best', 'Best match'), rent: t('sort_rent', 'Rent'), commute: t('sort_commute', 'Commute'),
+  return { best: t('sort_best', 'By landlord'), rent: t('sort_rent', 'Rent'), commute: t('sort_commute', 'Commute'),
            queue: t('sort_queue', 'Queue days'), newest: t('sort_newest', 'Newest'), deadline: t('sort_deadline', 'Deadline') }[m];
 }
 function setSort(m){
@@ -4636,7 +4829,85 @@ function softBreak(name){
   }).join(' ');
 }
 
-function rowHtml(l, newIds, index = 0, featured = false){
+// The landlords write their kinds of home in Swedish. An English reader gets
+// the common ones in English; anything not listed is shown as written.
+const TYPE_EN = [
+  [/^(?:rum i korridor|korridorrum|studentkorridor|1 rum i korridor)$/i, 'corridor room'],
+  [/^studentlägenhet$/i, 'student flat'],
+  [/^ungdomslägenhet$/i, 'youth flat'],
+  [/^ungdomsbostad, korttid$/i, 'youth flat, short-term'],
+  [/^ungdomsbostad$/i, 'youth flat'],
+  [/^(\d+) rum (?:&|och) kök$/i, (m, n) => `${n} room${n === '1' ? '' : 's'} & kitchen`],
+  [/^(\d+) rum (?:&|och) pentry$/i, (m, n) => `${n} room${n === '1' ? '' : 's'} & kitchenette`],
+  [/^(\d+) rum$/i, (m, n) => `${n} room${n === '1' ? '' : 's'}`],
+];
+function typeName(type){
+  const s = String(type || '').trim();
+  if (!s || lang === 'sv') return s;
+  const hit = TYPE_EN.find(([re]) => re.test(s));
+  return hit ? s.replace(hit[0], hit[1]) : s;
+}
+
+// A figure and its unit stay on one line: "18 m²", "20 min", "4 d".
+const nbsp = s => String(s).replace(/(\d) (?=(?:m²|min|km|m|d|kr|dagar|days|år|yrs?)(?![\p{L}\d]))/gu, '$1\u00A0');
+// One piece of a "·" line, kept whole so the line breaks between pieces.
+const nw = s => `<span class="nw">${s}</span>`;
+// Ids go into element ids for aria-labelledby and aria-controls.
+const domId = id => String(id).replace(/[^A-Za-z0-9_-]/g, '_');
+// A listing id inside an inline onclick='…' handler.
+const jsId = id => esc(String(id).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+
+// What the last few closings of this kind of home here went for, said in
+// words: the median as "usually goes for", which is the figure to hold the
+// current top bid against.
+function usualFor(l){
+  const tr = trendFor(l);
+  return tr ? { ...tr, text: t('q_usual', 'usually goes for ~{n} d').replace('{n}', num(tr.med)) } : null;
+}
+// Whether your running count of SSSB days would put you first today.
+function leadChip(l){
+  const mine = profileDaysNow();
+  if (mine == null || typeof l.queue_days !== 'number') return '';
+  return mine >= l.queue_days
+    ? `<span class="fact you lead">${t('you_lead', 'You’d lead today')}</span>`
+    : `<span class="fact you">${nbsp(`${num(l.queue_days - mine)} ${t('days_short', 'days short')}`)}</span>`;
+}
+// Rent, electricity and insurance, written out: the same workings as the
+// rent figure's tooltip, for a finger that can't hover.
+function allInLine(a){
+  return nbsp(`${t('ai_rent', 'Rent')} ${num(a.rent)} kr + ${t('ai_el_l', 'electricity')} ${num(a.el.kr)} kr (${a.el.note})`
+    + ` + ${t('ai_ins_l', 'home insurance')} ~${num(a.insurance)} kr = ${num(a.total)} kr, ${a.csnShare}% ${t('ai_csn', 'of a full CSN month')}`);
+}
+// Rows whose all-in workings are open, so a re-render keeps them open.
+const rentOpen = new Set();
+function toggleRentWhy(btn, id){
+  const open = !rentOpen.has(id);
+  if (open) rentOpen.add(id); else rentOpen.delete(id);
+  btn.setAttribute('aria-expanded', String(open));
+  const box = document.getElementById(btn.getAttribute('aria-controls'));
+  if (box) box.hidden = !open;
+}
+
+// A featured card says why it is featured, on its tape. No reason, no card:
+// the first row of a list sorted by landlord is just the first row.
+function featureWhy(kept){
+  if (!kept.length) return null;
+  if (selectedListingId) return '';            // the one you picked: no reason needed
+  const l = kept[0], mine = profileDaysNow();
+  if (mine != null && typeof l.queue_days === 'number' && mine >= l.queue_days) return t('why_lead', 'You’d lead this one today');
+  if (kept.length < 3) return null;
+  const has = {
+    rent: l.rent_sek != null, commute: Number.isFinite(listingCommute(l)),
+    newest: !!l.first_seen, deadline: !!l.deadline,
+  }[sortMode];
+  const why = has && {
+    rent: t('why_rent', 'Cheapest of the {n} shown'), commute: t('why_commute', 'Shortest commute of the {n} shown'),
+    newest: t('why_newest', 'Newest of the {n} shown'), deadline: t('why_deadline', 'First to close of the {n} shown'),
+  }[sortMode];
+  return why ? why.replace('{n}', num(kept.length)) : null;
+}
+
+function rowHtml(l, newIds, index = 0, featured = false, why = ''){
   const commuteRef = currentData.areas[l.area] || l;
   const cm = schoolMetrics(commuteRef);
   // The mode the Max commute slider is set to — the same figure it filters
@@ -4646,23 +4917,25 @@ function rowHtml(l, newIds, index = 0, featured = false){
   // Inside an open area every row would say the area's name; the address is
   // what tells them apart there.
   const title = softBreak(areaRow && !(selectedArea && l.address) ? l.area : (l.address || l.area));
-  // BF ads lead with their area (their title is the street address); SSSB rows
-  // lead with the area as the title, so they don't repeat it. Both then show the
-  // apartment type where the source states one.
+  // BF ads lead with their area (their title is the street address). SSSB rows
+  // outside an open area have the area as their title, and five "Kungshamra"
+  // in a row were told apart only in Compare, so the street address leads
+  // their line instead. Both then show the kind of home where it's stated.
   // A youth flat's age band is who may apply at all, so it rides on every
   // row, not only the featured card's facts.
   const ageBand = l.audience === 'youth' && l.age_min != null && l.age_max != null
     ? (l.age_min === l.age_max ? `${t('youth_only_age', 'only for')} ${l.age_min}${t('yrs_old', '-year-olds')}`
                                : `${t('youth_ages', 'youth')} ${l.age_min}–${l.age_max}`)
     : null;
-  const sub = [areaRow ? null : l.area, l.type, ageBand]
-    .filter(Boolean).map(v => v + ' · ').join('');
+  const where = areaRow ? (selectedArea || !l.address || l.address === l.area ? null : l.address) : l.area;
+  const sub = [where, typeName(l.type), ageBand, l.size_sqm ? `${l.size_sqm} m²` : null, commute]
+    .filter(Boolean).map(v => nw(esc(nbsp(v)))).join(' · ');
   // Only what the listing actually states — a silent card shows neither.
   const extras = [];
-  if (l.applicants != null) extras.push(`${l.applicants} ${t('applied', 'applied')}`);
+  if (l.applicants != null) extras.push(`${l.applicants} ${l.applicants === 1 ? t('applicant_1', 'applicant') : t('applicants_n', 'applicants')}`);
   if (l.novice_priority) extras.push(t('novice', 'novice priority'));
   if (l.floor != null) extras.push(Number(l.floor) === 0 ? t('ground_floor', 'ground floor') : t('floor', 'floor ') + l.floor);
-  if (l.el_included === true) extras.push('el ingår');
+  if (l.el_included === true) extras.push(t('el_included_f', 'electricity included'));
   else if (l.el_included === false) extras.push(t('el_extra', 'electricity extra'));
   // "10 mån hyra": rent charged ten months a year, so the yearly cost is lower.
   if (l.rent_months && l.rent_months < 12) extras.push(`${l.rent_months} ${t('rent_months', 'months’ rent a year')}`);
@@ -4677,7 +4950,7 @@ function rowHtml(l, newIds, index = 0, featured = false){
   // deliberately no filter for them — see the notes on el_included.
   if (l.elevator === true) extras.push(t('elevator', 'elevator'));
   if (l.balcony === true) extras.push(t('balcony', 'balcony'));
-  if (l.max_years != null) extras.push('max ' + l.max_years + ' år');
+  if (l.max_years != null) extras.push(t('max_years_f', 'contract max {n} yrs').replace('{n}', l.max_years));
   // Youth flats: who may apply. The queue-time warning is in rowPersonal().
   if (l.audience === 'youth') {
     if (l.residency) extras.push(`${t('youth_residents', 'residents of')} ${esc(l.residency)} ${t('youth_only', 'only')}`);
@@ -4699,49 +4972,81 @@ function rowHtml(l, newIds, index = 0, featured = false){
   const tag = providerTag(l);
   const slot = (tag.match(/slot-(\d)/) || [])[1];
   // Queue days for SSSB, an application deadline for BF — whichever the source
-  // publishes is the one figure the row hangs its dot leader on.
+  // publishes is the one figure the row hangs its dot leader on. A queue figure
+  // is today's top bid, which climbs until the listing closes, so it is called
+  // that, with what this kind of home here usually ends at beside it: "0 days"
+  // alone read as "anyone can get this".
   const hasQueue = typeof l.queue_days === 'number';
-  const leaderLabel = hasQueue ? t('queue_days_f', 'queue days')
+  const leaderLabel = hasQueue ? t('top_bid', 'top bid now')
     : (l.deadline ? t('apply_before', 'apply before') : null);
-  // 2000 days is where the queue-days slider tops out, so the same scale the
-  // filter uses is the scale the bar draws against.
-  const pct = hasQueue ? Math.min(100, Math.round(l.queue_days / 20)) : 0;
   // badgeFor() writes its own preamble ("apply by 16 Sep"), which read as
   // "apply before … apply by 16 Sep" once the row had a label of its own.
-  const leaderValue = hasQueue ? badgeFor(l)
+  const leaderValue = hasQueue ? `${num(l.queue_days)}\u00A0${t('tl_d', 'd')}`
     : badgeFor(l).replace(/^(apply by|sök senast)\s*/i, '');
   const trend = trendHtml(l);
+  const usual = hasQueue ? usualFor(l) : null;
+  const you = hasQueue ? leadChip(l) : '';
+  const lid = esc(l.id), hid = 'rh-' + domId(l.id), rid = 'rw-' + domId(l.id);
+  const a = l.rent_sek ? allIn(l) : null;
+  const rentOn = rentOpen.has(l.id);
+  const unit = allInMode ? t('per_month_allin', 'kr / month all-in') : t('per_month_unit', 'kr / month');
   return `
-    <div class="listing-row${featured ? ' featured' : ''}${slot ? ' rail-' + slot : ''}${markOf(l.id) ? ' marked-' + markOf(l.id) : ''}" data-lid="${esc(l.id)}" onclick="handleRowClick('${l.id.replace(/'/g,"\\'")}')">
+    <article class="listing-row${featured ? ' featured' : ''}${featured && why ? ' has-why' : ''}${slot ? ' rail-' + slot : ''}${markOf(l.id) ? ' marked-' + markOf(l.id) : ''}" data-lid="${lid}" aria-labelledby="${hid}">
+      ${featured && why ? `<span class="feat-why">${esc(why)}</span>` : ''}
       ${newIds.has(l.id) ? `<span class="new-tag" title="${newTagTitle(l)}">${t('new_badge', 'NEW')}</span>` : ''}
       <div class="row-top">
         <div class="row-head">
-          <span class="row-index">${String(index + 1).padStart(2, '0')}</span>
+          <span class="row-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
           <div>
-            <button type="button" class="area-name row-open" onclick="event.stopPropagation();handleRowClick('${l.id.replace(/'/g,"\\'")}')">${title}</button>
-            <div class="details">${sub}${l.size_sqm ? l.size_sqm + ' m² · ' : ''}${commute}</div>
+            <h3 class="row-title" id="${hid}"><button type="button" class="area-name row-open" title="${esc(t('row_show_t', 'Show it on the map'))}">${esc(title)}</button></h3>
+            <div class="details">${sub}</div>
             ${whenLine(l)}
           </div>
         </div>
-        ${l.rent_sek ? `<div class="rent" title="${esc(allInTitle(allIn(l)))}"><div class="rent-fig">${num(rentShown(l))}</div><div class="rent-unit">${allInMode ? t('per_month_allin', 'kr / month all-in') : t('per_month_unit', 'kr / month')}</div></div>` : ''}
+        ${a ? `<button type="button" class="rent" aria-expanded="${rentOn}" aria-controls="${rid}" title="${esc(allInTitle(a))}"
+            aria-label="${esc(`${num(rentShown(l))} ${unit}. ${t('rent_why_t', 'Show what it costs all-in')}`)}"
+            onclick="toggleRentWhy(this,'${jsId(l.id)}')"><span class="rent-fig">${num(rentShown(l))}</span><span class="rent-unit">${unit}</span></button>` : ''}
       </div>
+      ${a ? `<p class="rent-why" id="${rid}"${rentOn ? '' : ' hidden'}>${allInLine(a)}</p>` : ''}
       ${leaderLabel ? `<div class="leader"><span>${leaderLabel}</span><span class="dots"></span>${trend.bars}<span class="leader-val${hasQueue ? '' : ' soon'}">${leaderValue}</span></div>` : ''}
-      ${hasQueue ? `<div class="qbar" title="${num(l.queue_days)} ${t('queue_days_f', 'queue days')} ${t('qbar_of', 'on the 0–2 000 day scale the queue-days filter uses')}"><i style="width:${pct}%"></i><span class="qbar-cap">${t('qbar_cap', 'of 2 000 d')}</span></div>` : ''}
+      ${usual || you ? `<div class="q-more">${usual ? `<span class="q-usual">${usual.text}</span>` : ''}${you}</div>` : ''}
       ${trend.note}
-      ${extras.length ? `<div class="row-facts">${extras.map(e => `<span class="fact">${e}</span>`).join('')}</div>` : ''}
+      ${extras.length ? `<div class="row-facts">${extras.map(e => `<span class="fact">${nbsp(e)}</span>`).join('')}</div>` : ''}
       ${rowPersonal(l)}
       ${tag}
-    </div>
+    </article>
   `;
 }
 
+// A row is for looking first: a click anywhere on it, or on its name, shows
+// the listing on the map and opens its card here. Leaving for the landlord is
+// the row's own "Apply at …" link, which says so. Clicks on the row's buttons
+// and links, and in the gaps between them, do only what they say.
+let rowReturn = null;   // where "back" goes after a row was opened: { id, area, top, y }
 function handleRowClick(id){
   const l = currentData.listings.find(x => x.id === id);
   if (!l) return;
-  if (l.url) { window.open(l.url, '_blank'); return; }
-  if (l.provider !== 'SSSB') return;
-  if (selectedArea) return;
-  selectArea(l.area);
+  const side = document.getElementById('sidebar');
+  if (selectedListingId !== id) rowReturn = { id, area: selectedArea, top: side.scrollTop, y: window.scrollY };
+  const fromKeys = document.activeElement && document.activeElement.closest && document.activeElement.closest('#listings');
+  selectListing(id);
+  if (fromKeys) {
+    const b = document.querySelector(`#listings .listing-row[data-lid="${CSS.escape(id)}"] .row-open`);
+    if (b) b.focus({ preventScroll: true });
+  }
+}
+// "← All listings" from an opened row: back to the list it came from (an
+// area, if it was in one), at the same place, with that row in focus.
+function backToList(){
+  const r = rowReturn && rowReturn.id === selectedListingId ? rowReturn : null;
+  rowReturn = null;
+  if (r && r.area && currentData.areas[r.area]) selectArea(r.area);
+  else clearListingSelection();
+  if (!r) return;
+  document.getElementById('sidebar').scrollTop = r.top;
+  if (getComputedStyle(document.getElementById('sidebar')).overflowY === 'visible') window.scrollTo(0, r.y);
+  const b = document.querySelector(`#listings .listing-row[data-lid="${CSS.escape(r.id)}"] .row-open`);
+  if (b) b.focus({ preventScroll: true });
 }
 
 function toggleBrowseAll(){
@@ -4785,16 +5090,29 @@ function renderBrowseList(){
   const list = document.getElementById('listings');
   const newIds = new Set(currentData.new_listing_ids || []);
   const q = searchQuery.trim().toLowerCase();
-  let rows = currentData.listings.filter(l => matchesSearch(l, q));
-  rows = sortListings(rows);
-  const personal = personalFilter(rows);
-  rows = personal.rows;
+  const sorted = sortListings(currentData.listings.filter(l => matchesSearch(l, q)));
+  const personal = personalFilter(sorted);
+  const rows = personal.rows;
 
-  if (rows.length === 0) {
-    list.innerHTML = `<div class="empty-state">${t('no_match', 'No listings match')} "${esc(searchQuery)}".</div>`;
+  if (rows.length === 0 && !undoPending(sorted)) {
+    // Something to try next, and a way out, rather than only "no".
+    const counts = {};
+    currentData.listings.forEach(l => { if (l.area) counts[l.area] = (counts[l.area] || 0) + 1; });
+    const example = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+    list.innerHTML = `<div class="empty-state search-none" role="status">${esc(t('no_match_q', 'No listings match “{q}”.').replace('{q}', searchQuery.trim()))}
+      ${example ? `<br>${esc(t('search_try', 'Try an area name like {a}, or a rent like 6000.').replace('{a}', example))}` : ''}
+      <br><button type="button" class="link-btn" onclick="clearSearch()">${t('search_clear', 'Clear the search')}</button></div>`;
     return;
   }
-  list.innerHTML = rows.map((l, i) => rowHtml(l, newIds, i, i === 0)).join('') + hiddenFooter(personal.hiddenN);
+  list.innerHTML = rowsListHtml(sorted, rows, newIds) + hiddenFooter(personal.hiddenN);
+}
+function clearSearch(){
+  searchQuery = '';
+  const box = document.getElementById('searchInput');
+  if (box) box.value = '';
+  renderBrowseList();
+  renderMap();
+  if (box) box.focus();
 }
 
 // ── Alerts: the Discord bot ──────────────────────────────────────────────
@@ -4838,7 +5156,9 @@ function discordCommand(){
 function renderDiscord(){
   const box = document.getElementById('watchBox');
   if (!box) return;
-  box.hidden = !DISCORD_INVITE || !currentData;
+  // Out of the way while something is selected, and gone once put away (a
+  // link at the end of the list brings it back).
+  box.hidden = !DISCORD_INVITE || !currentData || tipOff('discord') || !!(selectedArea || selectedListingId);
   if (box.hidden) return;
   document.getElementById('discordInvite').href = DISCORD_INVITE;
   document.getElementById('discordCmd').textContent = discordCommand();
@@ -5196,13 +5516,71 @@ const MARK_KINDS = ['saved', 'applied', 'hidden'];
 let showHidden = false;
 function markOf(id){ return marks[id] && marks[id].m; }
 function setMark(id, kind){
-  if (markOf(id) === kind) delete marks[id];
+  const off = markOf(id) === kind;
+  // Where focus was, so it can go back to the same button once the rows are
+  // rebuilt (or to the Undo that takes a hidden row's place).
+  const row = document.querySelector(`#listings .listing-row[data-lid="${CSS.escape(id)}"]`);
+  const hadFocus = !!(row && row.contains(document.activeElement));
+  if (off) delete marks[id];
   else {
     const l = currentData && currentData.listings.find(x => x.id === id);
     marks[id] = { m: kind, at: todayISO(), label: l ? (l.address || l.area) : undefined, city: currentCity || undefined };
   }
   store.set('nastet-marks', marks);
+  // A hidden row holds its place for a few seconds as "Hidden · Undo", the
+  // same height, so the next row doesn't slide under the pointer.
+  if (kind === 'hidden' && !off && !showHidden) hideWithUndo(id, row);
+  else if (justHidden && justHidden.id === id) dropUndo(false);
   renderSidebar();
+  const sel = `#listings .listing-row[data-lid="${CSS.escape(id)}"] [data-act="${kind}"]`;
+  const undo = document.querySelector(`#listings .undo-row[data-undo="${CSS.escape(id)}"] button`);
+  const to = document.querySelector(sel) || (kind === 'hidden' && !off ? undo : null);
+  if (hadFocus && to) to.focus({ preventScroll: true });
+  announce(off ? { saved: t('sr_unsaved', 'Removed from saved.'), applied: t('sr_unapplied', 'No longer marked as applied.'), hidden: t('sr_unhidden', 'Shown again.') }[kind]
+    : { saved: t('sr_saved', 'Saved.'), applied: t('sr_applied', 'Marked as applied.'),
+        hidden: showHidden ? t('sr_hidden_dim', 'Hidden.') : t('sr_hidden', 'Hidden. Undo is in its place for a few seconds.') }[kind]);
+}
+// The row hidden a moment ago, still showing an Undo where it was.
+let justHidden = null;   // { id, h, timer }
+const UNDO_MS = 7000;
+function hideWithUndo(id, row){
+  dropUndo(false);
+  justHidden = { id, h: row ? Math.round(row.getBoundingClientRect().height) : 0 };
+  justHidden.timer = setTimeout(() => dropUndo(true), UNDO_MS);
+}
+function dropUndo(render){
+  if (!justHidden) return;
+  clearTimeout(justHidden.timer);
+  const id = justHidden.id;
+  justHidden = null;
+  if (!render) return;
+  // Focus on the Undo moves to the row that now takes that place.
+  const strip = document.querySelector(`#listings .undo-row[data-undo="${CSS.escape(id)}"]`);
+  const held = strip && strip.contains(document.activeElement);
+  const li = strip && strip.closest('li');
+  const nextRow = li && li.nextElementSibling && li.nextElementSibling.querySelector('.listing-row');
+  const next = nextRow && nextRow.dataset.lid;
+  renderSidebar();
+  if (held) {
+    const b = next && document.querySelector(`#listings .listing-row[data-lid="${CSS.escape(next)}"] .row-open`);
+    (b || document.querySelector('#listings .row-open') || document.getElementById('listings')).focus({ preventScroll: true });
+  }
+}
+function undoHide(id){
+  if (markOf(id) !== 'hidden') return;
+  const fromKeys = document.activeElement && document.activeElement.closest && document.activeElement.closest('.undo-row');
+  delete marks[id];
+  store.set('nastet-marks', marks);
+  dropUndo(false);
+  renderSidebar();
+  const b = document.querySelector(`#listings .listing-row[data-lid="${CSS.escape(id)}"] [data-act="hidden"]`);
+  if (fromKeys && b) b.focus({ preventScroll: true });
+  announce(t('sr_unhidden', 'Shown again.'));
+}
+function undoItemHtml(l){
+  const h = justHidden && justHidden.h ? ` style="min-height:${justHidden.h}px"` : '';
+  return `<li><div class="undo-row" data-undo="${esc(l.id)}"${h}><span>${esc(t('undo_hidden', 'Hidden: {x}').replace('{x}', l.address || l.area || ''))}</span>
+    <button type="button" class="link-btn" onclick="undoHide('${jsId(l.id)}')">${t('undo', 'Undo')}</button></div></li>`;
 }
 // Marks on listings that have long since gone are dead weight; ninety days
 // covers a contract offer coming back around.
@@ -5228,6 +5606,18 @@ let sharedIds = null;           // a Set, while a shared shortlist is open
 function savedHere(){
   return currentData ? currentData.listings.filter(l => markOf(l.id) === 'saved') : [];
 }
+// The places you've marked as applied to, as a list of their own.
+let onlyApplied = false;
+function appliedHere(){
+  return currentData ? currentData.listings.filter(l => markOf(l.id) === 'applied') : [];
+}
+function toggleOnly(kind){
+  onlySaved = kind === 'saved' ? !onlySaved : false;
+  onlyApplied = kind === 'applied' ? !onlyApplied : false;
+  renderSidebar();
+  const b = document.querySelector(`#listings .f-chip[data-only="${kind}"]`);
+  if (b) b.focus({ preventScroll: true });
+}
 function shortlistFromUrl(){
   const ids = new URLSearchParams(location.search).getAll('sl').filter(Boolean).slice(0, 40);
   sharedIds = ids.length ? new Set(ids) : null;
@@ -5246,7 +5636,7 @@ function saveShared(){
   });
   store.set('nastet-marks', marks);
   closeShared();
-  onlySaved = true;
+  onlySaved = true; onlyApplied = false;
   renderSidebar();
 }
 async function shareShortlist(btn){
@@ -5276,12 +5666,32 @@ function sharedBannerHtml(){
 // ── Compare: up to three side by side ──
 const COMPARE_MAX = 3;
 let compareIds = (store.get('nastet-compare', []) || []).filter(x => typeof x === 'string').slice(0, COMPARE_MAX);
+// Flips the one row's button and redraws the bar; the rest of the list is as it was.
 function toggleCompare(id){
-  if (compareIds.includes(id)) compareIds = compareIds.filter(x => x !== id);
+  const was = compareIds.includes(id);
+  if (was) compareIds = compareIds.filter(x => x !== id);
   else if (compareIds.length < COMPARE_MAX) compareIds.push(id);
-  else return flashCompareFull();
-  store.set('nastet-compare', compareIds);
-  renderCompareBar(); renderSidebar();
+  else { announce(t('sr_cmp_full', 'You’re already comparing three. Take one out first.')); return flashCompareFull(); }
+  store.set('nastet-compare', compareIds.length ? compareIds : null);
+  document.querySelectorAll(`#listings .listing-row[data-lid="${CSS.escape(id)}"] [data-act="compare"]`).forEach(b => {
+    b.classList.toggle('on', !was);
+    b.setAttribute('aria-pressed', String(!was));
+    b.innerHTML = cmpLabel(!was);
+  });
+  renderCompareBar();
+  syncScrollPads();
+  const n = compareIds.length;
+  announce(was ? t('sr_cmp_out', 'Taken out of the comparison.')
+    : n < 2 ? t('sr_cmp_one', 'Added to compare. Pick one more to compare them.')
+    : t('sr_cmp_in', 'Added to compare: {n} of 3.').replace('{n}', n));
+}
+function clearCompare(){
+  compareIds = [];
+  store.set('nastet-compare', null);
+  renderCompareBar();
+  renderSidebar();
+  syncScrollPads();
+  announce(t('sr_cmp_clear', 'Comparison cleared.'));
 }
 function flashCompareFull(){
   const bar = document.getElementById('compareBar');
@@ -5291,16 +5701,19 @@ function compareListings(){
   if (!currentData) return [];
   return compareIds.map(id => currentData.listings.find(l => l.id === id)).filter(Boolean);
 }
+// Comparing needs two: with one picked the button waits and says why.
 function renderCompareBar(){
   const bar = document.getElementById('compareBar');
   if (!bar) return;
   const ls = compareListings();
   bar.hidden = ls.length === 0;
   if (bar.hidden) return;
-  bar.innerHTML = `<span>${t('compare_n', 'Comparing')} ${ls.length}/${COMPARE_MAX}</span>
-    <button type="button" onclick="openCompare()">${t('compare_open', 'Compare side by side')}</button>
-    <button type="button" class="ghost" onclick="compareIds=[];store.set('nastet-compare',null);renderCompareBar();renderSidebar()">${t('compare_clear', 'Clear')}</button>`;
+  const ok = ls.length >= 2;
+  bar.innerHTML = `<span>${ok ? t('compare_n2', '{n} of 3 picked').replace('{n}', ls.length) : t('compare_one', '1 picked · pick one more')}</span>
+    <button type="button" id="compareGo" onclick="openCompare(this)"${ok ? '' : ' disabled'}>${t('compare_go', 'Compare them')}</button>
+    <button type="button" class="ghost" onclick="clearCompare()">${t('compare_clear', 'Clear')}</button>`;
 }
+
 function openCompare(){
   const ls = compareListings();
   if (!ls.length) return;
@@ -5449,16 +5862,14 @@ function streetViewUrl(l){
 
 function rowPersonal(l){
   const facts = [];
-  const mine = profileDaysNow();
   const bfChip = bfStandingChip(l);
   if (bfChip) facts.push(bfChip);
-  if (mine != null && typeof l.queue_days === 'number') {
-    facts.push(mine >= l.queue_days
-      ? `<span class="fact you lead">${t('you_lead', 'You’d lead today')}</span>`
-      : `<span class="fact you">${num(l.queue_days - mine)} ${t('days_short', 'days short')}</span>`);
-  }
+  // "You'd lead today" / "N days short" sits by the queue figure it is about
+  // (rowHtml), not down here.
   const rl = historyData && historyData.relisted && historyData.relisted[l.id];
-  if (rl) facts.push(`<span class="fact you" title="${esc(`${t('rl_last', 'Last closed')} ${rl.last_closed}${rl.last_final_days ? ` · ${t('rl_went', 'went for')} ${num(rl.last_final_days)} ${t('days_word', 'days')}` : ''}`)}">${rl.times > 1 ? `${t('rl_badge', 'back on the market')} ×${rl.times}` : t('rl_badge', 'back on the market')}</span>`);
+  // What it went for last time is said on the chip, not only in a tooltip a
+  // finger can't reach.
+  if (rl) facts.push(`<span class="fact you" title="${esc(`${t('rl_last', 'Last closed')} ${rl.last_closed}${rl.last_final_days ? ` · ${t('rl_went', 'went for')} ${num(rl.last_final_days)} ${t('days_word', 'days')}` : ''}`)}">${rl.times > 1 ? `${t('rl_badge', 'back on the market')} ×${rl.times}` : t('rl_badge', 'back on the market')}${rl.last_final_days ? ` · ${nbsp(t('rl_went_last', 'last went for {n} d').replace('{n}', num(rl.last_final_days)))}` : ''}</span>`);
   const val = valueBadge(l);
   if (val) facts.push(`<span class="fact you value" title="${esc(val.title)}">${t('good_value', 'good value')}</span>`);
   if (profile.budget && l.rent_sek != null && rentShown(l) > profile.budget) facts.push(`<span class="fact you">${t('over_budget', 'over budget')}</span>`);
@@ -5466,23 +5877,30 @@ function rowPersonal(l){
   if (sinceVisit && sinceVisit.city === currentCity && sinceVisit.fresh.has(l.id)) facts.push(`<span class="fact you">${t('since_last', 'new since last visit')}</span>`);
   // Signing a permanent youth flat resets your Bostadsförmedlingen queue time.
   if (l.audience === 'youth' && (l.queue_resets || l.keeps_queue === false))
-    facts.unshift(`<span class="fact you warn" title="${esc(t('youth_resets_t', 'A permanent youth flat: signing it resets your Bostadsförmedlingen queue time to zero.'))}">⚠ ${t('youth_resets', 'resets your queue time')}</span>`);
+    facts.unshift(`<span class="fact you warn" title="${esc(t('youth_resets_t', 'A permanent youth flat: signing it resets your Bostadsförmedlingen queue time to zero.'))}"><span aria-hidden="true">⚠</span> ${t('youth_resets', 'resets your queue time')}</span>`);
   const m = markOf(l.id);
-  const id = esc(l.id.replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
-  const btn = (kind, on, off) => `<button type="button" class="mark${m === kind ? ' on' : ''}" aria-pressed="${m === kind}" onclick="event.stopPropagation();setMark('${id}','${kind}')">${m === kind ? on : off}</button>`;
+  const id = jsId(l.id);
+  // The glyphs are decoration: a screen reader says "Save", not "white star Save".
+  const g = c => `<span aria-hidden="true">${c}</span>\u00A0`;
+  const btn = (kind, on, off) => `<button type="button" class="mark${m === kind ? ' on' : ''}" data-act="${kind}" aria-pressed="${m === kind}" onclick="setMark('${id}','${kind}')">${m === kind ? on : off}</button>`;
   const cmp = compareIds.includes(l.id);
-  const plan = l.floorplan ? `<button type="button" class="mark plan-btn" onclick="event.stopPropagation();openPlan('${id}')">${t('fp_btn', '▦ Floor plan')}</button>` : '';
+  const plan = l.floorplan ? `<button type="button" class="mark plan-btn" data-act="plan" onclick="openPlan('${id}', this)">${t('fp_btn', '▦ Floor plan')}</button>` : '';
   const sv = streetViewUrl(l);
-  const street = sv ? `<a class="mark" href="${esc(sv)}" target="_blank" rel="noopener" title="${esc(t('street_view_t', 'Open Google Street View at the address'))}" onclick="event.stopPropagation()">${t('street_view', 'Street view ↗')}</a>` : '';
+  const newTab = `<span class="sr-title"> ${t('new_tab', '(opens in a new tab)')}</span>`;
+  const street = sv ? `<a class="mark" href="${esc(sv)}" target="_blank" rel="noopener" title="${esc(t('street_view_t', 'Open Google Street View at the address'))}">${t('street_view_w', 'Street view')}\u00A0<span aria-hidden="true">↗</span>${newTab}</a>` : '';
+  // The one action that matters most, applying at the source, named after it.
+  const go = l.url ? `<a class="go-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t('apply_at', 'Apply at {p}').replace('{p}', l.provider || l.landlord || ''))}\u00A0<span aria-hidden="true">↗</span>${newTab}</a>` : '';
   return `${facts.length ? `<div class="row-you">${facts.join('')}</div>` : ''}
+    ${go || plan || street ? `<div class="row-go">${go}${plan}${street}</div>` : ''}
     <div class="row-acts">
-      ${btn('saved', t('m_saved', '★ Saved'), t('m_save', '☆ Save'))}
-      ${btn('applied', t('m_applied', '✓ Applied'), t('m_apply', 'Applied?'))}
+      ${btn('saved', g('★') + t('m_saved_w', 'Saved'), g('☆') + t('m_save_w', 'Save'))}
+      ${btn('applied', g('✓') + t('m_applied_w', 'Applied'), t('m_apply', 'Applied?'))}
       ${btn('hidden', t('m_unhide', 'Unhide'), t('m_hide', 'Hide'))}
-      <button type="button" class="mark${cmp ? ' on' : ''}" aria-pressed="${cmp}" onclick="event.stopPropagation();toggleCompare('${id}')">${cmp ? t('m_comparing', '✓ Compare') : t('m_compare', '+ Compare')}</button>
-      ${plan}
-      ${street}
+      <button type="button" class="mark${cmp ? ' on' : ''}" data-act="compare" aria-pressed="${cmp}" onclick="toggleCompare('${id}')">${cmpLabel(cmp)}</button>
     </div>`;
+}
+function cmpLabel(on){
+  return `<span aria-hidden="true">${on ? '✓' : '+'}</span>\u00A0${t('m_compare_w', 'Compare')}`;
 }
 
 // The floor plan, large, in the same dialog the compare view uses.
@@ -5577,7 +5995,8 @@ function trendHtml(l){
     + (had != null ? `; ${t('trend_mine', 'you’d have had the days for {k} of {n}').replace('{k}', had).replace('{n}', tr.pts.length)}` : '');
   const bars = `<span class="trend" role="img" aria-label="${esc(title)}" title="${esc(title)}">${tr.pts.map(v =>
     `<i${mine != null && mine >= v ? ' class="mine"' : ''} style="height:${Math.max(14, Math.round(Math.sqrt(v) / top * 100))}%"></i>`).join('')}</span>`;
-  const note = `<div class="trend-note">${t('trend_note', 'recent closings here: median')} ${num(tr.med)} ${t('tl_d', 'd')} · ${num(tr.lo)}–${num(tr.hi)}</div>`;
+  // Every row says "usually goes for ~N d"; the featured card adds the spread.
+  const note = `<div class="trend-note">${nbsp(t('trend_range', 'the last {n} like it here went for {lo}–{hi} d').replace('{n}', tr.pts.length).replace('{lo}', num(tr.lo)).replace('{hi}', num(tr.hi)))}</div>`;
   return { bars, note };
 }
 
@@ -5654,7 +6073,9 @@ function whenLine(l){
     if (left === 0) bits.push(`<span class="soon">${t('w_closes_today', 'closes today')}</span>`);
     else if (left > 0) bits.push(left <= 2 ? `<span class="soon">${t('w_closes_in', 'closes in')} ${left} d</span>` : `${t('w_closes_in', 'closes in')} ${left} d`);
   }
-  return bits.length ? `<div class="row-when">${bits.join(' · ')}</div>` : '';
+  // Each piece whole ("closes in 4 d", "move-in 2027-02-01"): the line breaks
+  // between them, never inside a date or between a number and its unit.
+  return bits.length ? `<div class="row-when">${bits.map(b => nw(nbsp(b))).join(' · ')}</div>` : '';
 }
 
 // ── Market tab: how things look now, and what the history says ───────────
@@ -5755,16 +6176,16 @@ function pickThree(){
 }
 
 function pickCard(){
-  const head = `<h3>${t('p3_h', 'Pick your 3')}</h3>${cardAbout('p3_about', 'SSSB lets you apply for up to five places at a time. This suggests the three you have the best shot at.')}`;
+  const head = `<h3>${t('p3_h', 'Pick your 3')}</h3>${cardAbout('p3_about2', 'Three is a shortlist, not SSSB’s limit: you can apply for up to five places at a time. These are the three you have the best shot at.')}`;
   const res = pickThree();
-  if (!res) return head + `<p class="mk-p">${t('p3_need', 'Add your SSSB queue days under Queues to join and this suggests which three to apply for.')}</p>`;
+  if (!res) return head + `<p class="mk-p"><button type="button" class="link-btn mk-go" onclick="goToQueueDays()">${t('add_days', 'Add your SSSB queue days')}</button> ${t('p3_need2', 'and this suggests which three to apply for.')}</p>`;
   if (!res.picks.length) return head + `<p class="mk-p">${t('p3_none', 'No SSSB listings pass your filters right now.')}</p>`;
   const label = { strong: t('p3_strong', 'likely yours'), good: t('p3_good', 'good chance'),
                   now: t('p3_now', 'leading now, may be overtaken'), long: t('p3_long', 'long shot') };
   const items = res.picks.map(({ l, status, expect }) => `<li>
       <button type="button" class="link-btn p3-open" onclick="selectListing('${esc(l.id.replace(/\\/g, '\\\\').replace(/'/g, "\\'"))}')">${esc(l.address || l.area)}</button>
       <span class="p3-sub">${esc([l.area, l.type, l.size_sqm ? l.size_sqm + ' m²' : null, l.rent_sek ? num(l.rent_sek) + ' kr' : null].filter(Boolean).join(' · '))}</span>
-      <span class="p3-sub">${num(l.queue_days)} → ~${num(Math.round(expect))} ${t('days_word', 'days')}</span>
+      <span class="p3-sub">${nbsp(t('p3_then', '{a} days now, about {b} at closing').replace('{a}', num(l.queue_days)).replace('{b}', num(Math.round(expect))))}</span>
       <span class="fact you ${status === 'strong' || status === 'good' ? 'lead' : ''}">${label[status]}</span></li>`).join('');
   const basis = res.up.real
     ? `${t('p3_real', 'Based on recorded closings: the leader’s figure typically ends')} ${Math.round((res.up.median - 1) * 100)}% ${t('p3_higher', 'higher than it stands a day before.')}`
@@ -5783,7 +6204,7 @@ function waitCard(){
   const g = gate('projected_wait');
   if (!g || !g.ready) return head + gatedNote('projected_wait');
   const mine = profileDaysNow();
-  if (mine == null) return head + `<p class="mk-p">${t('pw_need', 'Add your SSSB queue days under Queues to join to see this.')}</p>`;
+  if (mine == null) return head + `<p class="mk-p"><button type="button" class="link-btn mk-go" onclick="goToQueueDays()">${t('add_days', 'Add your SSSB queue days')}</button> ${t('pw_need2', 'to see this.')}</p>`;
   // The areas you've starred a place in come first.
   const wanted = new Set(savedHere().map(l => l.area));
   const segs = Object.entries(historyData.segments || {})
@@ -5827,7 +6248,7 @@ function renderMarket(){
   if (!el) return;
   const hasQueue = currentData && currentData.listings.some(l => typeof l.queue_days === 'number')
     || Object.keys((currentData && currentData.areas) || {}).length > 0;
-  el.innerHTML = [marketCard(), hasQueue ? pickCard() : '', hasQueue ? waitCard() : '', hasQueue ? diffCard() : '', relistCard()]
+  el.innerHTML = `<h2 class="sr-title">${t('tab_market_h', 'Market')}</h2>` + [marketCard(), hasQueue ? pickCard() : '', hasQueue ? waitCard() : '', hasQueue ? diffCard() : '', relistCard()]
     .filter(Boolean).map(c => `<div class="queue-card mk-card">${c}</div>`).join('')
     + `<p class="gate-cap mk-foot">${t('mk_foot', 'Recorded from Nästet’s own scrapes. A final figure is only kept when we saw the listing within six hours of it closing, and even then late applicants can push the real one higher.')}</p>`;
 }
@@ -6372,8 +6793,8 @@ function activeFilterChips(){
   return chips;
 }
 function listToolsHtml(withChips = true){
-  const nSaved = savedHere().length;
-  const special = sharedIds || onlySaved;
+  const nSaved = savedHere().length, nApplied = appliedHere().length;
+  const special = sharedIds || onlySaved || onlyApplied;
   // In a shortlist view the filters aren't applied, so their chips would lie.
   const chips = withChips && !special ? activeFilterChips() : [];
   chipActions = chips.map(c => c.clear);
@@ -6381,16 +6802,17 @@ function listToolsHtml(withChips = true){
   const x = `<i aria-hidden="true">✕</i>`;
   return `<div class="list-tools">
     <label class="sort"><span>${t('sort_l', 'Sort')}</span>
-      <select id="sortSelect" onchange="setSort(this.value)" title="${esc(sortMode === 'best' ? (sortNote() || t('sort_best_t', 'Each source by the figure it publishes')) : '')}">
+      <select id="sortSelect" onchange="setSort(this.value)" title="${esc(sortMode === 'best' ? (sortNote() || t('sort_best_t', 'Each landlord in turn, by the figure it publishes')) : '')}">
         ${SORTS.map(m => `<option value="${m}"${m === sortMode ? ' selected' : ''}>${sortLabel(m)}</option>`).join('')}
       </select></label>
-    ${nSaved || onlySaved ? `<button type="button" class="f-chip saved${onlySaved ? ' on' : ''}" aria-pressed="${onlySaved}" onclick="onlySaved=!onlySaved;renderSidebar()">★ ${nSaved} ${t('sl_saved', 'saved')}</button>` : ''}
+    ${nSaved || onlySaved ? `<button type="button" class="f-chip saved${onlySaved ? ' on' : ''}" data-only="saved" aria-pressed="${onlySaved}" onclick="toggleOnly('saved')"><span aria-hidden="true">★</span> ${nSaved} ${t('sl_saved', 'saved')}</button>` : ''}
+    ${nApplied || onlyApplied ? `<button type="button" class="f-chip saved${onlyApplied ? ' on' : ''}" data-only="applied" aria-pressed="${onlyApplied}" onclick="toggleOnly('applied')"><span aria-hidden="true">✓</span> ${nApplied} ${t('sl_applied', 'applied')}</button>` : ''}
     ${onlySaved && nSaved && !sharedIds ? `<button type="button" class="f-chip" onclick="shareShortlist(this)">${t('sl_share', 'Share ⧉')}</button>` : ''}
     ${chips.map((c, i) => `<button type="button" class="f-chip" onclick="clearChip(${i})" title="${esc(t('chip_remove', 'Remove this filter'))}">${esc(c.label)} ${x}</button>`).join('')}
     ${chips.length > 1 ? `<button type="button" class="f-chip all" onclick="clearChip(${chips.length})">${t('chip_clear_all', 'Clear all')} ${x}</button>` : ''}
   </div>`;
 }
-// "Today · 12 new in the last day · 3 close today · shortest queue 50 d · 4 you'd get"
+// "Today · 12 new in the last day · 3 close today · lowest top bid 50 d · 4 you'd get"
 // Counted over the rows on screen, so it always agrees with the big number.
 function todayLineHtml(rows){
   if (!rows.length) return '';
@@ -6404,13 +6826,153 @@ function todayLineHtml(rows){
   const mine = profileDaysNow();
   const lead = mine != null ? queued.filter(l => mine >= l.queue_days).length : null;
   const bits = [];
-  if (fresh) bits.push(`<button type="button" onclick="setSort('newest')"><b>${fresh}</b> ${t('tl_new', 'new in the last day')}</button>`);
-  if (closeToday) bits.push(`<button type="button" onclick="setSort('deadline')"><b>${closeToday}</b> ${t('tl_close_today', 'close today')}</button>`);
-  else if (closeTomorrow) bits.push(`<button type="button" onclick="setSort('deadline')"><b>${closeTomorrow}</b> ${t('tl_close_tomorrow', 'close tomorrow')}</button>`);
-  if (shortest) bits.push(`<button type="button" onclick="setSort('queue')" title="${esc(shortest.address || shortest.area)}">${t('tl_shortest', 'shortest queue')} <b>${num(shortest.queue_days)}</b> ${t('tl_d', 'd')}</button>`);
-  if (lead) bits.push(`<span class="lead"><b>${lead}</b> ${t('tl_youd_get', 'you’d get today')}</span>`);
+  if (fresh) bits.push(`<button type="button" onclick="setSort('newest')"><b>${fresh}</b>&nbsp;${t('tl_new', 'new in the last day')}</button>`);
+  if (closeToday) bits.push(`<button type="button" onclick="setSort('deadline')"><b>${closeToday}</b>&nbsp;${t('tl_close_today', 'close today')}</button>`);
+  else if (closeTomorrow) bits.push(`<button type="button" onclick="setSort('deadline')"><b>${closeTomorrow}</b>&nbsp;${t('tl_close_tomorrow', 'close tomorrow')}</button>`);
+  // Spaces as text nodes inside a flex button vanish on touch screens (the
+  // pointer:coarse rule makes these inline-flex), so the figure carries its own.
+  if (shortest) bits.push(`<button type="button" onclick="setSort('queue')" title="${esc(shortest.address || shortest.area)}">${t('tl_lowest', 'lowest top bid now')}&nbsp;<b>${num(shortest.queue_days)}</b>&nbsp;${t('tl_d', 'd')}</button>`);
+  // Sets the queue-days cap to your own days: the chip it adds undoes it.
+  if (lead) bits.push(`<button type="button" class="lead" onclick="showMyLeads()" title="${esc(t('tl_lead_t', 'Show only those'))}"><b>${lead}</b>&nbsp;${t('tl_youd_get', 'you’d get today')}</button>`);
   if (!bits.length) return '';
   return `<div class="today-line"><span class="tl-h">${t('tl_today', 'Today')}</span>${bits.join('<span aria-hidden="true">·</span>')}</div>`;
+}
+
+// ── Your SSSB days, asked for where the answer shows ──
+// Every SSSB row can say whether you'd lead it, but only once it knows your
+// queue days, which used to be asked for only under Queues to join. One field
+// here writes the same profile value.
+function wantsDaysPrompt(){
+  return !!(providerInfo['SSSB'] && providerInfo['SSSB'].count && profileDaysNow() == null && !tipOff('qdays'));
+}
+function daysPromptHtml(){
+  if (!wantsDaysPrompt()) return '';
+  return `<form class="qd-prompt" onsubmit="event.preventDefault();saveDaysPrompt()">
+    <label for="qdIn">${t('qd_l', 'Your SSSB queue days')}</label>
+    <span class="qd-hint" id="qdHint">${t('qd_hint', 'They’re on Mina sidor at sssb.se. Saved only in this browser.')}</span>
+    <input type="number" id="qdIn" min="0" max="20000" step="1" inputmode="numeric" aria-describedby="qdHint" placeholder="${esc(t('qd_ph', 'e.g. 120'))}">
+    <button type="submit">${t('qd_go', 'See what you’d get')}</button>
+    <button type="button" class="qd-x" aria-label="${esc(t('qd_x', 'Not now'))}" title="${esc(t('qd_x', 'Not now'))}" onclick="setTipOff('qdays');renderSidebar();document.getElementById('listings').focus()"><span aria-hidden="true">✕</span></button>
+  </form>`;
+}
+function saveDaysPrompt(){
+  const box = document.getElementById('qdIn');
+  const v = box && box.value.trim() !== '' ? Math.round(Number(box.value)) : NaN;
+  if (!Number.isFinite(v) || v < 0 || v > 20000) { if (box) box.focus(); return; }
+  saveProfile({ sssb_days: v, sssb_days_on: todayISO() });
+  renderProfile();
+  renderSidebar();
+  announce(t('qd_saved', 'Saved. Each SSSB listing now says whether you’d lead it today. Change it under Queues to join.'));
+  const first = document.querySelector('#listings .row-open');
+  if (first) first.focus({ preventScroll: true });
+}
+// Market and the profile: the way to the one field that unlocks them.
+function goToQueueDays(){
+  switchTab('queues');
+  const f = document.getElementById('pfDays');
+  if (f) { f.scrollIntoView({ block: 'center', behavior: 'auto' }); f.focus({ preventScroll: true }); }
+}
+
+// ── Small tips you can put away: remembered on this device ──
+function tipOff(k){ const d = store.get('nastet-dismissed', {}); return !!(d && d[k]); }
+function setTipOff(k, off = true){
+  const d = store.get('nastet-dismissed', {}) || {};
+  if (off) d[k] = 1; else delete d[k];
+  store.set('nastet-dismissed', Object.keys(d).length ? d : null);
+}
+STORE_KEYS.push('nastet-dismissed');
+function dismissDiscord(){
+  setTipOff('discord');
+  renderDiscord();
+  renderSidebar();
+  announce(t('dc_gone', 'Discord tip put away. It’s at the end of the list if you want it back.'));
+  const f = document.getElementById('listings').querySelector('button, a, input, select');
+  if (f) f.focus({ preventScroll: true });
+}
+function restoreDiscord(){
+  setTipOff('discord', false);
+  renderSidebar();
+  const btn = document.getElementById('watchToggle');
+  if (!btn) return;
+  if (!btn.classList.contains('open')) btn.click();
+  document.getElementById('sidebar').scrollTop = 0;
+  btn.focus();
+}
+const BELL = '<svg class="bell" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+  + '<path d="M6.2 16.6c.9-1.2 1.1-2.6 1.1-4.4 0-3.1 1.7-5.6 4.6-5.8 3-.2 4.9 2.3 5 5.5.1 1.9.4 3.3 1.3 4.6.3.5 0 1-.6 1H6.8c-.6 0-.9-.5-.6-.9z"/>'
+  + '<path d="M10.2 19.4c.4 1 1.1 1.5 1.9 1.5s1.5-.5 1.9-1.4"/><path d="M12 4.3v2"/></svg>';
+
+// ── Said aloud: one polite status line for screen readers ──
+// Result counts (after the sliders settle), selections, and what a row's
+// buttons did. Cleared first so the same sentence twice is read twice.
+let srTimer = null;
+function announce(msg, delay = 0){
+  if (!msg) return;
+  clearTimeout(srTimer);
+  srTimer = setTimeout(() => {
+    const el = document.getElementById('srStatus');
+    if (!el) return;
+    el.textContent = '';
+    setTimeout(() => { el.textContent = msg; }, 60);
+  }, delay);
+}
+let srLastCount = null, srLastSel = null;
+function announceView(count, total){
+  const sel = selectedListingId ? 'l:' + selectedListingId : selectedArea ? 'a:' + selectedArea : '';
+  if (srLastSel !== null && sel !== srLastSel && sel) {
+    const l = selectedListingId && currentData.listings.find(x => x.id === selectedListingId);
+    announce(l ? t('sr_listing', '{x}, shown on the map. Back to the list is above it.').replace('{x}', l.address || l.area)
+      : t('sr_area', '{x}: {n} listings.').replace('{x}', selectedArea).replace('{n}', count));
+  } else if (!sel && srLastCount !== null && count !== srLastCount) {
+    announce(t('sr_count', '{n} of {t} listings match.').replace('{n}', count).replace('{t}', total), 900);
+  }
+  srLastSel = sel;
+  if (!sel) srLastCount = count;
+}
+
+// The rows of a list, as an ordered list of cards. The row hidden a moment
+// ago keeps its place as an Undo until it lapses.
+function rowsListHtml(sorted, kept, newIds){
+  const keep = new Set(kept.map(l => l.id));
+  const why = featureWhy(kept);
+  const items = [];
+  let i = 0;
+  sorted.forEach(l => {
+    if (keep.has(l.id)) {
+      items.push(`<li>${rowHtml(l, newIds, i, i === 0 && why !== null, i === 0 ? why : '')}</li>`);
+      i++;
+    } else if (justHidden && justHidden.id === l.id && markOf(l.id) === 'hidden') items.push(undoItemHtml(l));
+  });
+  return items.length ? `<ol class="rows" role="list">${items.join('')}</ol>` : '';
+}
+const undoPending = sorted => !!(justHidden && sorted.some(l => l.id === justHidden.id));
+
+// Which one of the empty states this is. Telling them apart matters: the data
+// never arrived, the city has nothing listed, or your filters hide it all.
+function emptyHtml(){
+  if (!currentData || (!currentData.generated_at && !currentData.demo)) {
+    return `<div class="empty-state" role="status">${t('load_failed_s', 'The listings didn’t load, so there is nothing to show yet. This is a problem fetching the data, not an empty market.')}
+      <br><button type="button" class="link-btn retry-btn" onclick="retryLoad()">${t('retry', 'Try again')}</button></div>`;
+  }
+  if (sourceFailures().length) {
+    return `<div class="empty-state">${t('src_failed_s', 'Nothing to show. See the note above.<br>This is a problem fetching the data, not an empty market.')}</div>`;
+  }
+  if (!currentData.listings.length) {
+    const city = currentData.city_name || (cityIndex.cities[currentCity] || {}).name || '';
+    const who = (currentData.providers || []).join(', ') || t('listed_providers', 'the listed sources');
+    return `<div class="empty-state">${t('empty_city', '{p} has nothing listed in {c} right now. That’s the whole market here today, not your filters.<br>New listings are picked up every hour.').replace('{p}', esc(who)).replace('{c}', esc(city))}</div>`;
+  }
+  if (filtersActive() || chipActions.length) {
+    return `<div class="empty-state">${t('empty_filters', 'Nothing matches your filters.<br>Remove one of the chips above, or loosen a slider.')}</div>`;
+  }
+  return `<div class="empty-state">${t('empty_none2', 'No available listings here right now.<br>New ones are picked up every hour.')}</div>`;
+}
+// Retry after a failed load: the same load the page does on its own.
+function retryLoad(){
+  const b = document.getElementById('banner');
+  if (b) b.style.display = 'none';
+  document.getElementById('listings').innerHTML = `<div class="empty-state loading-state" role="status">${t('loading_l', 'Loading listings…')}</div>`;
+  loadData(false);
 }
 
 // The big count runs to its new value instead of jumping there.
@@ -6454,7 +7016,8 @@ function renderSidebar(){
   syncClearChip();
   syncSidebarBadge();
   renderDiscord();
-  document.getElementById('listingsView').style.display = currentTab === 'listings' ? 'block' : 'none';
+  syncTabs();
+  document.getElementById('listingsView').style.display = currentTab === 'listings' ? '' : 'none';
   document.getElementById('queues').style.display = currentTab === 'queues' ? 'block' : 'none';
   document.getElementById('market').style.display = currentTab === 'market' ? 'block' : 'none';
   syncDiffChip();
@@ -6462,17 +7025,20 @@ function renderSidebar(){
   // new city doesn't have.
   if (selectedArea && !(currentData && currentData.areas[selectedArea])) selectedArea = null;
   if (currentTab === 'market') renderMarket();
-  if (currentTab !== 'listings') return;
+  if (currentTab !== 'listings') { syncScrollPads(); return; }
 
   const header = document.getElementById('panelHeader');
   const list = document.getElementById('listings');
   const newIds = new Set(currentData.new_listing_ids || []);
+  // The one-field days prompt can be mid-typing when a background refresh
+  // re-renders; carry what's in it across.
+  const typing = document.activeElement && document.activeElement.id === 'qdIn' ? document.activeElement.value : null;
 
   if (browseAll) {
     header.innerHTML = `
       <button class="back" onclick="toggleBrowseAll()">${t('back_map', '← Back to map view')}</button>
       <h2 id="panelTitle">${t('all_listings', 'All listings')} <span style="color:var(--dim);font-weight:400;font-size:12px;">· ${currentData.listings.length} ${t('total', 'total')}</span></h2>
-      <input type="text" id="searchInput" class="search-input" placeholder="${t('ph_search', 'Search area, rent, size, queue days…')}">
+      <input type="text" id="searchInput" class="search-input" aria-label="${esc(t('ph_search', 'Search area, rent, size, queue days…'))}" placeholder="${t('ph_search', 'Search area, rent, size, queue days…')}">
     `;
     const input = document.getElementById('searchInput');
     input.value = searchQuery;
@@ -6486,6 +7052,7 @@ function renderSidebar(){
     });
     input.focus();
     renderBrowseList();
+    syncScrollPads();
     return;
   }
 
@@ -6505,10 +7072,10 @@ function renderSidebar(){
     // own per_school/coords. Reusing it here is what keeps this header's stats
     // row and the single row shown below it in agreement.
     const commuteRef = currentData.areas[pickedListing.area] || pickedListing;
+    const from = rowReturn && rowReturn.id === pickedListing.id && rowReturn.area;
     header.innerHTML = `
-      <button class="back" onclick="clearListingSelection()">${t('back_all', '← All listings')}</button><button class="back share-link" type="button" onclick="copySelectionLink(this)">${t('copy_link', '⧉ Copy link')}</button>
-      <h2 id="panelTitle">${pickedListing.address || pickedListing.area}</h2>
-      ${pickedListing.url ? `<div class="open-hint">${t('open_hint', 'Click the card, or the pin again, to open it at the landlord')}</div>` : ''}
+      <button class="back" onclick="backToList()">${from ? `← ${esc(from)}` : t('back_all', '← All listings')}</button><button class="back share-link" type="button" onclick="copySelectionLink(this)">${t('copy_link', '⧉ Copy link')}</button>
+      <h2 id="panelTitle">${esc(pickedListing.address || pickedListing.area)}</h2>
       ${statsBlock(commuteRef)}
     `;
     rows = [pickedListing];
@@ -6516,15 +7083,16 @@ function renderSidebar(){
     const area = currentData.areas[selectedArea];
     header.innerHTML = `
       <button class="back" onclick="clearSelection()">${t('back_all', '← All listings')}</button><button class="back share-link" type="button" onclick="copySelectionLink(this)">${t('copy_link', '⧉ Copy link')}</button>
-      <h2 id="panelTitle">${selectedArea} <span style="color:var(--dim);font-weight:400;font-size:12px;">· ${area.group} ${groupNoun()} · ${areaProviderName() || ''}</span></h2>
+      <h2 id="panelTitle">${esc(selectedArea)} <span style="color:var(--dim);font-weight:400;font-size:12px;">· ${esc(groupLabel(area.group))} ${groupNoun()} · ${areaProviderName() || ''}</span></h2>
       ${statsBlock(area)}
     `;
     rows = listingsInArea(selectedArea);
   } else {
-    const shortlist = sharedIds ? 'shared' : onlySaved ? 'saved' : null;
+    const shortlist = sharedIds ? 'shared' : onlySaved ? 'saved' : onlyApplied ? 'applied' : null;
     rows = sharedIds ? currentData.listings.filter(l => sharedIds.has(l.id))
-      : onlySaved ? savedHere() : defaultRows();
+      : onlySaved ? savedHere() : onlyApplied ? appliedHere() : defaultRows();
     const mode = modeWord();
+    const total = currentData.listings.length;
     // The chips above the rows name every other filter; this line keeps the
     // one thing they can't say — which campus the minutes are measured to.
     const bits = [lang === 'sv'
@@ -6535,7 +7103,8 @@ function renderSidebar(){
     const note = sortMode === 'best' ? sortNote() : `${t('sorted_by', 'sorted by')} ${sortLabel(sortMode).toLowerCase()}`;
     if (note) bits.push(note);
     // The number of listings that survived the filters is the most useful
-    // thing on the panel, so it is the only thing set large.
+    // thing on the panel, so it is the only thing set large. With nothing
+    // listed at all it says that, not "0 of 0 pass your filters".
     header.innerHTML = `
       <h2 id="panelTitle" class="sr-title">${t('all_available', 'All available listings')}</h2>
       <div class="panel-figure">
@@ -6543,10 +7112,13 @@ function renderSidebar(){
         <div>
           <div class="fig-cap">${shortlist === 'shared' ? t('sl_cap_shared', 'in the shared shortlist')
             : shortlist === 'saved' ? t('sl_cap_saved', 'saved by you')
+            : shortlist === 'applied' ? t('sl_cap_applied', 'marked as applied')
+            : !currentData.generated_at && !currentData.demo ? t('fig_failed', 'listings loaded')
+            : !total ? t('fig_none', 'listings right now')
             : lang === 'sv'
-            ? `av ${currentData.listings.length} matchar`
-            : `of ${currentData.listings.length} pass your filters`}</div>
-          <div class="fig-sub">${(shortlist ? bits.slice(1) : bits).join(' · ')}</div>
+            ? `av ${total} matchar`
+            : `of ${total} pass your filters`}</div>
+          ${total ? `<div class="fig-sub">${(shortlist ? bits.slice(1) : bits).map(b => esc(b)).join(' · ')}</div>` : ''}
         </div>
       </div>`;
     tickCount(header.querySelector('.fig'), personalFilter(rows).rows.length);
@@ -6554,51 +7126,113 @@ function renderSidebar(){
 
   rows = sortListings(rows);
   const personal = personalFilter(rows);
+  const sorted = rows;
   rows = personal.rows;
   // Nothing to sort or filter in a single listing's own view.
   const tools = pickedListing ? '' : listToolsHtml();
   const plain = !(selectedArea || selectedListingId);
-  const today = plain && !sharedIds && !onlySaved ? todayLineHtml(rows) : '';
-  const strip = (plain ? sharedBannerHtml() || sinceStrip() : '') + today + tools;
+  const shortlisting = sharedIds || onlySaved || onlyApplied;
+  const today = plain && !shortlisting ? todayLineHtml(rows) : '';
+  const prompt = plain && !shortlisting && rows.length ? daysPromptHtml() : '';
+  const strip = (plain ? sharedBannerHtml() || sinceStrip() : '') + today + prompt + tools;
+  const dcBack = plain && DISCORD_INVITE && tipOff('discord')
+    ? `<p class="dc-back"><button type="button" class="link-btn" onclick="restoreDiscord()">${BELL} ${t('dc_cta2', 'Get alerts on Discord')}</button></p>` : '';
+  announceView(rows.length, currentData.listings.length);
 
-  if (rows.length === 0 && plain && (sharedIds || onlySaved)) {
-    list.innerHTML = strip + (onlySaved && !sharedIds ? `<div class="empty-state">${t('sl_none', 'Nothing saved here yet. Press ☆ Save on a listing.')}</div>` : '');
+  if (rows.length === 0 && plain && shortlisting && !undoPending(sorted)) {
+    list.innerHTML = strip + (onlySaved && !sharedIds ? `<div class="empty-state">${t('sl_none', 'Nothing saved here yet. Press ☆ Save on a listing.')}</div>`
+      : onlyApplied ? `<div class="empty-state">${t('ap_none', 'Nothing marked as applied here yet. Press Applied? on a listing once you’ve applied.')}</div>` : '');
+    syncScrollPads();
     return;
   }
-  if (rows.length === 0) {
+  if (rows.length === 0 && !undoPending(sorted)) {
     if (personal.hiddenN || onlySince) {
       list.innerHTML = strip + `<div class="empty-state">${t('all_hidden', 'Nothing left once your hidden listings are set aside.')}</div>` + hiddenFooter(personal.hiddenN);
+      syncScrollPads();
       return;
     }
-    // Three different situations, and telling them apart matters: your filters
-    // are too tight, the landlord genuinely has nothing, or we never got an
-    // answer. The last one used to render as the second — a fetch that failed
-    // reading as "nothing available", which is the most reassuring possible
-    // wording for the most wrong possible reason. The alert above says what
-    // failed; this just stops contradicting it.
-    list.innerHTML = tools + (filtersActive() || chipActions.length
-      ? `<div class="empty-state">${t('empty_filters', 'Nothing matches your filters.<br>Remove one of the chips above, or loosen a slider.')}</div>`
-      : sourceFailures().length
-        ? `<div class="empty-state">Nothing to show. See the note above.<br>This is a problem fetching the data, not an empty market.</div>`
-        : `<div class="empty-state">${t('empty_none', 'No available listings here right now.<br>New ones are picked up every hour. The Discord bot (the bell above) can tell you when.')}</div>`);
+    // The chips first, so a filter is one click from gone; then which of the
+    // empty states this is (emptyHtml).
+    const chips = tools;
+    list.innerHTML = (currentData.listings.length ? chips : '') + emptyHtml() + dcBack;
+    syncScrollPads();
     return;
   }
 
-  // One card carries the answer; the rest are catalogue rows. A single-listing
-  // view is that one card, so it gets the featured treatment too.
-  list.innerHTML = strip + rows.map((l, i) => rowHtml(l, newIds, i, i === 0)).join('')
+  // A card is featured only when there is a reason to, and its tape says
+  // which; a single-listing view is that one card, so it is featured too.
+  list.innerHTML = strip + rowsListHtml(sorted, rows, newIds)
     + (rows.length > 2 ? `<div class="list-end">${rows.length} ${t('list_end', 'shown · end of list')}</div>` : '')
     + hiddenFooter(personal.hiddenN)
-    + (rows.length > 1 ? kbdHintHtml() : '');
+    + (rows.length > 1 ? kbdHintHtml() : '')
+    + dcBack;
+  if (typing != null) {
+    const box = document.getElementById('qdIn');
+    if (box) { box.value = typing; box.focus({ preventScroll: true }); }
+  }
+  syncScrollPads();
 }
 
+// Tabs that say which is open, to a screen reader as well as by the wavy line.
+function syncTabs(){
+  const list = document.querySelector('.tabs [role="tablist"]');
+  if (list) list.setAttribute('aria-label', t('tabs_l', 'Panels'));
+  [['listings', 'tabListings'], ['queues', 'tabQueues'], ['market', 'tabMarket']].forEach(([tab, id]) => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    const on = currentTab === tab;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+}
 function switchTab(tab){
   currentTab = tab;
-  document.getElementById('tabListings').classList.toggle('active', tab === 'listings');
-  document.getElementById('tabQueues').classList.toggle('active', tab === 'queues');
-  document.getElementById('tabMarket').classList.toggle('active', tab === 'market');
   renderSidebar();
 }
+// Arrow keys move between the tabs, as tabs do.
+document.querySelector('.tabs [role="tablist"]').addEventListener('keydown', e => {
+  const order = ['listings', 'queues', 'market'];
+  const at = order.indexOf(currentTab);
+  const to = e.key === 'ArrowRight' ? (at + 1) % 3 : e.key === 'ArrowLeft' ? (at + 2) % 3
+    : e.key === 'Home' ? 0 : e.key === 'End' ? 2 : -1;
+  if (to < 0) return;
+  e.preventDefault();
+  switchTab(order[to]);
+  document.getElementById({ listings: 'tabListings', queues: 'tabQueues', market: 'tabMarket' }[order[to]]).focus();
+});
+
+// What stays stuck to the top and bottom of the list, measured, so a row that
+// takes focus scrolls clear of both instead of under them.
+function syncScrollPads(){
+  const root = document.documentElement;
+  const tabs = document.querySelector('.tabs');
+  const ph = document.getElementById('panelHeader');
+  const bar = document.getElementById('compareBar');
+  root.style.setProperty('--tabs-h', (tabs ? tabs.offsetHeight : 40) + 'px');
+  const phSticky = ph && currentTab === 'listings' && getComputedStyle(ph).position === 'sticky';
+  root.style.setProperty('--ph-h', (phSticky ? ph.offsetHeight : 0) + 'px');
+  root.style.setProperty('--cmp-h', (bar && !bar.hidden && currentTab === 'listings' ? bar.offsetHeight : 0) + 'px');
+}
+if (window.ResizeObserver) {
+  const ro = new ResizeObserver(() => syncScrollPads());
+  ['panelHeader', 'compareBar'].forEach(id => { const el = document.getElementById(id); if (el) ro.observe(el); });
+  const tabsEl = document.querySelector('.tabs');
+  if (tabsEl) ro.observe(tabsEl);
+}
+
+// A click on a row opens it (handleRowClick). Its own buttons and links, and
+// the gaps between them, are left to do only what they say; so is a drag
+// that selects text.
+document.getElementById('listings').addEventListener('click', e => {
+  const row = e.target.closest('.listing-row');
+  if (!row) return;
+  if (e.target.closest('.row-open')) { handleRowClick(row.dataset.lid); return; }
+  if (e.target.closest('a, button, input, select, textarea, label, summary, .row-acts, .row-go, .row-you, .rent-why')) return;
+  const sel = window.getSelection && String(window.getSelection());
+  if (sel && sel.trim()) return;
+  handleRowClick(row.dataset.lid);
+});
 
 // ---- controls ----
 // Named rather than inline so the typed-number editor can reuse it: this one
