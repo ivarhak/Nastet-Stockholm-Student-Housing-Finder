@@ -2544,12 +2544,13 @@
     </section>
     <!-- Folded or not before the first paint, so the map doesn't jump when the
          main script gets there (syncRowToggles keeps it after that). On a
-         phone, or a screen under about 820px tall, the strip starts folded
-         until someone unfolds it. -->
+         phone, or a window under 700px tall, the strip starts folded until
+         someone unfolds it. A laptop keeps its filters in view: with the
+         one-row header the map still gets most of the screen. -->
     <script>
     (function () {
       window.stripFoldDefault = matchMedia('(max-width: 760px), (max-height: 430px) and (max-width: 900px)').matches
-        || window.innerHeight < 820;
+        || window.innerHeight < 700;
       var f = {};
       try { f = JSON.parse(localStorage.getItem('nastet-rows-folded') || '{}') || {}; } catch (e) {}
       if (typeof f.__strip === 'boolean' ? f.__strip : window.stripFoldDefault) {
@@ -8266,8 +8267,8 @@ function filterSummaryText(){
   if (!showYouth && currentData.listings.some(l => l.audience === 'youth')) bits.push(`${t('youth_chip', 'Youth')} ${t('fs_hidden', 'hidden')}`);
   return bits.join(' · ');
 }
-// Folded or not, until someone says: on a phone, or any screen under about
-// 820px tall, the strip starts as its one-line summary so the map and the list
+// Folded or not, until someone says: on a phone, or any window under 700px
+// tall, the strip starts as its one-line summary so the map and the list
 // get the room (decided once, at load, by the little script after the strip).
 // A fold or an unfold is then remembered.
 function stripFolded(){
