@@ -373,6 +373,42 @@ input[type=range]::-moz-range-thumb{ border-radius:55% 55% 55% 55% / 65% 65% 40%
 }
 
 /* ── Map, pins and keyboard on the map ─────────────────────────────── */
+/* Äng: the leaves a shade deeper, so their cream numbers reach 4.5:1. */
+:root[data-theme="light"] .area-roundel:not(.empty), :root[data-theme="light"] .listing-dot.many{
+  background-image:linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1)) !important;
+}
+/* A bundle of nearby listings, zoomed out: a dark leaf with the count. */
+.map-bundle{ border-radius:62% 12% 62% 12% / 62% 12% 62% 12%; font-family:var(--figure); font-weight:800; border-width:2px; }
+/* Tooltips: a scrap of paper, not a box. */
+.leaflet-tooltip{
+  font-family:var(--display); font-size:12.5px; border:none; border-radius:var(--wobbly-sm);
+  box-shadow:0 1px 2px var(--shadow), 2px 6px 14px -6px var(--shadow); padding:5px 9px;
+}
+.leaflet-popup-content-wrapper{ border-radius:var(--wobbly); box-shadow:0 2px 3px var(--shadow), 4px 14px 30px -10px var(--shadow); }
+/* The selected campus, pencilled in by its dot. */
+.leaflet-tooltip.campus-label{
+  font-family:var(--hand); font-size:21px; font-weight:700; color:var(--ink); letter-spacing:0;
+  box-shadow:none; padding:0 0 0 3px; margin-top:-2px;
+}
+/* The key: a pencilled note in the corner. */
+.map-key{
+  background:var(--card); border:none; border-radius:var(--wobbly);
+  box-shadow:0 1px 2px var(--shadow), 2px 8px 18px -8px var(--shadow);
+  padding:6px 12px 7px; font-family:var(--hand); font-size:17px; line-height:1.15; color:var(--ink);
+}
+.map-key summary{ color:var(--leaf); font-weight:700; font-size:18px; }
+.map-key li{ min-height:21px; gap:8px; }
+/* Phones: the way down to what you tapped. */
+.map-pill{
+  background:var(--leaf); color:var(--card); border-radius:var(--wobbly);
+  font-family:var(--display); font-size:13.5px; font-weight:600;
+  box-shadow:0 2px 3px var(--shadow), 4px 12px 24px -8px var(--shadow);
+}
+.map-pill b{ font-family:var(--hand); font-size:20px; line-height:0.8; }
+.map-hint{ font-family:var(--hand); font-size:28px; font-weight:700; background:rgba(21,28,21,0.5); }
+/* The campus map is up: the list says why it's paused. */
+#campusNotice{ border:none; border-radius:var(--wobbly-sm); background:var(--card); font-size:13px;
+  box-shadow:inset 3px 0 0 var(--leaf); }
 
 /* (end of map rules) */
 

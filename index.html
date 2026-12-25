@@ -312,7 +312,6 @@
   #advReset:focus-visible{outline:2px solid var(--leaf);outline-offset:2px;}
   @media (prefers-reduced-motion: reduce){
     #advToggle svg{transition:none;}
-    .kth-pulse{animation:none;}
     #refreshBtn.spinning svg{animation:none;}
   }
 
@@ -686,6 +685,8 @@
     70%{box-shadow:0 0 0 13px rgba(var(--ochre-rgb),0);}
     100%{box-shadow:0 0 0 0 rgba(var(--ochre-rgb),0);}
   }
+  /* After the rule it stills: in the same sheet, an earlier override loses. */
+  @media (prefers-reduced-motion: reduce){ .kth-pulse{ animation:none; } }
 
   .school-pin{
     width:9px;height:9px;border-radius:50%;
@@ -735,6 +736,108 @@
   .route-line.route-North{stroke:var(--slate);}
   .route-line.route-South{stroke:var(--clay);}
   .route-line.route-City{stroke:var(--leaf);}
+
+  /* The selected pin: a ring and a little bigger, whatever its shape. A ring
+     drawn as a shadow follows the pin's own corners; `scale` rather than
+     `transform`, which the grow-in animation holds on to. */
+  .pin-selected{ scale:1.3; box-shadow:0 0 0 2.5px var(--pin-ring), 0 0 0 5px var(--ink) !important; }
+  @media (prefers-reduced-motion: no-preference){
+    .area-roundel, .listing-dot, .bf-pin, .map-bundle{ transition:scale .18s ease-out; }
+  }
+  /* An area with nothing in it: there, but quiet. */
+  .area-roundel.empty{ opacity:0.6; }
+  /* A bundle of nearby listings, when zoomed out too far to tell them apart. */
+  .map-bundle{
+    display:flex; align-items:center; justify-content:center; box-sizing:border-box;
+    border-radius:50%; border:2px solid var(--pin-ring); background:var(--ink); color:var(--pin-ring);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--ink) 30%, transparent);
+    font:700 11px/1 var(--mono);
+  }
+  /* Fingers: every pin answers to a tap well outside its drawn edge. */
+  @media (pointer:coarse){
+    .area-roundel, .listing-dot, .bf-pin, .school-pin, .map-bundle{ position:relative; }
+    .area-roundel::before, .listing-dot::before, .bf-pin::before, .school-pin::before, .map-bundle::before{
+      content:''; position:absolute; inset:-9px; border-radius:50%;
+    }
+  }
+  /* Tooltips and pop-ups on the map take the theme's paper and ink. */
+  .leaflet-tooltip, .leaflet-popup-content-wrapper, .leaflet-popup-tip{
+    background:var(--card); color:var(--ink); border-color:var(--border);
+    box-shadow:0 1px 4px rgba(0,0,0,0.22);
+  }
+  .leaflet-tooltip-top::before{ border-top-color:var(--card); }
+  .leaflet-tooltip-bottom::before{ border-bottom-color:var(--card); }
+  .leaflet-tooltip-left::before{ border-left-color:var(--card); }
+  .leaflet-tooltip-right::before{ border-right-color:var(--card); }
+  .leaflet-container a.leaflet-popup-close-button{ color:var(--dim); }
+  /* The selected campus, named on the map. */
+  .leaflet-tooltip.campus-label{
+    background:transparent; border:none; box-shadow:none; padding:0 0 0 2px;
+    font:700 11px/1 var(--mono); color:var(--ink); white-space:nowrap;
+    text-shadow:0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg);
+  }
+  .leaflet-tooltip.campus-label::before{ display:none; }
+  /* What the marks on the map mean. */
+  .map-key{
+    background:var(--panel); color:var(--ink); border:1px solid var(--rule);
+    padding:5px 9px; font:400 10px/1.45 var(--mono); box-shadow:0 1px 4px rgba(0,0,0,0.18);
+  }
+  .map-key summary{ cursor:pointer; color:var(--dim); }
+  .map-key summary:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:2px; }
+  .map-key ul{ list-style:none; margin:4px 0 2px; padding:0; }
+  .map-key li{ display:flex; align-items:center; gap:7px; white-space:nowrap; min-height:19px; }
+  .map-key .mk{ flex:0 0 20px; display:flex; align-items:center; justify-content:center; }
+  .map-key .mk > *{ scale:none; box-shadow:none; animation:none; transition:none; flex:none; }
+  .map-key .mk > *::before{ content:none; }
+  .hc-fp{ vertical-align:-1px; color:var(--accent-ink); }
+  /* No map library: a note where the map would be, and on a phone no more
+     room than the note needs. */
+  #map.map-off{ display:flex; align-items:center; justify-content:center; padding:24px; text-align:center; color:var(--dim); font-size:13px; }
+  @media (max-width: 760px), (max-height: 430px) and (max-width: 900px){ .map-col > #map.map-off{ height:auto; min-height:0; } }
+  /* Phones: "what you tapped" is under the map, so a way down to it, held at
+     the foot of the screen (below the dialogs) until the list is in view. */
+  .map-pill{
+    position:fixed; z-index:1300; left:50%; bottom:max(16px, env(safe-area-inset-bottom)); translate:-50% 0; max-width:calc(100% - 32px);
+    display:flex; align-items:center; gap:7px; padding:9px 14px; cursor:pointer;
+    font:600 12.5px/1.2 var(--display); color:var(--bg); background:var(--ink);
+    border:none; border-radius:999px; box-shadow:0 2px 10px rgba(0,0,0,0.3);
+  }
+  .map-pill[hidden]{ display:none; }
+  .map-pill span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .map-pill:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:2px; }
+  /* Phones: one finger scrolls the page, two move the map. Said once you try. */
+  .map-hint{
+    position:absolute; inset:0; z-index:1001; display:flex; align-items:center; justify-content:center;
+    padding:20px; text-align:center; pointer-events:none; opacity:0;
+    background:rgba(0,0,0,0.45); color:#fff; font:600 15px/1.4 var(--display);
+  }
+  .map-hint.on{ opacity:1; }
+  @media (prefers-reduced-motion: no-preference){ .map-hint{ transition:opacity .25s; } }
+  /* Phones in landscape: enough map to use, not the whole screen. */
+  @media (max-height: 430px) and (max-width: 900px){
+    .map-col > #map{ height:56vh; min-height:180px; }
+  }
+  /* The campus map is its own thing: the housing filters and list wait. */
+  body.campus-mode #filterBar, body.campus-mode #filterSummary, body.campus-mode #advFilters,
+  body.campus-mode #listingsView{ opacity:0.4; }
+  body.campus-mode .map-key{ display:none; }
+  #campusNotice{
+    margin:10px 14px 0; padding:9px 11px; border:1px solid var(--accent-ink);
+    font-size:12px; line-height:1.5; color:var(--ink);
+  }
+  #campusNotice[hidden]{ display:none; }
+  #campusNotice button{
+    margin-left:4px; background:none; border:none; padding:0; cursor:pointer;
+    font:inherit; color:var(--accent-ink); text-decoration:underline;
+  }
+  /* Phones: the room finder goes under the map instead of over it, so it
+     can't hide the building it found. */
+  @media (max-width: 760px), (max-height: 430px) and (max-width: 900px){
+    .map-col > #campusPanel{
+      position:static; order:-1; width:auto; max-width:none; max-height:none !important;
+      margin:0; border:none; border-bottom:1px solid var(--rule); box-shadow:none;
+    }
+  }
 
   /* Says what a city's data covers, and what it doesn't. Every city needs one:
      none of them is the whole market, and a dashboard that stays quiet about it
@@ -1730,7 +1833,7 @@
   .leaflet-overlay-pane path.campus-outline{ fill:var(--slate); fill-opacity:0.05; stroke:var(--slate); stroke-width:1.5; stroke-dasharray:6 4; }
   .leaflet-overlay-pane path.campus-bldg{ fill:var(--slate); fill-opacity:0.18; stroke:var(--slate); stroke-width:1; }
   .leaflet-overlay-pane path.campus-bldg.active{ fill:var(--ochre); fill-opacity:0.45; stroke:var(--ochre); stroke-width:2.5; }
-  .leaflet-tooltip.campus-tip{ background:rgba(255,255,255,0.88); border:none; box-shadow:none; padding:2px 4px; font:700 11px/1 var(--mono); color:#1a2a33; }
+  .leaflet-tooltip.campus-tip{ background:color-mix(in srgb, var(--card) 88%, transparent); border:none; box-shadow:none; padding:2px 4px; font:700 11px/1 var(--mono); color:var(--ink); }
   .leaflet-tooltip.campus-tip::before{ display:none; }
   .campus-poi{ width:9px; height:9px; border-radius:50%; border:1.5px solid var(--pin-ring); background:var(--leaf); }
   .campus-poi.poi-entrance{ background:var(--ochre); border-radius:1px; }
@@ -2728,6 +2831,33 @@ const I18N = { sv: {
   shops_zoom: 'Zooma in till minst nivå {z} för att se butikerna',
 
   // ── Map, pins and keyboard on the map ──
+  map_label: 'Karta över bostäderna',
+  map_zoom_in: 'Zooma in',
+  map_zoom_out: 'Zooma ut',
+  map_two_fingers: 'Flytta kartan med två fingrar',
+  map_off: 'Kartan kunde inte laddas. Listan med bostäder fungerar ändå.',
+  key_title: 'Vad tecknen betyder',
+  key_bundle: 'flera nära varandra: zooma in',
+  key_area: '{p}-område och hur många som är lediga',
+  key_empty: 'inget ledigt där just nu',
+  key_pin: '{p}: en bostad',
+  key_campus: '{s}, ditt campus',
+  key_school: 'ett annat campus',
+  key_shop: 'matbutik',
+  pill_listing: 'Se bostaden',
+  pill_area_none: '{a}: inget ledigt just nu',
+  pill_area_one: '1 bostad i {a}',
+  pill_area: '{n} bostäder i {a}',
+  bundle_one: '1 bostad här',
+  bundle_n: '{n} bostäder här',
+  bundle_zoom: 'Klicka för att zooma in.',
+  school_tip: 'klicka för att centrera här',
+  shop_tip: 'matbutik',
+  n_available_one: 'ledig',
+  none_match: 'inga som matchar dina filter',
+  fp_icon: 'planritning',
+  cm_paused: 'Campuskartan är öppen, så bostadsfiltren och bostäderna står på paus.',
+  cm_back: 'Tillbaka till bostäder',
 
   // (end of map strings)
 
@@ -3444,6 +3574,7 @@ let transitLayer = null;
 // coordinates in official SL colours; drawing them over Göteborg or Lund would
 // put a tunnelbana through a city that hasn't got one.
 function drawTransitOverlay(){
+  if (!leafletMap) return;
   if (transitLayer) { leafletMap.removeLayer(transitLayer); transitLayer = null; }
   if (stopDotLayer) { leafletMap.removeLayer(stopDotLayer); stopDotLayer = null; }
   if (!currentData || overlayFor(currentData) !== 'stockholm-metro') return;
@@ -3819,9 +3950,9 @@ function setSchool(id){
   selectedSchool = id;
   // Selection was made against the old centre, so it no longer means anything.
   selectedArea = null;
-  if (routeLine) { leafletMap.removeLayer(routeLine); routeLine = null; }
+  if (routeLine && leafletMap) { leafletMap.removeLayer(routeLine); routeLine = null; }
   render();
-  leafletMap.flyTo(centre(), Math.max(leafletMap.getZoom(), 12), { duration: 0.6 });
+  if (leafletMap) flyMap(centre(), Math.max(leafletMap.getZoom(), 12), { duration: 0.6 });
 }
 
 function renderMeta(){
@@ -3892,8 +4023,32 @@ function listingsInArea(name){
 }
 
 let leafletMap;
+let mapKeyEl = null, resultPillEl = null, panelInView = false;
+// Reduced motion: the map jumps where it would fly. Asked each time, so
+// changing the setting takes effect without a reload.
+const calm = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function flyMap(at, zoom, opts){
+  if (calm()) leafletMap.setView(at, zoom, { animate: false });
+  else leafletMap.flyTo(at, zoom, opts);
+}
+function flyMapBounds(bounds, opts){
+  if (calm()) leafletMap.fitBounds(bounds, { ...opts, animate: false });
+  else leafletMap.flyToBounds(bounds, opts);
+}
+// The phone layout (the page scrolls; the map sits above the list). Same
+// query as the stylesheet's phone block.
+const PHONE_LAYOUT = '(max-width: 760px), (max-height: 430px) and (max-width: 900px)';
+const phoneLayout = () => !!(window.matchMedia && matchMedia(PHONE_LAYOUT).matches);
+
 function initMap(){
-  leafletMap = L.map('map', { zoomControl:true }).setView(centre(), 12);
+  // Below 9 the whole region is a smudge; under 11 nearby pins are bundled
+  // (see renderMap). The zoom buttons are added by hand so their titles can be
+  // translated.
+  leafletMap = L.map('map', { zoomControl: false, minZoom: 9,
+    zoomAnimation: !calm(), fadeAnimation: !calm(), markerZoomAnimation: !calm() }).setView(centre(), 12);
+  L.control.zoom({ zoomInTitle: t('map_zoom_in', 'Zoom in'), zoomOutTitle: t('map_zoom_out', 'Zoom out') }).addTo(leafletMap);
+  // A named landmark rather than an unnamed focusable box.
+  leafletMap.getContainer().setAttribute('role', 'region');
   // Tab reaches every marker, including ones outside the visible map. Leaflet's
   // own focus pan is animated and stops with a divIcon half over the edge, so
   // it's off, and this brings the whole marker in, with a margin, at once.
@@ -3997,6 +4152,75 @@ function initMap(){
   });
   leafletMap.addControl(new ClearControl());
 
+  // What the marks mean. Filled in by syncMapKey(), since it depends on the
+  // city's providers. Open where there's room; one line on a phone.
+  const KeyControl = L.Control.extend({
+    options: { position: 'bottomleft' },
+    onAdd(){
+      const el = L.DomUtil.create('details', 'map-key');
+      el.open = !phoneLayout();
+      L.DomEvent.disableClickPropagation(el);
+      L.DomEvent.disableScrollPropagation(el);
+      mapKeyEl = el;
+      return el;
+    },
+  });
+  leafletMap.addControl(new KeyControl());
+
+  // Phones: what a tap selected is shown below the map and the filters, so a
+  // pill on the map says what it was and takes you there.
+  const box = leafletMap.getContainer();
+  // In the page, not the map: the map is filtered, which would pin a fixed
+  // element to it rather than to the screen.
+  resultPillEl = L.DomUtil.create('button', 'map-pill', document.body);
+  resultPillEl.type = 'button';
+  resultPillEl.hidden = true;
+  L.DomEvent.disableClickPropagation(resultPillEl);
+  L.DomEvent.on(resultPillEl, 'click', () => {
+    const side = document.getElementById('sidebar');
+    side.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+    resultPillEl.hidden = true;
+    focusResult(true);
+  });
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(entries => {
+      panelInView = entries.some(e => e.isIntersecting);
+      syncResultPill();
+    }, { threshold: 0.4 }).observe(document.getElementById('panelHeader'));
+  }
+
+  // Phones: the map sits in a page that scrolls, so one finger scrolls the
+  // page and two move the map (Leaflet's pinch pans as it zooms). With
+  // dragging off, Leaflet lets the browser have one-finger pans.
+  const narrowTouch = window.matchMedia
+    && matchMedia('(pointer: coarse) and (max-width: 760px), (pointer: coarse) and (max-height: 430px) and (max-width: 900px)');
+  const syncGestures = () => {
+    if (narrowTouch && narrowTouch.matches) leafletMap.dragging.disable();
+    else leafletMap.dragging.enable();
+  };
+  syncGestures();
+  if (narrowTouch && narrowTouch.addEventListener) narrowTouch.addEventListener('change', syncGestures);
+  const hint = L.DomUtil.create('div', 'map-hint', box);
+  hint.setAttribute('aria-hidden', 'true');
+  let hintTimer = null, touchFrom = null, hinted = false;
+  box.addEventListener('touchstart', e => {
+    touchFrom = e.touches.length === 1 && !leafletMap.dragging.enabled() ? [e.touches[0].clientX, e.touches[0].clientY] : null;
+  }, { passive: true });
+  box.addEventListener('touchmove', e => {
+    if (!touchFrom || e.touches.length !== 1) { touchFrom = null; return; }
+    const dx = e.touches[0].clientX - touchFrom[0], dy = e.touches[0].clientY - touchFrom[1];
+    if (Math.hypot(dx, dy) < 14) return;
+    touchFrom = null;
+    // A sideways swipe can only be meant for the map; an up-and-down one is
+    // usually the page, so that only gets the hint the first time.
+    if (Math.abs(dy) >= Math.abs(dx) && hinted) return;
+    hinted = true;
+    hint.textContent = t('map_two_fingers', 'Use two fingers to move the map');
+    hint.classList.add('on');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => hint.classList.remove('on'), 1500);
+  }, { passive: true });
+
   // Crossing AREA_SPLIT_ZOOM changes which areas are roundels and which are
   // per-building dots. Compare the set first: a zoom that doesn't change it
   // shouldn't pay for rebuilding every marker on the map.
@@ -4005,6 +4229,9 @@ function initMap(){
     if (now !== lastSplitSignature) {
       lastSplitSignature = now;
       renderMap();
+    } else {
+      spreadRoundels();
+      syncMapKey();
     }
   });
 
@@ -4015,7 +4242,171 @@ function initMap(){
   if (tabsEl) document.documentElement.style.setProperty('--tabs-h', tabsEl.offsetHeight + 'px');
 }
 
-// The selected campus gets the pulsing marker; the rest stay as small
+// Words on the map that JS writes: its name, the zoom buttons and the key.
+// Re-applied on every draw, so a language switch reaches them too.
+function syncMapChrome(){
+  const box = leafletMap.getContainer();
+  box.setAttribute('aria-label', t('map_label', 'Map of listings'));
+  [['.leaflet-control-zoom-in', t('map_zoom_in', 'Zoom in')], ['.leaflet-control-zoom-out', t('map_zoom_out', 'Zoom out')]]
+    .forEach(([sel, words]) => { const a = box.querySelector(sel); if (a) { a.title = words; a.setAttribute('aria-label', words); } });
+  syncMapKey();
+}
+function syncMapKey(){
+  if (!mapKeyEl || !currentData) return;
+  // The real marker classes, shrunk, so the key always looks like the map.
+  const mark = (cls, style, text = '') => `<span class="mk" aria-hidden="true"><span class="${cls}" style="${style}">${text}</span></span>`;
+  const rows = [];
+  if (mapBundled) {
+    rows.push([mark('map-bundle', 'width:18px;height:18px;font-size:9px', '9'), t('key_bundle', 'several close together: zoom in')]);
+  } else if (activeAreaProviders().length) {
+    const fill = groupColor(areaGroups[0]);
+    rows.push([mark('area-roundel', `width:19px;height:19px;background:${fill};color:var(--pin-ring);font-size:9px;font-weight:700`, '4'),
+               t('key_area', '{p} area, with how many are free').replace('{p}', areaProviderName() || '')]);
+    rows.push([mark('area-roundel empty', 'width:12px;height:12px;background:var(--empty);color:var(--ink);font-size:9px', '×'),
+               t('key_empty', 'nothing free there right now')]);
+  }
+  if (!mapBundled) {
+    [...activeProviders].filter(p => !isAreaProvider(p) && (providerInfo[p] || {}).count).forEach(p => {
+      rows.push([mark('bf-pin', `width:12px;height:12px;background:${providerColor(p)}`),
+                 t('key_pin', '{p}: one listing').replace('{p}', (providerInfo[p] || {}).chip || p)]);
+    });
+  }
+  rows.push([mark('kth-pulse', 'width:12px;height:12px;animation:none'), t('key_campus', '{s}, your campus').replace('{s}', esc(selectedSchool))]);
+  if (Object.keys(schools()).length > 1) rows.push([mark('school-pin', ''), t('key_school', 'another campus')]);
+  if (groceryLayer && leafletMap.hasLayer(groceryLayer)) {
+    rows.push([mark('school-pin', 'background:var(--ochre);border:none;width:7px;height:7px;opacity:1'), t('key_shop', 'food shop')]);
+  }
+  const html = `<summary>${t('key_title', 'What the marks mean')}</summary><ul>${rows.map(([m, words]) => `<li>${m}<span>${words}</span></li>`).join('')}</ul>`;
+  if (mapKeyEl.innerHTML !== html) mapKeyEl.innerHTML = html;
+}
+
+// Where focus goes after a key press opened something on the map and the
+// marker it was on is gone: the heading of what opened.
+function focusResult(scrolled){
+  const h = document.getElementById('panelTitle');
+  if (!h || sidebarOff || currentTab !== 'listings') { leafletMap.getContainer().focus({ preventScroll: true }); return; }
+  h.tabIndex = -1;
+  h.focus({ preventScroll: !!scrolled || !phoneLayout() });
+}
+
+// Phones: the pill on the map that leads down to what a tap selected. Shown
+// while there's a selection and its panel is off screen.
+function syncResultPill(){
+  const pill = resultPillEl;
+  if (!pill) return;
+  const picked = selectedListingId && currentData && currentData.listings.find(l => l.id === selectedListingId);
+  const show = phoneLayout() && !campusMode && !panelInView && currentTab === 'listings' && !!(picked || selectedArea);
+  if (!show) { pill.hidden = true; return; }
+  let words;
+  if (picked) words = t('pill_listing', 'See this listing');
+  else {
+    const n = listingsInArea(selectedArea).length;
+    words = (n === 0 ? t('pill_area_none', '{a}: nothing free right now')
+           : n === 1 ? t('pill_area_one', '1 listing in {a}') : t('pill_area', '{n} listings in {a}'))
+      .replace('{n}', n).replace('{a}', selectedArea);
+  }
+  pill.innerHTML = `<span>${esc(words)}</span><b aria-hidden="true">↓</b>`;
+  pill.hidden = false;
+}
+
+// Enter or Space on a focused marker does what a click does. Leaflet's own
+// Enter only opens pop-ups, and these markers work by click handlers.
+function pressable(marker){
+  marker.on('keydown', e => {
+    const k = e.originalEvent.key;
+    if (k !== 'Enter' && k !== ' ') return;
+    e.originalEvent.preventDefault();
+    const el = marker.getElement();
+    const bundle = marker.nastet && marker.nastet.kind === 'bundle';
+    marker.fire('click');
+    // A bundle is gone once the zoom lands, so focus stays on the map.
+    if (bundle) { leafletMap.getContainer().focus({ preventScroll: true }); return; }
+    // Selecting can redraw the map and take the focused marker with it.
+    setTimeout(() => { if (!el || !el.isConnected) focusResult(false); }, 0);
+  });
+}
+
+// The selected pin keeps a ring, sits a little larger and on top. Driven from
+// the selection rather than the click, so a redraw (a slider tick) keeps it.
+const SELECTED_Z = 900;
+function markSelected(){
+  let hit = null;
+  markers.forEach(m => {
+    const s = m.nastet;
+    if (!s || s.kind === 'campus') return;
+    const on = selectedListingId ? !!(s.ids && s.ids.has(selectedListingId))
+      : !!(selectedArea && s.kind === 'area' && s.area === selectedArea);
+    const dot = m.getElement() && m.getElement().firstElementChild;
+    if (dot) dot.classList.toggle('pin-selected', on);
+    if (on !== !!s.sel) { s.sel = on; m.setZIndexOffset(on ? SELECTED_Z : (s.z || 0)); }
+    if (on && !hit) hit = m;
+  });
+  return hit;
+}
+
+// Roundels near enough to cover each other (two areas a block apart, or one
+// on the campus) are nudged apart on screen until they just touch, so neither
+// hides the other. In pixels, so it's redone at every zoom; the nudge is
+// capped, and up close, where they don't touch, there's none.
+const SPREAD_MAX = 26;
+function spreadRoundels(){
+  const items = [], fixed = [];
+  markers.forEach(m => {
+    const s = m.nastet;
+    if (!s) return;
+    const p = leafletMap.latLngToLayerPoint(m.getLatLng());
+    // The campus dot, and its name to the right of it.
+    if (s.kind === 'campus') fixed.push({ p, r: 9 }, { p: p.add([26, 0]), r: 13 });
+    else if (s.kind === 'area' || s.kind === 'bundle') items.push({ m, s, p, r: s.size / 2, dx: 0, dy: 0 });
+  });
+  const push = (a, b, share) => {
+    let vx = (a.p.x + a.dx) - (b.p.x + (b.dx || 0)), vy = (a.p.y + a.dy) - (b.p.y + (b.dy || 0));
+    let d = Math.hypot(vx, vy);
+    const need = a.r + b.r + 2;
+    if (d >= need) return false;
+    if (d < 0.01) { vx = 1; vy = 0; d = 1; }
+    const k = (need - d) / d;
+    a.dx += vx * k * share; a.dy += vy * k * share;
+    if (share < 1) { b.dx -= vx * k * (1 - share); b.dy -= vy * k * (1 - share); }
+    return true;
+  };
+  for (let pass = 0; pass < 8; pass++) {
+    let moved = false;
+    items.forEach((a, i) => {
+      for (let j = i + 1; j < items.length; j++) moved = push(a, items[j], 0.5) || moved;
+      fixed.forEach(f => { moved = push(a, f, 1) || moved; });
+      const len = Math.hypot(a.dx, a.dy);
+      if (len > SPREAD_MAX) { a.dx *= SPREAD_MAX / len; a.dy *= SPREAD_MAX / len; }
+    });
+    if (!moved) break;
+  }
+  items.forEach(({ m, s, dx, dy }) => {
+    const el = m.getElement();
+    if (!el) return;
+    // Leaflet centres a divIcon with a margin of half its size, rounded.
+    const half = Math.round(s.size / 2);
+    el.style.marginLeft = (dx - half) + 'px';
+    el.style.marginTop = (dy - half) + 'px';
+    s.nudge = [dx, dy];
+  });
+}
+
+// Escape lets go of the selection (and a hover card), unless a dialog or the
+// campus map is up: those take Escape first.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !leafletMap) return;
+  const card = document.getElementById('hoverCard');
+  if (card && !card.hidden) hideHoverCard(0);
+  if (campusMode || !currentData || !(selectedArea || selectedListingId)) return;
+  const el = e.target;
+  if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+  if (['compareModal', 'legalOverlay', 'cityPicker'].some(id => { const d = document.getElementById(id); return d && !d.hidden; })) return;
+  const fromMap = !!(el && el.closest && el.closest('#map'));
+  clearSelection();
+  if (fromMap && (!document.activeElement || document.activeElement === document.body)) leafletMap.getContainer().focus({ preventScroll: true });
+});
+
+// The selected campus gets the pulsing marker, named; the rest stay as small
 // reference pins. Redrawn on every render so switching campus moves it.
 function renderSchools(){
   const pulse = L.divIcon({ className:'', html:'<div class="kth-pulse"></div>', iconSize:[16,16] });
@@ -4024,11 +4415,17 @@ function renderSchools(){
     const isCentre = id === selectedSchool;
     const marker = L.marker(school.coords, {
       icon: isCentre ? pulse : pin,
-      zIndexOffset: isCentre ? 500 : 0,
+      // Under the pins: the campus is the reference, the pins are the news.
+      zIndexOffset: isCentre ? -100 : 0,
       interactive: !isCentre,
     }).addTo(leafletMap);
-    marker.bindTooltip(isCentre ? school.name : `${school.name}: click to centre here`,
-                       { direction:'top', opacity: isCentre ? 1 : 0.85 });
+    if (isCentre) {
+      marker.bindTooltip(esc(id), { permanent: true, direction: 'right', offset: [7, 0], className: 'campus-label', interactive: false });
+      marker.nastet = { kind: 'campus' };
+    } else {
+      marker.bindTooltip(`${esc(school.name)}: ${t('school_tip', 'click to centre here')}`, { direction:'top', opacity: 0.85 });
+      pressable(marker);
+    }
     nameMarker(marker, school.name);
     if (!isCentre) marker.on('click', () => setSchool(id));
     markers.push(marker);
@@ -4070,6 +4467,7 @@ let lastSplitSignature = '';
 const GROCERY_MIN_ZOOM = 14;
 
 function buildGroceryLayer(){
+  if (!leafletMap) return;
   if (groceryLayer) { leafletMap.removeLayer(groceryLayer); groceryLayer = null; }
   const stores = (currentData && currentData.groceries) || [];
   if (!stores.length) { syncGroceryToggle(0); return; }
@@ -4081,7 +4479,7 @@ function buildGroceryLayer(){
       fillOpacity: 0.85,
       interactive: true,
       renderer: groceryRenderer,
-    }).bindTooltip(`${s.name} · grocery`, { direction:'top', opacity:0.9 })
+    }).bindTooltip(() => `${esc(s.name)} · ${t('shop_tip', 'food shop')}`, { direction:'top', opacity:0.9 })
   ));
   syncGroceryToggle(stores.length);
   syncGroceryLayer();
@@ -4096,7 +4494,7 @@ function restyleGroceries(){
 }
 
 function syncGroceryLayer(){
-  if (!groceryLayer) return;
+  if (!groceryLayer || !leafletMap) return;
   const wanted = showGroceries && leafletMap.getZoom() >= GROCERY_MIN_ZOOM;
   const on = leafletMap.hasLayer(groceryLayer);
   if (wanted && !on) groceryLayer.addTo(leafletMap);
@@ -4164,6 +4562,8 @@ function areaSplits(name){
 // free.
 function splitSignature(){
   if (!currentData || !currentData.areas) return '';
+  // Bundled, the cells change with every zoom step.
+  if (leafletMap.getZoom() <= BUNDLE_MAX_ZOOM) return `bundled@${leafletMap.getZoom()}`;
   return Object.keys(currentData.areas).filter(areaSplits).sort().join('|');
 }
 
@@ -4173,8 +4573,16 @@ function splitSignature(){
 // native browser tooltip on top of Leaflet's own.
 function nameMarker(marker, label){
   const el = marker.getElement && marker.getElement();
-  if (el) el.setAttribute('aria-label', label);
+  if (!el) return;
+  // A marker kept out of the tab order (one per flat, which the list already
+  // carries) is kept out of the accessibility tree too, rather than left as an
+  // unnamed shape.
+  if (marker.options.keyboard === false) el.setAttribute('aria-hidden', 'true');
+  else el.setAttribute('aria-label', label);
 }
+
+// "1 ledig", "2 lediga": the Swedish word agrees with the number.
+const freeWord = n => n === 1 ? t('n_available_one', 'available') : t('n_available', 'available');
 
 // Which markers were on the map after the last draw, so only the ones that
 // weren't there before grow in — a slider tick redraws everything, and a map
@@ -4190,7 +4598,52 @@ function dressMarker(marker, key, rows, keys){
   if (!prevPinKeys.has(key)) dot.classList.add('pin-in');
 }
 
+// Zoomed out this far, a pin per listing is one smudge: nearby ones are
+// bundled into a count, and a press zooms in to them.
+const BUNDLE_MAX_ZOOM = 10;
+const BUNDLE_CELL = 56;
+let mapBundled = false;
+function drawBundles(pinKeys){
+  const things = [];
+  if (activeAreaProviders().length) {
+    const visible = new Set(visibleAreaNames());
+    Object.entries(currentData.areas).forEach(([name, area]) => {
+      if (!area.coords || !visible.has(name)) return;
+      const rows = listingsInArea(name);
+      if (rows.length) things.push({ at: area.coords, rows });
+    });
+  }
+  visiblePinListings().forEach(l => { if (l.coords) things.push({ at: l.coords, rows: [l] }); });
+  const z = leafletMap.getZoom(), cells = new Map();
+  things.forEach(({ at, rows }) => {
+    const p = leafletMap.project(at, z);
+    const key = `${Math.floor(p.x / BUNDLE_CELL)}:${Math.floor(p.y / BUNDLE_CELL)}`;
+    if (!cells.has(key)) cells.set(key, { pts: [], rows: [] });
+    cells.get(key).pts.push(at);
+    cells.get(key).rows.push(...rows);
+  });
+  cells.forEach(({ pts, rows }, key) => {
+    const n = rows.length;
+    const at = [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length];
+    const size = Math.round(20 + Math.min(n, 40) * 0.4);
+    const icon = L.divIcon({ className: '', html: `<div class="map-bundle" style="width:${size}px;height:${size}px">${n}</div>`, iconSize: [size, size] });
+    const marker = L.marker(at, { icon }).addTo(leafletMap);
+    const words = `${(n === 1 ? t('bundle_one', '1 listing here') : t('bundle_n', '{n} listings here')).replace('{n}', num(n))}. ${t('bundle_zoom', 'Click to zoom in.')}`;
+    nameMarker(marker, words);
+    marker.bindTooltip(esc(words), { direction: 'top' });
+    marker.on('click', () => {
+      if (pts.length > 1) flyMapBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 13, duration: 0.6 });
+      else flyMap(pts[0], 13, { duration: 0.6 });
+    });
+    pressable(marker);
+    marker.nastet = { kind: 'bundle', size, ids: new Set(rows.map(r => r.id)), z: 0 };
+    dressMarker(marker, `c:${key}:${n}`, rows, pinKeys);
+    markers.push(marker);
+  });
+}
+
 function renderMap(){
+  if (!leafletMap || !currentData) return;
   hideHoverCard(0);
   pinLinks = []; pulsing = null;
   const pinKeys = new Set();
@@ -4198,8 +4651,10 @@ function renderMap(){
   markers.forEach(m => leafletMap.removeLayer(m));
   markers = [];
   renderSchools();
+  mapBundled = leafletMap.getZoom() <= BUNDLE_MAX_ZOOM;
 
-  if (activeAreaProviders().length) {
+  if (mapBundled) drawBundles(pinKeys);
+  else if (activeAreaProviders().length) {
     const visible = new Set(visibleAreaNames());
     Object.entries(currentData.areas).forEach(([name, area]) => {
       if (!area.coords) return;
@@ -4233,14 +4688,15 @@ function renderMap(){
             iconSize: [size, size],
           });
           const marker = L.marker(at, { icon, zIndexOffset: 200 }).addTo(leafletMap);
-          nameMarker(marker, `${address}: ${rows.length} ${t('n_available', 'available')}`);
-          const line = l => [l.type, l.size_sqm ? l.size_sqm + ' m²' : null,
-                             l.rent_sek ? num(l.rent_sek) + ' kr' : null,
-                             l.queue_days != null ? num(l.queue_days) + ' d' : null]
-                            .filter(Boolean).join(' · ');
+          marker.nastet = { kind: 'dot', ids: new Set(rows.map(r => r.id)), z: 200 };
+          nameMarker(marker, `${address}: ${rows.length} ${freeWord(rows.length)}`);
+          const line = l => [l.type, l.size_sqm ? l.size_sqm + '\u00A0m²' : null,
+                             l.rent_sek ? num(l.rent_sek) + '\u00A0kr' : null,
+                             l.queue_days != null ? num(l.queue_days) + '\u00A0d' : null]
+                            .filter(Boolean).map(esc).join(' · ');
           const shown = rows.slice(0, 4).map(line);
-          if (rows.length > shown.length) shown.push(`+${rows.length - shown.length} more`);
-          bindTip(marker, `<b>${address}</b><br>${shown.join('<br>')}`, { direction:'top' }, true);
+          if (rows.length > shown.length) shown.push(`+${rows.length - shown.length} ${t('more', 'more')}`);
+          bindTip(marker, `<b>${esc(address)}</b><br>${shown.join('<br>')}`, { direction:'top' }, true);
           // Only unambiguous when the building holds one listing; otherwise the
           // sidebar is already showing them all and a click would have to pick.
           // Selects rather than opening the site directly — same reasoning as
@@ -4250,6 +4706,7 @@ function renderMap(){
             else selectListing(rows[0].id);
           });
           attachHoverCard(marker, rows);
+          pressable(marker);
           dressMarker(marker, `b:${name}:${address}`, rows, pinKeys);
           markers.push(marker);
         });
@@ -4262,24 +4719,27 @@ function renderMap(){
       if (isEmpty && searchQuery.trim()) return;
       const dc = difficultyMode ? diffColor(name) : undefined;
       const color = difficultyMode ? (dc || 'var(--empty)') : isEmpty ? 'var(--empty)' : groupColor(area.group);
-      const size = isEmpty ? 16 : 14 + Math.min(count, 6) * 3;
+      // An empty area is smaller and fainter: there, but not news.
+      const size = isEmpty ? 13 : 14 + Math.min(count, 6) * 3;
 
       const icon = L.divIcon({
         className:'',
-        html:`<div class="area-roundel" style="width:${size}px;height:${size}px;background:${isVisible?color:'var(--rule)'};color:${isEmpty?'var(--ink)':'var(--pin-ring)'};font-size:${isEmpty?11:10}px;font-weight:700;opacity:${isVisible?1:0.35}">${isEmpty ? '×' : count}</div>`,
+        html:`<div class="area-roundel${isEmpty ? ' empty' : ''}" style="width:${size}px;height:${size}px;background:${isVisible?color:'var(--rule)'};color:${isEmpty?'var(--ink)':'var(--pin-ring)'};font-size:${isEmpty?9:10}px;font-weight:700;opacity:${isVisible ? (isEmpty ? 0.6 : 1) : 0.35}">${isEmpty ? '×' : count}</div>`,
         iconSize:[size,size],
       });
       const marker = L.marker(area.coords, { icon }).addTo(leafletMap);
-      nameMarker(marker, count > 0 ? `${name}: ${count} ${t('n_available', 'available')}`
+      marker.nastet = { kind: 'area', area: name, size, ids: new Set(inArea.map(r => r.id)), z: 0 };
+      nameMarker(marker, count > 0 ? `${name}: ${count} ${freeWord(count)}`
                                    : `${name}: ${t('none_available', 'none available')}`);
       marker.on('click', () => selectArea(name));
+      pressable(marker);
       const diffNote = difficultyMode && historyData && historyData.areas[name] && historyData.areas[name].n >= 3
-        ? ` · ${t('df_tip', 'typically')} ${num(historyData.areas[name].median)} ${t('days_word', 'days')}` : '';
+        ? ` · ${t('df_tip', 'typically')} ${num(historyData.areas[name].median)}\u00A0${t('days_word', 'days')}` : '';
       if (count > 0) {
-        bindTip(marker, `${name} · ${count} available${diffNote}`, { direction:'top' }, true);
+        bindTip(marker, `${esc(name)} · ${count}\u00A0${freeWord(count)}${diffNote}`, { direction:'top' }, true);
       } else {
-        marker.bindTooltip(`${name} · ${filtersActive() ? 'none match your filters' : 'none available'}`,
-                           { direction:'top', opacity:0.7 });
+        marker.bindTooltip(`${esc(name)} · ${filtersActive() ? t('none_match', 'none match your filters') : t('none_available', 'none available')}`,
+                           { direction:'top', opacity:0.9 });
       }
       // After the tooltip is bound, so the card can replace it.
       if (count > 0) attachHoverCard(marker, inArea, name);
@@ -4289,12 +4749,16 @@ function renderMap(){
   }
 
   // Pin-based providers: one marker per listing, each at its own coordinates.
-  visiblePinListings().forEach(l => {
+  if (!mapBundled) visiblePinListings().forEach(l => {
     if (!l.coords) return;
     const icon = L.divIcon({ className:'', html:`<div class="bf-pin" style="background:${providerColor(l.provider)}"></div>`, iconSize:[13,13] });
-    const marker = L.marker(l.coords, { icon }).addTo(leafletMap);
+    // Out of the tab order: there are a hundred of them, and the list already
+    // has each one. The area roundels stay tabbable.
+    const marker = L.marker(l.coords, { icon, keyboard: false }).addTo(leafletMap);
+    marker.nastet = { kind: 'pin', ids: new Set([l.id]), z: 0 };
     nameMarker(marker, `${l.address || l.area}${l.rent_sek ? ', ' + num(l.rent_sek) + ' kr' : ''}`);
-    bindTip(marker, `${l.address || l.area} · ${l.rent_sek ? l.rent_sek + ' kr' : ''} (${l.landlord || (providerInfo[l.provider] || {}).abbr || l.provider})`, { direction:'top' }, true);
+    const who = l.landlord || (providerInfo[l.provider] || {}).abbr || l.provider;
+    bindTip(marker, esc([l.address || l.area, l.rent_sek ? num(l.rent_sek) + '\u00A0kr' : null].filter(Boolean).join(' · ') + (who ? ` (${who})` : '')), { direction:'top' }, true);
     // Selects the listing instead of leaving the page immediately — a pin
     // gives no preview otherwise, unlike an SSSB area roundel which always
     // opens into the sidebar list first. The card shown is the same row every
@@ -4319,6 +4783,9 @@ function renderMap(){
     markers.push(marker);
   });
   prevPinKeys = pinKeys;
+  markSelected();
+  spreadRoundels();
+  syncMapChrome();
 }
 
 function selectArea(name){
@@ -4329,8 +4796,8 @@ function selectArea(name){
   document.getElementById('browseAllBtn').classList.remove('active');
   switchTab('listings');
   const area = currentData.areas[name];
-  if (routeLine) leafletMap.removeLayer(routeLine);
-  if (area && area.coords) {
+  if (routeLine && leafletMap) leafletMap.removeLayer(routeLine);
+  if (leafletMap && area && area.coords) {
     // Coloured via CSS (.route-line.route-<group>) rather than Leaflet's
     // `color`, which becomes an SVG stroke attribute and so can't read a token.
     routeLine = L.polyline([area.coords, centre()], {
@@ -4345,11 +4812,11 @@ function selectArea(name){
     const now = leafletMap.getZoom();
     if (areaSplits(name) && spots.length > 1) {
       const fit = leafletMap.getBoundsZoom(L.latLngBounds(spots).pad(0.15));
-      leafletMap.flyToBounds(spots, { padding: [70, 70], maxZoom: Math.max(Math.min(fit, 17), now), duration: 0.6 });
+      flyMapBounds(spots, { padding: [70, 70], maxZoom: Math.max(Math.min(fit, 17), now), duration: 0.6 });
     } else if (spots.length === 1) {
-      leafletMap.flyTo(spots[0], Math.max(now, 16), { duration: 0.6 });
+      flyMap(spots[0], Math.max(now, 16), { duration: 0.6 });
     } else {
-      leafletMap.flyTo(area.coords, Math.max(now, 13), { duration:0.6 });
+      flyMap(area.coords, Math.max(now, 13), { duration:0.6 });
     }
   }
   // Same reason as clearSelection(): this can dissolve the area's roundel. It
@@ -4357,16 +4824,26 @@ function selectArea(name){
   // fire if the map were already at that zoom.
   renderMap();
   renderSidebar();
+  startAtTop();
+}
+
+// A new selection (or none) starts the list at its top, wherever the last one
+// had been scrolled to; on a phone the pill on the map leads down to it.
+function startAtTop(){
+  const side = document.getElementById('sidebar');
+  if (side) side.scrollTop = 0;
+  syncResultPill();
 }
 
 function clearSelection(){
   selectedArea = null;
   selectedListingId = null;
-  if (routeLine) { leafletMap.removeLayer(routeLine); routeLine = null; }
+  if (routeLine && leafletMap) { leafletMap.removeLayer(routeLine); routeLine = null; }
   // Selection decides whether a spread-out area is drawn as one roundel or as
   // per-building dots, so dropping it has to redraw the map — not just the list.
   renderMap();
   renderSidebar();
+  startAtTop();
 }
 
 // A pin (private-provider marker) or a single-listing building dot, clicked.
@@ -4386,17 +4863,26 @@ function selectListing(id){
   browseAll = false;
   document.getElementById('browseAllBtn').classList.remove('active');
   switchTab('listings');
-  if (routeLine) { leafletMap.removeLayer(routeLine); routeLine = null; }
+  if (routeLine && leafletMap) { leafletMap.removeLayer(routeLine); routeLine = null; }
   // Which dots the map draws normally doesn't depend on selection — but the
   // search does narrow it, so dropping a query has to put the hidden markers
   // back. Without this the map stayed filtered by a search no longer running.
   if (hadQuery) renderMap();
   renderSidebar();
+  startAtTop();
+  if (!leafletMap) return;
+  // Ring it on the map, and bring it into view if it's off the edge.
+  const hit = markSelected();
+  const l = currentData.listings.find(x => x.id === id);
+  const at = hit ? hit.getLatLng() : l && l.coords && L.latLng(l.coords);
+  if (at) leafletMap.panInside(at, { padding: [60, 60], animate: !calm() });
 }
 
 function clearListingSelection(){
   selectedListingId = null;
   renderSidebar();
+  if (leafletMap) markSelected();
+  startAtTop();
 }
 
 // Driven from renderSidebar() rather than from each of the five call sites that
@@ -4433,7 +4919,7 @@ function selectionFromUrl(){
   const l = id && currentData.listings.find(x => x.id === id);
   if (l) {
     selectListing(l.id);
-    if (l.coords) leafletMap.flyTo(l.coords, Math.max(leafletMap.getZoom(), 15), { duration: 0.6 });
+    if (l.coords && leafletMap) flyMap(l.coords, Math.max(leafletMap.getZoom(), 15), { duration: 0.6 });
     return;
   }
   const area = p.get('area');
@@ -5919,6 +6405,8 @@ function showHoverCard(marker, rows, heading){
   card.hidden = false;
   const map = document.getElementById('map').getBoundingClientRect();
   const p = leafletMap.latLngToContainerPoint(marker.getLatLng());
+  const nudge = marker.nastet && marker.nastet.nudge;
+  if (nudge) { p.x += nudge[0]; p.y += nudge[1]; }
   const w = card.offsetWidth, h = card.offsetHeight;
   // Beside the marker, flipped to whichever side has room, kept inside the map.
   let x = p.x + 16, y = p.y - h / 2;
@@ -5945,8 +6433,7 @@ function bindTip(marker, html, opts, cardInstead){
 
 // ── Map and list point at each other ─────────────────────────────────────
 // Every marker that stands for listings registers them here as it is drawn.
-// Hovering a card rings its marker; resting on a marker scrolls the list to
-// its first card and tints all of them.
+// Hovering a card rings its marker; resting on a marker tints its cards.
 let pinLinks = [];
 let pulsing = null;
 function pulsePin(id){
@@ -5954,7 +6441,8 @@ function pulsePin(id){
   if (pulsing && pulsing !== hit) {
     const el = pulsing.marker.getElement();
     if (el && el.firstElementChild) el.firstElementChild.classList.remove('pin-pulse');
-    pulsing.marker.setZIndexOffset(pulsing.z);
+    const s = pulsing.marker.nastet;
+    pulsing.marker.setZIndexOffset(s && s.sel ? SELECTED_Z : pulsing.z);
     pulsing = null;
   }
   if (!hit || pulsing === hit) return;
@@ -5983,7 +6471,9 @@ function attachHoverCard(marker, rows, heading){
   pinLinks.push({ marker, ids });
   if (canHover) {
     // The tooltip was never bound for these (see bindTip).
-    marker.on('mouseover', () => { clearTimeout(hoverTimer); hoverTimer = setTimeout(() => { showHoverCard(marker, rows, heading); linkRows(ids, true); }, 150); });
+    // Tint and ring only: moving the mouse across the map must not scroll the
+    // list out from under you. A click (or a key) is what moves it.
+    marker.on('mouseover', () => { clearTimeout(hoverTimer); hoverTimer = setTimeout(() => { showHoverCard(marker, rows, heading); linkRows(ids, false); }, 150); });
     marker.on('mouseout', () => { hideHoverCard(); linkRows(null); });
     // A click opens the area or listing in the sidebar; the card has done its job.
     marker.on('click', () => hideHoverCard(0));
@@ -6013,7 +6503,7 @@ let isoSeq = 0;
 async function syncIsochrones(){
   const seq = ++isoSeq;
   const wrap = document.getElementById('isoToggleWrap');
-  const has = commuteMode === 'bike' && !!(currentData && currentData.isochrones && currentData.isochrones[selectedSchool]);
+  const has = !!leafletMap && commuteMode === 'bike' && !!(currentData && currentData.isochrones && currentData.isochrones[selectedSchool]);
   if (wrap) wrap.hidden = !has;
   if (isoLayer) { leafletMap.removeLayer(isoLayer); isoLayer = null; }
   if (!showIso || !has) return;
@@ -6047,7 +6537,7 @@ function campusFile(){
 }
 function syncCampusButton(){
   const btn = document.getElementById('campusBtn');
-  if (btn) btn.hidden = !campusFile();
+  if (btn) btn.hidden = !campusFile() || !leafletMap;
   if (campusMode && campusFor !== selectedSchool) exitCampus();
 }
 async function openCampus(){
@@ -6294,7 +6784,7 @@ let campusHits = [], campusSel = 0;
 function goCampusHit(h){
   if (!h) return;
   if (h.kind === 'building') { focusBuilding(h.i, h.room, h.note); return; }
-  leafletMap.flyTo(h.at, 19, { duration: 0.5 });
+  flyMap(h.at, 19, { duration: 0.5 });
   const what = h.kind === 'room' ? `${t('cm_room', 'Room')} <b>${esc(h.label)}</b>` : `<b>${esc(h.label || POI_LABEL()[h.poiKind] || h.poiKind)}</b> · ${esc(POI_LABEL()[h.poiKind] || '')}`;
   L.popup().setLatLng(h.at).setContent(what).openOn(leafletMap);
 }
@@ -7112,12 +7602,20 @@ window.addEventListener('hashchange', () => {
     // Ids and area names belong to one city's payload.
     selectedArea = null;
     selectedListingId = null;
-    if (routeLine) { leafletMap.removeLayer(routeLine); routeLine = null; }
+    if (routeLine && leafletMap) { leafletMap.removeLayer(routeLine); routeLine = null; }
     loadData(false);
   }
 });
 
-initMap();
+// If the map library didn't arrive (blocked, or a dropped connection), the
+// list still works: say so where the map would be, and carry on without it.
+if (window.L) initMap();
+else {
+  const box = document.getElementById('map');
+  box.classList.add('map-off');
+  const en = 'The map couldn’t load. The list of listings still works.';
+  box.innerHTML = `<p data-i18n="map_off" data-i18n-en="${en}">${t('map_off', en)}</p>`;
+}
 
 // The city has to be settled before the first fetch, since it decides *which*
 // payload to ask for. With one city there is nothing to choose, so the picker
