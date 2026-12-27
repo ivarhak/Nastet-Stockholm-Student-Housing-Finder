@@ -1359,15 +1359,15 @@
  },
  "2026-12-27": {
   "Bostadsförmedlingen": {
-   "available": 106,
+   "available": 89,
    "median_leader_days": null,
-   "median_rent_sqm": 278.6,
+   "median_rent_sqm": 282.8,
    "new": 0
   },
   "Bostadsförmedlingen (ungdom)": {
-   "available": 32,
+   "available": 20,
    "median_leader_days": null,
-   "median_rent_sqm": 225.9,
+   "median_rent_sqm": 237.9,
    "new": 0
   },
   "SBS Student": {
@@ -1378,7 +1378,7 @@
   },
   "SSSB": {
    "available": 84,
-   "median_leader_days": 209.0,
+   "median_leader_days": 210.0,
    "median_rent_sqm": 271.9,
    "new": 0
   }
