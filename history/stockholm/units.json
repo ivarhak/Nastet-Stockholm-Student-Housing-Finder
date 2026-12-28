@@ -4131,6 +4131,8 @@
  ],
  "Bostadsförmedlingen:apt:202620229": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-17T23:20:18.745210+00:00",
    "id": "bf-311299"
   }
@@ -4663,6 +4665,10 @@
    "final_days": null,
    "first_seen": "2026-12-06T04:20:54.703215+00:00",
    "id": "bf-309895"
+  },
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311892"
   }
  ],
  "Bostadsförmedlingen:apt:202620426": [
@@ -4821,6 +4827,8 @@
  ],
  "Bostadsförmedlingen:apt:202620518": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-17T23:20:18.745210+00:00",
    "id": "bf-311203"
   }
@@ -5417,6 +5425,8 @@
  ],
  "Bostadsförmedlingen:apt:202621007": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-17T23:20:18.745210+00:00",
    "id": "bf-311298"
   }
@@ -5573,6 +5583,8 @@
  ],
  "Bostadsförmedlingen:apt:202621112": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311561"
   }
@@ -6307,6 +6319,8 @@
    "id": "bf-310422"
   },
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-18T23:19:42.424631+00:00",
    "id": "bf-311418"
   }
@@ -6369,6 +6383,10 @@
    "final_days": null,
    "first_seen": "2026-12-04T23:19:40.875754+00:00",
    "id": "bf-310294"
+  },
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311763"
   }
  ],
  "Bostadsförmedlingen:apt:202621556": [
@@ -6485,6 +6503,10 @@
    "final_days": null,
    "first_seen": "2026-12-07T23:19:06.513110+00:00",
    "id": "bf-310352"
+  },
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311803"
   }
  ],
  "Bostadsförmedlingen:apt:202621583": [
@@ -6661,6 +6683,10 @@
    "final_days": null,
    "first_seen": "2026-12-10T23:20:18.967083+00:00",
    "id": "bf-310698"
+  },
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311899"
   }
  ],
  "Bostadsförmedlingen:apt:202621689": [
@@ -7755,6 +7781,8 @@
  ],
  "Bostadsförmedlingen:apt:202622045": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-17T23:20:18.745210+00:00",
    "id": "bf-311254"
   }
@@ -7777,6 +7805,8 @@
  ],
  "Bostadsförmedlingen:apt:202622060": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-17T23:20:18.745210+00:00",
    "id": "bf-311294"
   }
@@ -7843,6 +7873,8 @@
  ],
  "Bostadsförmedlingen:apt:202622093": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-17T23:20:18.745210+00:00",
    "id": "bf-311245"
   }
@@ -7861,6 +7893,8 @@
  ],
  "Bostadsförmedlingen:apt:202622123": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-17T23:20:18.745210+00:00",
    "id": "bf-311268"
   }
@@ -7915,6 +7949,8 @@
  ],
  "Bostadsförmedlingen:apt:202622196": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311566"
   }
@@ -7935,6 +7971,8 @@
  ],
  "Bostadsförmedlingen:apt:202622199": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311568"
   }
@@ -7965,12 +8003,16 @@
  ],
  "Bostadsförmedlingen:apt:202622225": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311562"
   }
  ],
  "Bostadsförmedlingen:apt:202622226": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311565"
   }
@@ -7979,6 +8021,12 @@
   {
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311684"
+  }
+ ],
+ "Bostadsförmedlingen:apt:202622255": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311761"
   }
  ],
  "Bostadsförmedlingen:apt:202622266": [
@@ -8017,6 +8065,8 @@
  ],
  "Bostadsförmedlingen:apt:202622319": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311605"
   }
@@ -8037,38 +8087,80 @@
    "id": "bf-311517"
   }
  ],
+ "Bostadsförmedlingen:apt:202622347": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311787"
+  }
+ ],
+ "Bostadsförmedlingen:apt:202622349": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311804"
+  }
+ ],
  "Bostadsförmedlingen:apt:202622356": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311600"
   }
  ],
+ "Bostadsförmedlingen:apt:202622357": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311818"
+  }
+ ],
  "Bostadsförmedlingen:apt:202622358": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311595"
   }
  ],
+ "Bostadsförmedlingen:apt:202622359": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311857"
+  }
+ ],
+ "Bostadsförmedlingen:apt:202622360": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311862"
+  }
+ ],
  "Bostadsförmedlingen:apt:202622393": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311596"
   }
  ],
  "Bostadsförmedlingen:apt:202622401": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311598"
   }
  ],
  "Bostadsförmedlingen:apt:202622402": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311564"
   }
  ],
  "Bostadsförmedlingen:apt:202622403": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311563"
   }
@@ -8081,56 +8173,80 @@
    "id": "bf-311297"
   }
  ],
+ "Bostadsförmedlingen:apt:202622411": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311875"
+  }
+ ],
  "Bostadsförmedlingen:apt:202622416": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311593"
   }
  ],
  "Bostadsförmedlingen:apt:202622420": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311594"
   }
  ],
  "Bostadsförmedlingen:apt:202622425": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311604"
   }
  ],
  "Bostadsförmedlingen:apt:202622433": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311567"
   }
  ],
  "Bostadsförmedlingen:apt:202622451": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311599"
   }
  ],
  "Bostadsförmedlingen:apt:202622452": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311603"
   }
  ],
  "Bostadsförmedlingen:apt:202622453": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311602"
   }
  ],
  "Bostadsförmedlingen:apt:202622466": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311606"
   }
  ],
  "Bostadsförmedlingen:apt:202622468": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311601"
   }
@@ -8147,10 +8263,30 @@
    "id": "bf-311569"
   }
  ],
+ "Bostadsförmedlingen:apt:202622522": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311772"
+  }
+ ],
+ "Bostadsförmedlingen:apt:202622527": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311876"
+  }
+ ],
  "Bostadsförmedlingen:apt:202622534": [
   {
+   "closed_at": "2026-12-28T23:03:54.037954+00:00",
+   "final_days": null,
    "first_seen": "2026-12-22T23:20:29.981481+00:00",
    "id": "bf-311597"
+  }
+ ],
+ "Bostadsförmedlingen:apt:202622543": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311855"
   }
  ],
  "Bostadsförmedlingen:apt:202622559": [
@@ -8177,6 +8313,12 @@
    "id": "bf-311719"
   }
  ],
+ "Bostadsförmedlingen:apt:202622563": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311869"
+  }
+ ],
  "Bostadsförmedlingen:apt:202622564": [
   {
    "first_seen": "2026-12-23T23:19:23.185677+00:00",
@@ -8199,6 +8341,12 @@
   {
    "first_seen": "2026-12-23T23:19:23.185677+00:00",
    "id": "bf-311726"
+  }
+ ],
+ "Bostadsförmedlingen:apt:202622633": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311867"
   }
  ],
  "Bostadsförmedlingen:apt:202622651": [
@@ -8235,6 +8383,30 @@
   {
    "first_seen": "2026-12-23T23:19:23.185677+00:00",
    "id": "bf-311722"
+  }
+ ],
+ "Bostadsförmedlingen:apt:202622666": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311846"
+  }
+ ],
+ "Bostadsförmedlingen:apt:202622672": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311865"
+  }
+ ],
+ "Bostadsförmedlingen:apt:202622673": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311866"
+  }
+ ],
+ "Bostadsförmedlingen:apt:202622679": [
+  {
+   "first_seen": "2026-12-28T23:03:54.037954+00:00",
+   "id": "bf-311868"
   }
  ],
  "SBS Student:apt:Bromstensvägen 148 lgh 1003": [
