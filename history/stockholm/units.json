@@ -8499,6 +8499,12 @@
    "id": "sbs-26167"
   }
  ],
+ "SBS Student:apt:Nekvägen 39 lgh 1201": [
+  {
+   "first_seen": "2026-12-29T13:18:57.603037+00:00",
+   "id": "sbs-28203"
+  }
+ ],
  "SBS Student:apt:Nekvägen 41 lgh 1304": [
   {
    "first_seen": "2026-12-21T21:19:13.774409+00:00",
@@ -8537,6 +8543,12 @@
   {
    "first_seen": "2026-12-06T04:20:54.703215+00:00",
    "id": "sbs-27321"
+  }
+ ],
+ "SBS Student:apt:wp28204": [
+  {
+   "first_seen": "2026-12-29T13:18:57.603037+00:00",
+   "id": "sbs-28204"
   }
  ],
  "sssb-Apeln-Apelbergsgatan 54-1301": [
