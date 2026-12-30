@@ -1,1 +1,26 @@
-{}
+{
+ "sgs-V868gPQFxRwgK48ghmFCY4YC": {
+  "address": "Reutersgatan 3",
+  "area": "Olssons Park",
+  "class": "1room",
+  "deadline": "2027-01-01",
+  "first_seen": "2026-12-30T09:19:25.734917+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T09:19:25.734917+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T09:19:25.734917+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 6451,
+  "size": 25.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Reutersgatan 3#1102"
+ }
+}
