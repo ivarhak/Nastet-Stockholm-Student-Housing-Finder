@@ -12037,6 +12037,32 @@
   "type": "1 rum och kök",
   "unit": "SBS Student:apt:Bromstensvägen 148 lgh 1202"
  },
+ "sbs-28120": {
+  "address": "Nekvägen 23",
+  "area": "Campus Stella",
+  "class": "1room",
+  "closed_at": "2026-12-30T10:18:58.334586+00:00",
+  "deadline": null,
+  "final_days": null,
+  "first_seen": "2026-12-21T21:19:13.774409+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-30T09:18:59.987715+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-21T21:19:13.774409+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SBS Student",
+  "published_at": null,
+  "rent": 6964,
+  "size": 21.0,
+  "type": "1 rum och kök",
+  "unit": "SBS Student:apt:Nekvägen 23 lgh 1410"
+ },
  "sssb-Apeln-Apelbergsgatan 54-1301": {
   "address": "Apelbergsgatan 54",
   "area": "Apeln",

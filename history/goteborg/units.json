@@ -2987,6 +2987,8 @@
  ],
  "SGS:apt:Reutersgatan 3#1102": [
   {
+   "closed_at": "2026-12-30T10:18:59.625221+00:00",
+   "final_days": null,
    "first_seen": "2026-12-30T09:19:25.734917+00:00",
    "id": "sgs-V868gPQFxRwgK48ghmFCY4YC"
   }
