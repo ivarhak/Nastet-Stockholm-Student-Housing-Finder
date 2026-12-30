@@ -1,1 +1,1298 @@
-{}
+{
+ "sgs-4D9JQBTGGm66DX8MCj9kRGFx": {
+  "address": "Övre Sanatoriegatan 42",
+  "area": "Östra Kålltorp",
+  "class": "2plus",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 8339,
+  "size": 45.0,
+  "type": "2 rum och kök",
+  "unit": "SGS:apt:Övre Sanatoriegatan 42#1308"
+ },
+ "sgs-6BQq8BpcXw4J9PxBXQTrTgvX": {
+  "address": "Uppstigen 100 Rum 31",
+  "area": "Olofshöjd",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5238,
+  "size": 31.9,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Uppstigen 100 Rum 31#1201"
+ },
+ "sgs-6GpP98qVgTQk8bwkPdGhCCbv": {
+  "address": "Omgången 452 Rum 34",
+  "area": "Olofshöjd",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 4842,
+  "size": 18.5,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Omgången 452 Rum 34#1204"
+ },
+ "sgs-6fWy8DKKQ7yGXttPrk6TGKx4": {
+  "address": "Richertsgatan 2 F",
+  "area": "Rotary",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 9,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 7941,
+  "size": 38.0,
+  "type": "1 rum och kök",
+  "unit": "SGS:apt:Richertsgatan 2 F#2002"
+ },
+ "sgs-778VQ4MvWRPMF4PBKYKxpjkm": {
+  "address": "Lilla Regementsvägen 16",
+  "area": "Kviberg",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5657,
+  "size": 27.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Lilla Regementsvägen 16#1111"
+ },
+ "sgs-7KvXQGDtbRHKRHw9HGhVMYCb": {
+  "address": "Studiegången 13",
+  "area": "Rosendal",
+  "class": "2plus",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": null,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 9903,
+  "size": 61.0,
+  "type": "3 rum och kök",
+  "unit": "SGS:apt:Studiegången 13#1002"
+ },
+ "sgs-8xBBVpXhyJQDVmhH7PdfqYtM": {
+  "address": "Drakegatan 4 Rum 258",
+  "area": "Gårda",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5173,
+  "size": 22.0,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Drakegatan 4 Rum 258#1208"
+ },
+ "sgs-9XCK7784jr9xRM99gtb67M9t": {
+  "address": "Lilla Regementsvägen 8",
+  "area": "Kviberg",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5469,
+  "size": 25.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Lilla Regementsvägen 8#1315"
+ },
+ "sgs-C6CtgdYtb4WTgdgD4pH6YXXP": {
+  "address": "Ametistgatan 6",
+  "area": "Opaltorget",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 9,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5244,
+  "size": 26.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Ametistgatan 6#1917"
+ },
+ "sgs-C6Kp9HhfwRWdVWgMpthHKFWy": {
+  "address": "Helmutsrogatan 15",
+  "area": "Helmutsrogatan",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": null,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 2,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5511,
+  "size": 25.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Helmutsrogatan 15#1006"
+ },
+ "sgs-DR8g6GtWKqjDQRBhQmwcqppG": {
+  "address": "Härlandavägen 27",
+  "area": "Kastanjebacken",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5297,
+  "size": 28.0,
+  "type": "1 rum och kokskåp",
+  "unit": "SGS:apt:Härlandavägen 27#1104"
+ },
+ "sgs-GBRGdydcmXyKgvC8XWKTRYty": {
+  "address": "Mejerigatan 2 A Rum 461",
+  "area": "Ostkupan",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 4281,
+  "size": 14.0,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Mejerigatan 2 A Rum 461#1410"
+ },
+ "sgs-H7FMDPwTDtPPPvgCGmGFJXRD": {
+  "address": "Viktor Rydbergsgatan 48 Rum 259",
+  "area": "Viktor Rydberg",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 4698,
+  "size": 16.4,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Viktor Rydbergsgatan 48 Rum 259#1222"
+ },
+ "sgs-HB9ghr4RyWPmj8pHwtGcM4g7": {
+  "address": "Studiegången 7",
+  "area": "Rosendal",
+  "class": "2plus",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 8112,
+  "size": 47.0,
+  "type": "2 rum och kök",
+  "unit": "SGS:apt:Studiegången 7#1303"
+ },
+ "sgs-HDTMJ6VfrjpKBMYwcPQB6WVX": {
+  "address": "Volrat Thamsgatan 16",
+  "area": "Volrat Tham",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 6273,
+  "size": 25.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Volrat Thamsgatan 16#1203"
+ },
+ "sgs-J9XFYcWQ9GJ9DxfhCF4QyWgJ": {
+  "address": "Åvägen 6 B",
+  "area": "Gårda",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 7679,
+  "size": 46.0,
+  "type": "1 rum och kök",
+  "unit": "SGS:apt:Åvägen 6 B#1209"
+ },
+ "sgs-M9JJYtgcdBh8fQPHJjpTvQCX": {
+  "address": "Helmutsrogatan 15",
+  "area": "Helmutsrogatan",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5511,
+  "size": 25.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Helmutsrogatan 15#1218"
+ },
+ "sgs-MHGtvr9fJVVBGhw6P8cDVcWD": {
+  "address": "Postgatan 18",
+  "area": "Postgatan",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 6083,
+  "size": 23.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Postgatan 18#1406"
+ },
+ "sgs-PQhXHKGHK9hfgycG4b4g64YM": {
+  "address": "Richertsgatan 2b Rum 2121",
+  "area": "Rotary",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5282,
+  "size": 19.5,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Richertsgatan 2b Rum 2121#1010"
+ },
+ "sgs-Pftq6FkMJfCtt66GXgp9cHhj": {
+  "address": "Ametistgatan 6",
+  "area": "Opaltorget",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5244,
+  "size": 26.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Ametistgatan 6#1522"
+ },
+ "sgs-QTqBmr8Yx6kJwvdT7DTGHMt9": {
+  "address": "Omgången 404 Rum 22",
+  "area": "Olofshöjd",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 4855,
+  "size": 18.5,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Omgången 404 Rum 22#1102"
+ },
+ "sgs-QgKD8RkTc6pHHwgmvFxYRq4P": {
+  "address": "Lindholmsallén 37",
+  "area": "Lindholmsallén",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 6236,
+  "size": 27.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Lindholmsallén 37#1612"
+ },
+ "sgs-R4HgRmR4BxH7TbGYHKy9WQfh": {
+  "address": "Uppstigen 134 Rum 24",
+  "area": "Olofshöjd",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-01-11",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5177,
+  "size": 18.5,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Uppstigen 134 Rum 24#1104"
+ },
+ "sgs-T99qc4M8WxJffCjxgxGXrhc7": {
+  "address": "Framgången 210",
+  "area": "Olofshöjd",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 4923,
+  "size": 18.5,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Framgången 210#1103"
+ },
+ "sgs-ThYBffHcrpy4PdWTtKpMKx4r": {
+  "address": "Ametistgatan 6",
+  "area": "Opaltorget",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5244,
+  "size": 26.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Ametistgatan 6#1511"
+ },
+ "sgs-TwCDvKFbTtCcC6x89kF7B69w": {
+  "address": "Drakegatan 4 Rum 155",
+  "area": "Gårda",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-01-11",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 2,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5251,
+  "size": 22.0,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Drakegatan 4 Rum 155#1105"
+ },
+ "sgs-VQDg8TpJ8X7PKTcd9pPB4Mxb": {
+  "address": "Birger Jarlsgatan 9",
+  "area": "Birger Jarl",
+  "class": "2plus",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 8759,
+  "size": 52.0,
+  "type": "2 rum och kök",
+  "unit": "SGS:apt:Birger Jarlsgatan 9#1235"
+ },
+ "sgs-VWd96rCy9VVxMjBwC94VxMxP": {
+  "address": "Lilla Regementsvägen 16",
+  "area": "Kviberg",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5657,
+  "size": 27.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Lilla Regementsvägen 16#1310"
+ },
+ "sgs-Yjq9JDjrct8BrBtWMvcf6vdW": {
+  "address": "Blendas Gata 61",
+  "area": "Ekbacka",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 8,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 6137,
+  "size": 33.0,
+  "type": "1 rum och kök",
+  "unit": "SGS:apt:Blendas Gata 61#1801"
+ },
+ "sgs-cVWtfQWR4XvrfJdfXT9k4gbG": {
+  "address": "Ametistgatan 6",
+  "area": "Opaltorget",
+  "class": "2plus",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 8625,
+  "size": 55.0,
+  "type": "3 rum och kök",
+  "unit": "SGS:apt:Ametistgatan 6#1202"
+ },
+ "sgs-cgyM94tX4qYbDWWJqJVhp9Vq": {
+  "address": "Uppstigen 100",
+  "area": "Olofshöjd",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 7577,
+  "size": 42.0,
+  "type": "1 rum och kök",
+  "unit": "SGS:apt:Uppstigen 100#1206"
+ },
+ "sgs-dRYGMWDrFdhYhFpfFwJxtQwR": {
+  "address": "Studiegången 6",
+  "area": "Rosendal",
+  "class": "2plus",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 9562,
+  "size": 57.0,
+  "type": "3 rum och kök",
+  "unit": "SGS:apt:Studiegången 6#1301"
+ },
+ "sgs-dvdhCXDBjtfH9qwkrjjgyYdg": {
+  "address": "Volrat Thamsgatan 16",
+  "area": "Volrat Tham",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 6273,
+  "size": 25.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Volrat Thamsgatan 16#1202"
+ },
+ "sgs-fHJYWTYkyW4H8FQPtbYpV4qk": {
+  "address": "Motgången 338 Rum 32",
+  "area": "Olofshöjd",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 4880,
+  "size": 18.5,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Motgången 338 Rum 32#1202"
+ },
+ "sgs-fHKhF8xHjJ8pb9vBhVhT9M7q": {
+  "address": "Tyghusvägen 14",
+  "area": "Kviberg",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-01-11",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5645,
+  "size": 27.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Tyghusvägen 14#1304"
+ },
+ "sgs-gp7gDR4GjTyhWKQvMjRGBBw6": {
+  "address": "Framgången 248 Rum 23",
+  "area": "Olofshöjd",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 4848,
+  "size": 18.5,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Framgången 248 Rum 23#1103"
+ },
+ "sgs-grKFHwdwmBJMYhyQjvk76xM6": {
+  "address": "Norra Ågatan 1",
+  "area": "Norra Ågatan",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5865,
+  "size": 29.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Norra Ågatan 1#1506"
+ },
+ "sgs-hJYGYPYkfPdJHgBFvgKWpdRK": {
+  "address": "Luftvärnsvägen 2",
+  "area": "Sjukan",
+  "class": "2plus",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 8436,
+  "size": 36.0,
+  "type": "2 rum och kök",
+  "unit": "SGS:apt:Luftvärnsvägen 2#1104"
+ },
+ "sgs-hRQQ8ftxGdV8gRvVY9Tk8KpC": {
+  "address": "Studiegången 7",
+  "area": "Rosendal",
+  "class": "2plus",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": null,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 9818,
+  "size": 61.0,
+  "type": "3 rum och kök",
+  "unit": "SGS:apt:Studiegången 7#1001"
+ },
+ "sgs-hmrRMF9GMRgG9WHbgwmFBtm7": {
+  "address": "Lindholmsallén 25",
+  "area": "Lindholmsallén",
+  "class": "2plus",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 7,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 8513,
+  "size": 40.0,
+  "type": "2 rum och kokvrå",
+  "unit": "SGS:apt:Lindholmsallén 25#1712"
+ },
+ "sgs-hyBFr8Pqy4k8TXHwMqcVCMgd": {
+  "address": "Mejerigatan 2 B Rum 211",
+  "area": "Ostkupan",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-01-11",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 2,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 4278,
+  "size": 14.0,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Mejerigatan 2 B Rum 211#1202"
+ },
+ "sgs-jPJ4qtGBX9Jqt7qdfFFpMFJd": {
+  "address": "Carnegiegatan 18",
+  "area": "Kungsladugård",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 3,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 4391,
+  "size": 34.0,
+  "type": "1 rum och kök",
+  "unit": "SGS:apt:Carnegiegatan 18#1202"
+ },
+ "sgs-k9BfXqgp4ydwYprQQWtkdBrX": {
+  "address": "Fredrik Bloms väg 27",
+  "area": "Nya Varvet",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": null,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5753,
+  "size": 19.0,
+  "type": "Enkelrum med kokskåp",
+  "unit": "SGS:apt:Fredrik Bloms väg 27#1011"
+ },
+ "sgs-mB967Xht6dmV7dgqybRCV8PX": {
+  "address": "Omgången 412 Rum 31",
+  "area": "Olofshöjd",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-01-11",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5177,
+  "size": 18.5,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Omgången 412 Rum 31#1201"
+ },
+ "sgs-q4JVtpk7F4FBpJYhdQm9RQH6": {
+  "address": "Helmutsrogatan 15",
+  "area": "Helmutsrogatan",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": null,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5511,
+  "size": 25.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Helmutsrogatan 15#1004"
+ },
+ "sgs-q9HtgwTbcc9RdcGRDGGKpgGP": {
+  "address": "Norra Ågatan 1",
+  "area": "Norra Ågatan",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 6,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 6555,
+  "size": 29.0,
+  "type": "1 rum och kök",
+  "unit": "SGS:apt:Norra Ågatan 1#1603"
+ },
+ "sgs-rvmYkXbvvvXm4JdHXRwBXtYB": {
+  "address": "Viktor Rydbergsgatan 48 Rum 410",
+  "area": "Viktor Rydberg",
+  "class": "corridor",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 4,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-01-11",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 2,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 4677,
+  "size": 16.4,
+  "type": "Enkelrum med gruppkök",
+  "unit": "SGS:apt:Viktor Rydbergsgatan 48 Rum 410#1310"
+ },
+ "sgs-rwQx8fmqDggfxQBWXf9vPGP4": {
+  "address": "Kungsladugårdsgatan 113",
+  "area": "Oxhagsgatan",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5624,
+  "size": 23.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Kungsladugårdsgatan 113#1003"
+ },
+ "sgs-vQwJJrPdjhyggKBcyGyYHRfk": {
+  "address": "Svanebäcksgatan 2 B",
+  "area": "Kungsladugård",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5509,
+  "size": 45.0,
+  "type": "1 rum och kök",
+  "unit": "SGS:apt:Svanebäcksgatan 2 B#1102"
+ },
+ "sgs-whGKQpJRkWfpgkqMJWTcFtVx": {
+  "address": "Brahegatan 9",
+  "area": "Brahegatan",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 12,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 4994,
+  "size": 20.0,
+  "type": "Enkelrum med kokskåp",
+  "unit": "SGS:apt:Brahegatan 9#2217"
+ },
+ "sgs-wrHk64MK76BGXJRVBqYMd4pM": {
+  "address": "Richertsgatan 1",
+  "area": "Viktor Rydberg",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": null,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 7225,
+  "size": 41.0,
+  "type": "1 rum och kök",
+  "unit": "SGS:apt:Richertsgatan 1#1003"
+ },
+ "sgs-x9gXPv7YXFyDkhf8JTG9bkmh": {
+  "address": "Norra Ågatan 1",
+  "area": "Norra Ågatan",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5695,
+  "size": 27.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Norra Ågatan 1#1111"
+ },
+ "sgs-xxkwK4JkjvFFgKcxcFJykcM7": {
+  "address": "Plejadgatan 20",
+  "area": "Plejaden",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 2,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 1,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 5020,
+  "size": 21.0,
+  "type": "1 rum och kokvrå",
+  "unit": "SGS:apt:Plejadgatan 20#1207"
+ },
+ "sgs-yTHCGdr7hjVJ9V9jcF88dWKq": {
+  "address": "Gamla Ceresgatan 9",
+  "area": "Ceres",
+  "class": "1room",
+  "deadline": "2027-01-02",
+  "first_seen": "2026-12-30T23:24:11.265544+00:00",
+  "floor": 1,
+  "last_seen": "2026-12-30T23:24:11.265544+00:00",
+  "move_in": "2027-03-01",
+  "obs": [
+   [
+    "2026-12-30T23:24:11.265544+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SGS",
+  "published_at": null,
+  "rent": 6291,
+  "size": 29.0,
+  "type": "1 rum och kök",
+  "unit": "SGS:apt:Gamla Ceresgatan 9#1003"
+ }
+}
