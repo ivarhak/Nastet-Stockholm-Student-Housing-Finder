@@ -12089,6 +12089,32 @@
   "type": "1 rum och kök",
   "unit": "SBS Student:apt:Nekvägen 13 lgh 1305"
  },
+ "sbs-28213": {
+  "address": "Nekvägen 13",
+  "area": "Campus Stella",
+  "class": "1room",
+  "closed_at": "2026-12-31T12:19:26.174775+00:00",
+  "deadline": null,
+  "final_days": null,
+  "first_seen": "2026-12-30T10:18:58.334586+00:00",
+  "floor": 5,
+  "last_seen": "2026-12-31T11:19:07.163323+00:00",
+  "move_in": "2027-02-01",
+  "obs": [
+   [
+    "2026-12-30T10:18:58.334586+00:00",
+    null,
+    null
+   ]
+  ],
+  "prior_listings": 0,
+  "provider": "SBS Student",
+  "published_at": null,
+  "rent": 6964,
+  "size": 21.0,
+  "type": "1 rum och kök",
+  "unit": "SBS Student:apt:Nekvägen 13 lgh 1408"
+ },
  "sssb-Apeln-Apelbergsgatan 54-1301": {
   "address": "Apelbergsgatan 54",
   "area": "Apeln",
