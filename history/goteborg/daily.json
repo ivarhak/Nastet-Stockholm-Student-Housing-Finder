@@ -495,5 +495,13 @@
    "median_rent_sqm": 219.6,
    "new": 0
   }
+ },
+ "2027-01-01": {
+  "SGS": {
+   "available": 54,
+   "median_leader_days": null,
+   "median_rent_sqm": 219.6,
+   "new": 0
+  }
  }
 }
